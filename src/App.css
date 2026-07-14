@@ -1,0 +1,215 @@
+/* Editorial magazine resume – Emergent styles */
+
+:root {
+  --paper: #f4efe6;
+  --paper-warm: #efe7d8;
+  --ink: #14110f;
+  --ink-soft: #2b2620;
+  --crimson: #a3271f;
+  --gold: #b8894c;
+}
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "Newsreader", "Cormorant Garamond", Georgia, serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.resume-sheet {
+  position: relative;
+}
+
+.resume-sheet::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.08 0 0 0 0 0.07 0 0 0 0 0.06 0 0 0 0.08 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  opacity: 0.55;
+  mix-blend-mode: multiply;
+}
+
+.resume-sheet > * {
+  position: relative;
+  z-index: 1;
+}
+
+.first-letter-drop::first-letter {
+  font-family: "Instrument Serif", serif;
+  font-size: 4.5em;
+  float: left;
+  line-height: 0.85;
+  padding: 6px 10px 0 0;
+  color: var(--crimson);
+  font-style: italic;
+}
+
+.column-body {
+  column-rule: 1px solid rgba(20, 17, 15, 0.15);
+}
+
+/* ---------- PRINT — single A4 page ---------- */
+@media print {
+  .no-print {
+    display: none !important;
+  }
+
+  html,
+  body {
+    background: white !important;
+  }
+
+  body {
+    font-size: 10.5px;
+  }
+
+  .resume-sheet::before {
+    display: none;
+  }
+
+  .resume-sheet {
+    max-width: none !important;
+    padding: 10px 14px !important;
+    margin: 0 !important;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .resume-sheet section {
+    margin-bottom: 14px !important;
+  }
+
+  .resume-sheet header {
+    margin-bottom: 10px !important;
+  }
+
+  .resume-sheet .py-6 {
+    padding-top: 8px !important;
+    padding-bottom: 8px !important;
+  }
+
+  .resume-sheet .py-5 {
+    padding-top: 6px !important;
+    padding-bottom: 6px !important;
+  }
+
+  .resume-sheet .pt-6 {
+    padding-top: 8px !important;
+  }
+
+  .resume-sheet .pt-5 {
+    padding-top: 6px !important;
+  }
+
+  .resume-sheet .mb-12 {
+    margin-bottom: 12px !important;
+  }
+
+  .resume-sheet .mb-10 {
+    margin-bottom: 8px !important;
+  }
+
+  .resume-sheet .mb-6 {
+    margin-bottom: 6px !important;
+  }
+
+  .resume-sheet .mb-5 {
+    margin-bottom: 6px !important;
+  }
+
+  .resume-sheet .mb-4 {
+    margin-bottom: 4px !important;
+  }
+
+  .resume-sheet .mb-2 {
+    margin-bottom: 2px !important;
+  }
+
+  .resume-sheet .mt-4 {
+    margin-top: 4px !important;
+  }
+
+  .resume-sheet .mt-3 {
+    margin-top: 3px !important;
+  }
+
+  .resume-sheet .mt-2 {
+    margin-top: 2px !important;
+  }
+
+  .resume-sheet .gap-8 {
+    gap: 12px !important;
+  }
+
+  .resume-sheet .gap-10 {
+    gap: 14px !important;
+  }
+
+  .resume-sheet .gap-6 {
+    gap: 10px !important;
+  }
+
+  [data-testid="name-heading"] {
+    font-size: 44px !important;
+    line-height: 0.85 !important;
+  }
+
+  [data-testid="stat-total"] {
+    font-size: 42px !important;
+  }
+
+  [data-testid="stats-bar"] .font-display {
+    font-size: 20px !important;
+  }
+
+  [data-testid="stats-bar"] .text-center {
+    padding-bottom: 6px !important;
+    margin-bottom: 6px !important;
+  }
+
+  h2.font-display {
+    font-size: 16px !important;
+  }
+
+  h3.font-display {
+    font-size: 14px !important;
+  }
+
+  .font-serif {
+    line-height: 1.4 !important;
+  }
+
+  p.font-serif {
+    font-size: 10.5px !important;
+  }
+
+  .first-letter-drop::first-letter {
+    font-size: 3em !important;
+    padding: 2px 6px 0 0 !important;
+  }
+
+  article,
+  section,
+  header {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  h1,
+  h2,
+  h3 {
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+
+  @page {
+    size: A4;
+    margin: 8mm;
+  }
+}
