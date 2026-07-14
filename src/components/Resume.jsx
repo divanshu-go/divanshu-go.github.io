@@ -95,12 +95,12 @@ export default function Resume() {
               <div data-testid="contact-linkedin">
                 <span className="text-ink/40">↳ </span>
                 <a
-                  href="https://linkedin.com/in/divanshu-grover"
+                  href="https://www.linkedin.com/in/divanshu-go/"
                   target="_blank"
                   rel="noreferrer"
                   className="hover:text-crimson"
                 >
-                  linkedin.com/in/divanshu-grover
+                  linkedin.com/in/divanshu-go
                 </a>
               </div>
             </div>
