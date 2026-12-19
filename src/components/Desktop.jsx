@@ -76,7 +76,7 @@ function Dock({ go, path }) {
   };
   const onLeave = () => ref.current.querySelectorAll(".dock-item").forEach((el) => el.style.setProperty("--s", "1"));
   const items = [
-    { label: "Overview", img: portrait, round: true, action: () => go("/"), on: path === "/" },
+    { label: "Overview", img: portrait, action: () => go("/"), on: path === "/" },
     { label: "screenpipe", img: screenpipe, action: () => go("/screenpipe"), on: path === "/screenpipe" },
     { label: "Mediar", img: mediar, action: () => go("/mediar"), on: path === "/mediar" },
     { label: "Recognition", img: algora, action: () => go("/recognition"), on: path === "/recognition" },
