@@ -58,19 +58,19 @@ export default function Resume() {
               </ul>
             </article>
           </section>
-          <section className="contributions">
-            <h2>Other open-source work</h2>
-            <p><a className="project-name" href="https://github.com/daytonaio/daytona"><img className="org-logo" src={daytona} alt="" />Daytona</a>. Added Git ahead/behind counts for each project and <a href="https://github.com/daytonaio/daytona/pull/1275">SSH option forwarding</a> to the workspace CLI. Daytona merged 11 of my pull requests.</p>
-            <p><a className="project-name" href="https://github.com/nushell/reedline"><img className="org-logo" src={nushell} alt="" />Nushell</a>. Fixed a <a href="https://github.com/nushell/reedline/pull/903">Reedline completion bug</a> so the shell highlights the part of a suggestion that matches what you typed.</p>
-          </section>
         </div>
-        <aside aria-label="Skills and open-source funding">
+        <aside aria-label="Skills, contributions and funding">
           <section>
             <h2>Technical skills</h2>
             <h3 className="item-label">Languages</h3>
             <p>Rust, Go, TypeScript, Python</p>
             <h3 className="item-label">Tools and systems</h3>
             <p>Node.js, PyO3, MCP servers, audio capture, desktop automation, CI/CD</p>
+          </section>
+          <section className="contributions">
+            <h2>Open-source contributions</h2>
+            <p><a className="project-name" href="https://github.com/daytonaio/daytona"><img className="org-logo" src={daytona} alt="" />Daytona</a>. Added Git ahead/behind counts for each project and <a href="https://github.com/daytonaio/daytona/pull/1275">SSH option forwarding</a> to the workspace CLI. Daytona merged 11 of my pull requests.</p>
+            <p><a className="project-name" href="https://github.com/nushell/reedline"><img className="org-logo" src={nushell} alt="" />Nushell</a>. Fixed a <a href="https://github.com/nushell/reedline/pull/903">Reedline completion bug</a> so the shell highlights the part of a suggestion that matches what you typed.</p>
           </section>
           <section>
             <h2>Open-source funding</h2>

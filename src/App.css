@@ -3,6 +3,7 @@
   --quiet: #505050;
   --rule: #bcbcbc;
   --paper: #fff;
+  --column-ratio: 1.618fr;
   --text: "Times New Roman", Times, serif;
   --labels: Arial, Helvetica, sans-serif;
 }
@@ -17,9 +18,9 @@ body { margin: 0; background: #ededeb; color: var(--ink); font: 18px/1.45 var(--
 .resume a { color: inherit; text-decoration: underline; text-decoration-color: #888; text-underline-offset: .15em; }
 .resume a:hover { text-decoration-color: currentColor; }
 .resume :focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
-.columns { display: grid; grid-template-columns: minmax(0, 2.8fr) minmax(0, 1fr); gap: 34px; padding-top: 25px; }
-.resume h2 { margin: 0 0 13px; font: italic 26px/1.1 var(--text); }
-.resume h3 { font: bold 24px/1.2 var(--text); }
+.columns { display: grid; grid-template-columns: minmax(0, var(--column-ratio)) minmax(0, 1fr); gap: 32px; padding-top: 28px; }
+.resume h2 { margin: 0 0 13px; font: bold 14px/1.35 var(--labels); letter-spacing: .075em; text-transform: uppercase; }
+.resume h3 { font: bold 28px/1.15 var(--text); }
 .resume h3 img, .avatar { display: inline-block; height: 1em; width: 1em; margin-right: .35em; vertical-align: -.09em; object-fit: contain; }
 .org-logo { border-radius: 22%; }
 .avatar { border-radius: 50%; }
@@ -30,10 +31,10 @@ body { margin: 0; background: #ededeb; color: var(--ink); font: 18px/1.45 var(--
 .intro { margin-top: 10px; }
 .resume ul { padding-left: 1.1em; list-style: disc; }
 .resume li { padding-left: .15em; margin-top: 5px; }
-.resume article + article, .contributions { border-top: 1px solid var(--rule); margin-top: 19px; padding-top: 16px; }
+.resume article + article { border-top: 1px solid var(--rule); margin-top: 19px; padding-top: 16px; }
 .contributions p + p { margin-top: 7px; }
-.resume aside { padding-left: 22px; border-left: 1px solid var(--rule); }
-.resume aside h2 { font-size: 23px; }
+.resume aside { padding-left: 23px; border-left: 1px solid var(--rule); }
+
 .resume aside h3 { font-size: 18px; margin: 15px 0 5px; }
 .resume aside .item-label { font: bold 14px var(--labels); }
 .resume aside section + section { border-top: 1px solid var(--rule); margin-top: 24px; padding-top: 18px; }
@@ -57,17 +58,17 @@ body { margin: 0; background: #ededeb; color: var(--ink); font: 18px/1.45 var(--
 }
 @page { size: A4; margin: 13mm; }
 @media print {
-  body { background: white; font-size: 11.5pt; line-height: 1.36; }
+  body { background: white; font-size: 11.5pt; line-height: 1.42; }
   .resume { max-width: none; margin: 0; padding: 0; }
   .masthead { padding: 13px 0; gap: 18px; }
   .portrait { width: 69px; height: 78px; }
   .resume h1 { font-size: 38pt; }
   .profession { margin-top: 4px; font-size: 12pt; }
   .resume address { font-size: 9pt; padding: 7px 0; }
-  .columns { padding-top: 14px; gap: 22px; grid-template-columns: minmax(0, 2.9fr) minmax(0, 1fr); }
-  .resume h2, .resume aside h2 { font-size: 16pt; }
-  .resume h3 { font-size: 15pt; }
-  .resume aside { padding-left: 14px; }
+  .columns { padding-top: 14px; gap: 22px; grid-template-columns: minmax(0, var(--column-ratio)) minmax(0, 1fr); }
+  .resume h2 { font-size: 10pt; margin-bottom: 12px; }
+  .resume h3 { font-size: 18pt; }
+  .resume aside { padding-left: 17px; }
   .resume aside h3 { font-size: 12pt; }
   .resume li { margin-top: 4px; }
   .resume footer { display: none; }
