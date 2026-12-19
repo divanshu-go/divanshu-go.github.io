@@ -7,6 +7,8 @@ import louis from "../assets/louis-beaumont.png";
 import mediar from "../assets/mediar.svg";
 import screenpipe from "../assets/screenpipe.png";
 import yc from "../assets/yc.svg";
+import mailIcon from "../assets/mail.svg";
+import contactsIcon from "../assets/contacts.svg";
 import daytona from "../assets/daytonaio.png";
 import nushell from "../assets/nushell.png";
 import spaceAndTime from "../assets/spaceandtimefdn.png";
@@ -62,7 +64,17 @@ const STORY = [
   ["Jul 2026", "A crash fix merged upstream into Tauri's official menu library."],
 ];
 
-export function Overview({ go }) {
+export function Overview({ go, slot }) {
+  const actions = (
+    <>
+      <a className="tb-icon" href={import.meta.env.BASE_URL + "resume"} aria-label="Open résumé" title="Open résumé">
+        <img src={contactsIcon} alt="" />
+      </a>
+      <a className="tb-icon" href={`mailto:${EMAIL}`} aria-label="Email me" title="Email me">
+        <img src={mailIcon} alt="" />
+      </a>
+    </>
+  );
   const total = prCount("screenpipe") + prCount("mediar") + elsewhereCount;
   const stats = [
     ["Merged pull requests", total, "/work"],
@@ -73,6 +85,7 @@ export function Overview({ go }) {
   ];
   return (
     <div className="ov">
+      {slot && createPortal(actions, slot)}
       <header className="ov-hero">
         <img className="ov-photo" src={portrait} width="459" height="459" alt="Divanshu Grover" />
         <div>
@@ -85,11 +98,6 @@ export function Overview({ go }) {
             <span className="nowrap">(YC S26)</span>, before that at{" "}
             <button type="button" className="inline-link" onClick={() => go("/mediar")}>Mediar</button>.
           </p>
-          <div className="ov-actions">
-            <a className="pill pill-accent" href={import.meta.env.BASE_URL + "resume"}>Open résumé</a>
-            <a className="pill" href={`mailto:${EMAIL}`}>Email me</a>
-            <a className="pill" href="https://github.com/divanshu-go" target="_blank" rel="noreferrer">GitHub</a>
-          </div>
         </div>
       </header>
 

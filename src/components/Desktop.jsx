@@ -157,7 +157,7 @@ export default function Desktop() {
     : path === "/work" ? <WorkArchive key={window.location.search} slot={slot} />
     : path === "/recognition" ? <Recognition />
     : path === "/open-source" ? <OpenSource />
-    : <Overview go={go} />;
+    : <Overview go={go} slot={slot} />;
 
   return (
     <div className="desktop">
