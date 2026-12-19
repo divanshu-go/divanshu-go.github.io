@@ -9,6 +9,7 @@ import algora from "../assets/algora.png";
 import { work } from "../data";
 import { Company, EMAIL, OpenSource, Overview, Recognition } from "./Panes";
 import WorkArchive from "./WorkArchive";
+import Spotlight from "./Spotlight";
 import "../desktop.css";
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, "");
@@ -111,6 +112,7 @@ export default function Desktop() {
   const [slot, setSlot] = useState(null);
   const [path, setPath] = useState(currentPath);
   const [sidebar, setSidebar] = useState(true);
+  const [spot, setSpot] = useState(false);
   const content = useRef(null);
 
   const go = (to) => {
@@ -130,6 +132,11 @@ export default function Desktop() {
     // ⌘1–⌘6 switch panes, ⌘\ toggles the sidebar.
     const onKey = (e) => {
       if (!(e.metaKey || e.ctrlKey)) return;
+      if (e.key.toLowerCase() === "k") {
+        e.preventDefault();
+        setSpot((o) => !o);
+        return;
+      }
       const n = Number(e.key);
       if (n >= 1 && n <= PANES.length) {
         e.preventDefault();
@@ -169,6 +176,9 @@ export default function Desktop() {
         <button type="button" onClick={() => go("/recognition")}>Open Source</button>
         <a href={base + "/resume"}>Résumé</a>
         <span className="menubar-right">
+          <button type="button" className="menubar-search" onClick={() => setSpot(true)} aria-label="Search (⌘K)" title="Search (⌘K)">
+            <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.6" /><path d="m10.4 10.4 3.4 3.4" /></svg>
+          </button>
           <a href={`mailto:${EMAIL}`}>Available for work</a>
           <Clock />
         </span>
@@ -227,6 +237,7 @@ export default function Desktop() {
       </div>
 
       <Dock go={go} path={path} />
+      <Spotlight open={spot} onClose={() => setSpot(false)} panes={PANES} go={go} />
     </div>
   );
 }

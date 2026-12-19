@@ -1,3 +1,4 @@
+import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 // Content panes shown inside the desktop window.
 import portrait from "../assets/divanshu-grover.jpg";
@@ -8,6 +9,9 @@ import mediar from "../assets/mediar.svg";
 import screenpipe from "../assets/screenpipe.png";
 import yc from "../assets/yc.svg";
 import mailIcon from "../assets/mail.svg";
+import featAgents from "../assets/feat-agents.webp";
+import featTray from "../assets/feat-tray.webp";
+import featTerminator from "../assets/feat-terminator.webp";
 import githubIcon from "../assets/github.svg";
 import contactsIcon from "../assets/contacts.svg";
 import daytona from "../assets/daytonaio.png";
@@ -57,13 +61,95 @@ export const COMPANIES = {
   },
 };
 
+// [when, what, logo, where it leads: a pane path or an external URL]
 const STORY = [
-  ["Sep 2024", "First merged pull requests, on Daytona's developer-environment CLI."],
-  ["Nov 2024", "First contribution to screenpipe, followed by 56 paid bounties through Algora."],
-  ["Jan 2025", "Joined Mediar as an open-source developer on Terminator."],
-  ["Mar 2026", "Joined screenpipe as a software engineer during its YC S26 batch."],
-  ["Jul 2026", "A crash fix merged upstream into Tauri's official menu library."],
+  ["Sep 2024", "First merged pull requests, on Daytona's developer-environment CLI.", daytona, "/open-source"],
+  ["Nov 2024", "First contribution to screenpipe, followed by 56 paid bounties through Algora.", algora, "/recognition"],
+  ["Jan 2025", "Joined Mediar as an open-source developer on Terminator.", mediar, "/mediar"],
+  ["Mar 2026", "Joined screenpipe as a software engineer during its YC S26 batch.", screenpipe, "/screenpipe"],
+  ["Jul 2026", "A crash fix merged upstream into Tauri's official menu library.", tauri, "https://github.com/tauri-apps/muda/pull/361"],
 ];
+
+// [name, logo, pane path or URL]
+const SHIPPED_AT = [
+  ["screenpipe", screenpipe, "/screenpipe"],
+  ["Mediar", mediar, "/mediar"],
+  ["Tauri", tauri, "https://github.com/tauri-apps/muda/pull/361"],
+  ["Kubernetes", kubernetes, "/open-source"],
+  ["Daytona", daytona, "/open-source"],
+  ["Nushell", nushell, "/open-source"],
+  ["tscircuit", tscircuit, "/open-source"],
+];
+
+// Three standout pieces of work, each shown with the screenshot from its pull request.
+const FEATURED = [
+  {
+    shot: featAgents, org: "screenpipe", logo: screenpipe, url: "https://github.com/screenpipe/screenpipe/pull/5921",
+    title: "Coding agents inside screenpipe",
+    text: "Claude Code, Codex, Cursor and Copilot running in screenpipe chat over the Agent Client Protocol, streaming live output with the user's screen and audio as context.",
+  },
+  {
+    shot: featTray, org: "screenpipe", logo: screenpipe, url: "https://github.com/screenpipe/screenpipe/pull/4950",
+    title: "Live monitor previews in the menu bar",
+    text: "Each display in screenpipe's macOS menu shows a live thumbnail of what is being recorded, with a per-monitor pause right next to it.",
+  },
+  {
+    shot: featTerminator, org: "Mediar", logo: mediar, url: "https://github.com/mediar-ai/terminator/pull/69",
+    title: "Terminator on Linux, from Python and Node.js",
+    text: "The Rust automation engine running on a Linux desktop and driven from the Node.js and Python SDKs I wrote, listing every running app.",
+  },
+];
+
+function Featured() {
+  return (
+    <section className="group">
+      <h2 className="group-title">Featured work</h2>
+      <ul className="featured">
+        {FEATURED.map((f) => (
+          <li key={f.url}>
+            <a className="feat card" href={f.url} target="_blank" rel="noreferrer">
+              <span className="feat-shot"><img src={f.shot} alt={f.title} loading="lazy" /></span>
+              <span className="feat-body">
+                <span className="feat-org"><img src={f.logo} alt="" />{f.org}</span>
+                <h3>{f.title}</h3>
+                <p>{f.text}</p>
+                <span className="feat-cta">See the pull request ↗</span>
+              </span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
+
+// A link that either switches pane or opens an external page.
+function Go({ to, go, className, children, label }) {
+  return to.startsWith("http") ? (
+    <a className={className} href={to} target="_blank" rel="noreferrer" aria-label={label}>{children}</a>
+  ) : (
+    <button type="button" className={className} onClick={() => go(to)} aria-label={label}>{children}</button>
+  );
+}
+
+// Counts a number up from zero once, unless the visitor prefers reduced motion.
+function CountUp({ value, format = (n) => n }) {
+  const still = typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const [shown, setShown] = useState(still ? value : 0);
+  useEffect(() => {
+    if (still) return;
+    let frame;
+    const start = performance.now();
+    const tick = (t) => {
+      const k = Math.min(1, (t - start) / 1100);
+      setShown(Math.round(value * (1 - Math.pow(1 - k, 3))));
+      if (k < 1) frame = requestAnimationFrame(tick);
+    };
+    frame = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(frame);
+  }, [value, still]);
+  return <span aria-label={format(value)}>{format(shown)}</span>;
+}
 
 export function Overview({ go, slot }) {
   const actions = (
@@ -78,10 +164,10 @@ export function Overview({ go, slot }) {
   );
   const total = prCount("screenpipe") + prCount("mediar") + elsewhereCount;
   const stats = [
-    ["Merged pull requests", total, "/work"],
+    ["Merged PRs", total, "/work"],
     ["At screenpipe", prCount("screenpipe"), "/screenpipe"],
     ["At Mediar", prCount("mediar"), "/mediar"],
-    ["Earned from open source", money(ALGORA.amount + SPONSORS.amount), "/recognition"],
+    ["OSS earnings", ALGORA.amount + SPONSORS.amount, "/recognition", money],
     ["Organizations", 2 + elsewhere.length, "/open-source"],
   ];
   return (
@@ -103,15 +189,31 @@ export function Overview({ go, slot }) {
       </header>
 
       <ul className="stats">
-        {stats.map(([label, value, to]) => (
+        {stats.map(([label, value, to, format]) => (
           <li key={label}>
             <button type="button" onClick={() => go(to)}>
-              <span className="stat-value">{value}</span>
-              <span className="stat-label">{label}</span>
+              <span className="stat-value"><CountUp value={value} format={format} /></span>
+              <span className="stat-label">{label}<span className="stat-go" aria-hidden="true">›</span></span>
             </button>
           </li>
         ))}
       </ul>
+
+      <section className="shipped" aria-label="Shipped code at">
+        <h2 className="group-title">Shipped code at</h2>
+        <ul>
+          {SHIPPED_AT.map(([name, logo, to]) => (
+            <li key={name}>
+              <Go to={to} go={go} className="shipped-item">
+                <img src={logo} alt="" />
+                {name}
+              </Go>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <Featured />
 
       <section className="group">
         <h2 className="group-title">The story so far</h2>
@@ -133,10 +235,15 @@ export function Overview({ go, slot }) {
             </p>
           </div>
           <ol className="card timeline">
-            {STORY.map(([when, what]) => (
+            {STORY.map(([when, what, logo, to]) => (
               <li key={when}>
-                <span>{when}</span>
-                {what}
+                <Go to={to} go={go} className="tl-link">
+                  <img src={logo} alt="" />
+                  <span>
+                    <span className="tl-when">{when}</span>
+                    {what}
+                  </span>
+                </Go>
               </li>
             ))}
           </ol>
