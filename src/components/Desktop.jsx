@@ -1,6 +1,9 @@
 import { useEffect, useRef, useState } from "react";
 import portrait from "../assets/divanshu-grover.jpg";
-import mediar from "../assets/mediar.png";
+import mediar from "../assets/mediar.svg";
+import githubIcon from "../assets/github.svg";
+import mailIcon from "../assets/mail.svg";
+import contactsIcon from "../assets/contacts.svg";
 import screenpipe from "../assets/screenpipe.png";
 import algora from "../assets/algora.png";
 import { work } from "../data";
@@ -78,9 +81,9 @@ function Dock({ go, path }) {
     { label: "Mediar", img: mediar, action: () => go("/mediar"), on: path === "/mediar" },
     { label: "Recognition", img: algora, action: () => go("/recognition"), on: path === "/recognition" },
     { sep: true },
-    { label: "Résumé", glyph: ICONS.doc, href: base + "/resume" },
-    { label: "Email", glyph: "M3 5.5h14v9H3zM3.5 6l6.5 5 6.5-5", href: `mailto:${EMAIL}` },
-    { label: "GitHub", glyph: ICONS.branch, href: "https://github.com/divanshu-go" },
+    { label: "Résumé", img: contactsIcon, href: base + "/resume" },
+    { label: "Email", img: mailIcon, href: `mailto:${EMAIL}` },
+    { label: "GitHub", img: githubIcon, href: "https://github.com/divanshu-go" },
   ];
   return (
     <nav className="dock glass" ref={ref} onMouseMove={onMove} onMouseLeave={onLeave} aria-label="Dock">
@@ -89,7 +92,7 @@ function Dock({ go, path }) {
           <span key={i} className="dock-sep" />
         ) : it.href ? (
           <a key={it.label} className="dock-item" href={it.href} target={it.href.startsWith("http") ? "_blank" : undefined} rel="noreferrer" aria-label={it.label}>
-            <span className="dock-glyph"><Icon d={it.glyph} /></span>
+            <img src={it.img} alt="" />
             <span className="dock-tip">{it.label}</span>
           </a>
         ) : (

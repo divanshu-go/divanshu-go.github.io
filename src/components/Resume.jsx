@@ -6,7 +6,7 @@ import portrait from "../assets/divanshu-grover.jpg";
 import algora from "../assets/algora.png";
 import sponsors from "../assets/github-sponsors.png";
 import louis from "../assets/louis-beaumont.png";
-import mediar from "../assets/mediar.png";
+import mediar from "../assets/mediar.svg";
 import screenpipe from "../assets/screenpipe.png";
 import yc from "../assets/yc.svg";
 import { highlightsFor } from "../data";
