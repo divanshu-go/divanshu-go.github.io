@@ -66,7 +66,7 @@ export const COMPANIES = {
 
 // [when, what, logo, where it leads: a pane path or an external URL]
 const STORY = [
-  ["Sep 2024", "First merged pull requests, on Daytona's developer-environment CLI.", daytona, "/open-source"],
+  ["Sep 2024", "First merged PRs, on Daytona's developer-environment CLI.", daytona, "/open-source"],
   ["Nov 2024", "First contribution to screenpipe, followed by 56 paid bounties through Algora.", algora, "/recognition"],
   ["Jan 2025", "Joined Mediar as an open-source developer on Terminator.", mediar, "/mediar"],
   ["Mar 2026", "Joined screenpipe as a software engineer during its YC S26 batch.", screenpipe, "/screenpipe"],
@@ -126,7 +126,7 @@ function Featured() {
                 <span className="feat-org"><img src={f.logo} alt="" />{f.org}</span>
                 <h3>{f.title}</h3>
                 <p>{f.text}</p>
-                <span className="feat-cta">See the pull request ↗</span>
+                <span className="feat-cta">See the PR ↗</span>
               </span>
             </a>
           </li>
@@ -376,7 +376,7 @@ export function OpenSource() {
   return (
     <div className="os">
       <p className="pane-lede">
-        {elsewhereCount} more merged pull requests across {elsewhere.length} other projects.
+        {elsewhereCount} more merged PRs across {elsewhere.length} other projects.
       </p>
       <ul className="card list">
         {elsewhere.map((e) => (

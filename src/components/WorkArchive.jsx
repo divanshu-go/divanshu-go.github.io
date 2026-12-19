@@ -42,7 +42,7 @@ export default function WorkArchive({ slot }) {
   return (
     <div className="ar">
       <p className="pane-lede">
-        Every pull request I merged at screenpipe and Mediar, plus the commits I pushed directly:{" "}
+        Every PR I merged at screenpipe and Mediar, plus the commits I pushed directly:{" "}
         {work.length} pieces of work, each with the story of what changed and why.
       </p>
 
