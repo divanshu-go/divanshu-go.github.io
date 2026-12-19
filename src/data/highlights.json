@@ -31,7 +31,8 @@
    "screenpipe/screenpipe#3171",
    "screenpipe/screenpipe#4515",
    "screenpipe/screenpipe#3631",
-   "screenpipe/screenpipe#3656"
+   "screenpipe/screenpipe#3656",
+   "screenpipe/screenpipe#3406"
   ]
  },
  {
@@ -47,7 +48,7 @@
  },
  {
   "role": "screenpipe",
-  "bullet": "Eliminated eight crashes on macOS deep in native audio, menus and screen text recognition, upstreamed a fix to Tauri, and made recording recover by itself after the screen locks.",
+  "bullet": "Eliminated seven crashes on macOS deep in native audio, menus and screen text recognition, upstreamed a fix to Tauri, and made recording recover by itself after the screen locks.",
   "ids": [
    "screenpipe/screenpipe#3721",
    "screenpipe/screenpipe#3813",
@@ -82,7 +83,7 @@
  },
  {
   "role": "screenpipe",
-  "bullet": "Shielded the local server from malicious web pages and DNS rebinding, and made frame capture allocation-free.",
+  "bullet": "Shielded the local server from malicious web pages and DNS rebinding, and cut per-frame heap allocations in the capture cache from 16 to zero.",
   "ids": [
    "screenpipe/screenpipe#5520",
    "screenpipe/screenpipe#3704"
@@ -100,7 +101,7 @@
  },
  {
   "role": "screenpipe",
-  "bullet": "Made every release ship with confidence: notarized enterprise installers, Windows ARM64 builds, upgrades that no longer fail mid-install, and automated tests across all three desktop platforms.",
+  "bullet": "Hardened the release pipeline: notarized enterprise installers, Windows ARM64 builds, upgrades that no longer fail mid-install, and automated tests across all three desktop platforms.",
   "ids": [
    "screenpipe/screenpipe#3475",
    "screenpipe/screenpipe#4125",
@@ -170,7 +171,7 @@
    "mediar-ai/terminator#51",
    "mediar-ai/terminator#13"
   ],
-  "bullet": "Expanded what Terminator can automate: mouse control and drag, window transparency, launching any Windows app, and accurate screenshots across mixed-DPI monitors."
+  "bullet": "Expanded what Terminator can automate: mouse control and drag, window transparency, launching both classic and Store Windows apps, and accurate screenshots across mixed-DPI monitors."
  },
  {
   "role": "mediar",

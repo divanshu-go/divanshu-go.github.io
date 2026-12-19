@@ -4,8 +4,8 @@ import "../App.css";
 
 const ROLES = [
   ["all", "All work"],
-  ["screenpipe", "screenpipe · Mar–Sep 2026"],
-  ["mediar", "Mediar · Jan 2025–Feb 2026"],
+  ["screenpipe", "screenpipe"],
+  ["mediar", "Mediar"],
 ];
 const AREAS = [...new Set(work.map((w) => w.area))].sort();
 const fmt = (d) =>
@@ -26,7 +26,7 @@ export default function WorkPicker({ selection }) {
       .filter((w) => role === "all" || w.role === role)
       .filter((w) => !area || w.area === area)
       .filter((w) => !onlySelected || chosen.has(w.id))
-      .filter((w) => !q || `${w.title} ${w.paragraph} ${w.repo} ${w.number ?? ""}`.toLowerCase().includes(q))
+      .filter((w) => !q || `${w.bullet} ${w.paragraph} ${w.repo} ${w.number ?? ""}`.toLowerCase().includes(q))
       .sort((a, b) =>
         sort === "weight" ? b.weight - a.weight || b.date.localeCompare(a.date) : b.date.localeCompare(a.date),
       );
@@ -64,7 +64,7 @@ export default function WorkPicker({ selection }) {
         <div className="picker-filters">
           <input
             type="search"
-            placeholder="Search titles and paragraphs"
+            placeholder="Search the write-ups"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             aria-label="Search"
@@ -113,9 +113,8 @@ export default function WorkPicker({ selection }) {
                 {w.kind === "commit" && <span>direct commit</span>}
                 <span className={`weight w${w.weight}`}>{["", "Minor", "Solid", "Standout"][w.weight]}</span>
               </div>
-              <h2>{w.title}</h2>
+              <h2>{w.bullet}</h2>
               <p>{w.paragraph}</p>
-              <p className="card-bullet"><span>Résumé bullet</span>{w.bullet}</p>
             </div>
           </li>
         ))}

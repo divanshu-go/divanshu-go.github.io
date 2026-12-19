@@ -59,7 +59,7 @@ export default function Resume({ ids }) {
           <div className="job-head">
             <h3>
               <img className="org-logo" src={mediar} alt="" />
-              <a href="https://github.com/mediar-ai/terminator">Mediar, Inc.</a>
+              <a href="https://github.com/mediar-ai">Mediar, Inc.</a>
             </h3>
             <span className="when">Jan 2025 – Feb 2026</span>
           </div>
