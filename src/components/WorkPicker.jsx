@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { work } from "../selection";
+import { bulletsFor, work } from "../selection";
 import "../App.css";
 
 const ROLES = [
@@ -32,7 +32,7 @@ export default function WorkPicker({ selection }) {
       );
   }, [role, area, query, onlySelected, sort, chosen]);
 
-  const count = (r) => work.filter((w) => w.role === r && chosen.has(w.id)).length;
+  const count = (r) => bulletsFor(r, ids).length;
 
   return (
     <main className="picker">
@@ -87,7 +87,7 @@ export default function WorkPicker({ selection }) {
         <p className="picker-status">
           On résumé: <strong>{count("screenpipe")}</strong> screenpipe ·{" "}
           <strong>{count("mediar")}</strong> Mediar
-          <span> · about 6 per role fits one page</span>
+          <span> bullets after grouping related work</span>
           <button type="button" onClick={reset}>Reset to defaults</button>
         </p>
       </div>

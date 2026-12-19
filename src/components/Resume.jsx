@@ -9,12 +9,12 @@ import louis from "../assets/louis-beaumont.png";
 import mediar from "../assets/mediar.png";
 import screenpipe from "../assets/screenpipe.png";
 import yc from "../assets/yc.svg";
-import { selectedFor } from "../selection";
+import { bulletsFor } from "../selection";
 import "../App.css";
 
 export default function Resume({ ids }) {
   const bullets = (role) =>
-    selectedFor(role, ids).map((w) => <li key={w.id}>{w.bullet}</li>);
+    bulletsFor(role, ids).map((b) => <li key={b.key}>{b.text}</li>);
   return (
     <main className="resume">
       <header className="masthead">
@@ -65,7 +65,7 @@ export default function Resume({ ids }) {
             <span className="when">Jan 2025 – Feb 2026</span>
           </div>
           <div className="job-sub">
-            <em>Open Source Developer · Terminator, a Rust library for desktop automation</em>
+            <em>Open Source Developer · Terminator and screenpipe</em>
             <span>San Francisco, CA</span>
           </div>
           <ul>{bullets("mediar")}</ul>

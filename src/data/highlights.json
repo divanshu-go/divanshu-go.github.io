@@ -1,0 +1,153 @@
+[
+ {
+  "role": "screenpipe",
+  "bullet": "Brought Claude Code, Codex, Cursor and Copilot into screenpipe chat over the Agent Client Protocol and HTTP MCP, with streamed output, permission gating and tools that read the user’s local screen and audio.",
+  "ids": [
+   "screenpipe/screenpipe#5921",
+   "screenpipe/screenpipe#5627",
+   "screenpipe/screenpipe#5966",
+   "screenpipe/screenpipe#5967"
+  ]
+ },
+ {
+  "role": "screenpipe",
+  "bullet": "Rebuilt the chat agent’s command queue with per-request waiters, refcounted aborts and idle timeouts, ending races between aborts, model switches and prompts.",
+  "ids": [
+   "screenpipe/screenpipe#5659",
+   "screenpipe/screenpipe#5669",
+   "screenpipe/screenpipe#4082",
+   "screenpipe/screenpipe#2598"
+  ]
+ },
+ {
+  "role": "screenpipe",
+  "bullet": "Added real-time echo cancellation (WebRTC AEC3, and macOS VoiceProcessingIO in our cpal fork) and Bluetooth-aware gap filling that stopped Whisper hallucinating on dropped packets.",
+  "ids": [
+   "screenpipe/screenpipe#4554",
+   "screenpipe/screenpipe@a2e58a5",
+   "screenpipe/cpal#3",
+   "screenpipe/cpal@99f7c0f",
+   "screenpipe/screenpipe#2947",
+   "screenpipe/screenpipe#3171",
+   "screenpipe/screenpipe#4515",
+   "screenpipe/screenpipe#3631",
+   "screenpipe/screenpipe#3656"
+  ]
+ },
+ {
+  "role": "screenpipe",
+  "bullet": "Fixed meeting transcripts that dropped remote participants, duplicated lines, split mid-call, attached to the wrong device or lost speaker renames, by matching audio on direction and device in SQL.",
+  "ids": [
+   "screenpipe/screenpipe#3776",
+   "screenpipe/screenpipe#4894",
+   "screenpipe/screenpipe#3778",
+   "screenpipe/screenpipe#3836",
+   "screenpipe/screenpipe#5024"
+  ]
+ },
+ {
+  "role": "screenpipe",
+  "bullet": "Fixed eight macOS crashes at the Rust, Objective-C and Swift boundary, including use-after-frees in CoreAudio Process Tap and the tray menu (upstreamed to tauri-apps/muda), and capture that stayed dead after a locked-screen restart.",
+  "ids": [
+   "screenpipe/screenpipe#3721",
+   "screenpipe/screenpipe#3813",
+   "screenpipe/muda@94e592e",
+   "screenpipe/screenpipe#4709",
+   "screenpipe/screenpipe#4550",
+   "screenpipe/screenpipe#5141",
+   "screenpipe/screenpipe#4459",
+   "screenpipe/screenpipe#3990",
+   "screenpipe/screenpipe#3916",
+   "screenpipe/screenpipe#3705",
+   "screenpipe/screenpipe#2601",
+   "screenpipe/screenpipe#5404",
+   "screenpipe/screenpipe#5004",
+   "screenpipe/screenpipe#3595",
+   "screenpipe/screenpipe#2670"
+  ]
+ },
+ {
+  "role": "screenpipe",
+  "bullet": "Built native macOS features: ASWebAuthenticationSession sign-in, drag-to-grant permissions, and live per-monitor previews and pause in the tray from the ScreenCaptureKit stream.",
+  "ids": [
+   "screenpipe/screenpipe#4004",
+   "screenpipe/screenpipe#3898",
+   "screenpipe/screenpipe#4950",
+   "screenpipe/screenpipe#4729",
+   "screenpipe/sck-rs#9",
+   "screenpipe/screenpipe#3948",
+   "screenpipe/screenpipe#3888",
+   "screenpipe/screenpipe#2593"
+  ]
+ },
+ {
+  "role": "screenpipe",
+  "bullet": "Locked the local control server against hostile web pages and DNS rebinding, and cut capture hot-cache heap allocations from 16 per frame to zero with Arc<str>.",
+  "ids": [
+   "screenpipe/screenpipe#5520",
+   "screenpipe/screenpipe#3704"
+  ]
+ },
+ {
+  "role": "screenpipe",
+  "bullet": "Rebuilt the agent’s built-in browser as a Tauri child WebView, removing a CPU-heavy polling loop, with one persisted cookie-consent permission checked against Keychain before Safe Storage access.",
+  "ids": [
+   "screenpipe/screenpipe#3400",
+   "screenpipe/screenpipe@915de37",
+   "screenpipe/screenpipe#3766",
+   "screenpipe/screenpipe#3768"
+  ]
+ },
+ {
+  "role": "screenpipe",
+  "bullet": "Hardened releases: notarized enterprise installers, reliable Windows upgrades, harnesses for npm packages and the signed updater, and WebdriverIO tests on three OSes.",
+  "ids": [
+   "screenpipe/screenpipe#3475",
+   "screenpipe/screenpipe#4125",
+   "screenpipe/screenpipe#3553",
+   "screenpipe/screenpipe#3521",
+   "screenpipe/screenpipe#2524",
+   "screenpipe/screenpipe#3679",
+   "screenpipe/screenpipe#4421",
+   "screenpipe/screenpipe#2442"
+  ]
+ },
+ {
+  "role": "mediar",
+  "bullet": "Wrote Terminator’s Node.js and Python (PyO3) bindings and added mouse control and drag to its automation API.",
+  "ids": [
+   "mediar-ai/terminator#39",
+   "mediar-ai/terminator#29",
+   "mediar-ai/terminator#18"
+  ]
+ },
+ {
+  "role": "mediar",
+  "bullet": "Ported Terminator to Linux and the Mediar app to Windows ARM64, and packaged the CLI so npm install -g terminator-cli installs the right native binary on every platform.",
+  "ids": [
+   "mediar-ai/terminator#69",
+   "mediar-ai/mediar-app#13",
+   "mediar-ai/terminator#363"
+  ]
+ },
+ {
+  "role": "mediar",
+  "bullet": "Fixed UI-element screenshots across mixed-DPI monitors and the wrapper that restarts a crashed MCP server; built Vagrant Windows VMs for automation work.",
+  "ids": [
+   "mediar-ai/terminator#61",
+   "mediar-ai/terminator#350",
+   "mediar-ai/terminator#152",
+   "mediar-ai/terminator#121"
+  ]
+ },
+ {
+  "role": "mediar",
+  "bullet": "On screenpipe, built an enterprise Windows build for Intune, timeline frame actions, Linux browser-URL detection and end-to-end CI on Windows and Linux.",
+  "ids": [
+   "screenpipe/screenpipe#2306",
+   "screenpipe/screenpipe#2234",
+   "screenpipe/screenpipe#1688",
+   "screenpipe/screenpipe#1766"
+  ]
+ }
+]
