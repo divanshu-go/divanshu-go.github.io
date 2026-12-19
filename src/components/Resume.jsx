@@ -85,7 +85,7 @@ export default function Resume() {
           <img className="org-logo" src={sponsors} alt="" />
           <p><a href="https://github.com/sponsors/divanshu-go"><strong>GitHub Sponsors</strong></a> ·{" "}
             <a className="person" href="https://github.com/louis030195"><img className="avatar" src={louis} alt="" />Louis Beaumont</a>{" "}
-            gave $7,050 in 13 sponsorships for my screenpipe and Mediar work.</p>
+            gave $10,050 in 16 sponsorships for my screenpipe and Mediar work.</p>
         </div>
       </section>
 

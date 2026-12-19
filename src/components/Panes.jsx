@@ -10,6 +10,8 @@ import screenpipe from "../assets/screenpipe.png";
 import yc from "../assets/yc.svg";
 import mailIcon from "../assets/mail.svg";
 import featAgents from "../assets/feat-agents.webp";
+import featPermissions from "../assets/feat-permissions.webp";
+import featSidebar from "../assets/feat-sidebar.webp";
 import featTray from "../assets/feat-tray.webp";
 import featTerminator from "../assets/feat-terminator.webp";
 import githubIcon from "../assets/github.svg";
@@ -33,7 +35,8 @@ const LOGOS = {
 };
 
 export const ALGORA = { amount: 4617, bounties: 56 };
-export const SPONSORS = { amount: 7050, count: 13 };
+// GitHub Sponsors export: 16 settled one-time payments from Louis Beaumont, Dec 2025 – Aug 2026.
+export const SPONSORS = { amount: 10050, count: 16 };
 export const EMAIL = "divanshugrover2009@gmail.com";
 const money = (n) => "$" + n.toLocaleString("en-US");
 
@@ -84,6 +87,16 @@ const SHIPPED_AT = [
 // Three standout pieces of work, each shown with the screenshot from its pull request.
 const FEATURED = [
   {
+    wide: true, shot: featPermissions, org: "screenpipe", logo: screenpipe, url: "https://github.com/screenpipe/screenpipe/pull/3898",
+    title: "Drag-to-grant macOS permissions",
+    text: "Instead of sending people into System Settings to hunt for a toggle, screenpipe shows a floating panel with its icon to drag straight into the list, and holds back capture until access is granted.",
+  },
+  {
+    wide: true, shot: featSidebar, org: "screenpipe", logo: screenpipe, url: "https://github.com/screenpipe/screenpipe/pull/2593",
+    title: "A translucent macOS sidebar",
+    text: "Native window vibrancy gives screenpipe's sidebar the frosted-glass look of a Mac app, synced with light, dark and automatic appearance.",
+  },
+  {
     shot: featAgents, org: "screenpipe", logo: screenpipe, url: "https://github.com/screenpipe/screenpipe/pull/5921",
     title: "Coding agents inside screenpipe",
     text: "Claude Code, Codex, Cursor and Copilot running in screenpipe chat over the Agent Client Protocol, streaming live output with the user's screen and audio as context.",
@@ -106,7 +119,7 @@ function Featured() {
       <h2 className="group-title">Featured work</h2>
       <ul className="featured">
         {FEATURED.map((f) => (
-          <li key={f.url}>
+          <li key={f.url} className={f.wide ? "feat-wide" : ""}>
             <a className="feat card" href={f.url} target="_blank" rel="noreferrer">
               <span className="feat-shot"><img src={f.shot} alt={f.title} loading="lazy" /></span>
               <span className="feat-body">
