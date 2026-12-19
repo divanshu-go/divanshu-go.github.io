@@ -16,7 +16,7 @@
   --glass-edge: rgba(255, 255, 255, .7);
   --glass-shadow: 0 1px 0 rgba(255, 255, 255, .6) inset, 0 0 0 .5px rgba(0, 0, 0, .12), 0 16px 40px rgba(0, 0, 0, .16);
   --selected: rgba(0, 0, 0, .07);
-  --wall: url("./assets/wallpaper.svg") center / cover no-repeat, #1f4fd4;
+  --wall: url("./assets/wallpaper.webp") center / cover no-repeat, #2a5bd0;
   color-scheme: light dark;
 }
 @media (prefers-color-scheme: dark) {
@@ -32,7 +32,7 @@
     --glass-edge: rgba(255, 255, 255, .14);
     --glass-shadow: 0 1px 0 rgba(255, 255, 255, .12) inset, 0 0 0 .5px rgba(0, 0, 0, .6), 0 18px 48px rgba(0, 0, 0, .5);
     --selected: rgba(255, 255, 255, .1);
-    --wall: url("./assets/wallpaper-dark.svg") center / cover no-repeat, #0b1d6e;
+    --wall: url("./assets/wallpaper-dark.webp") center / cover no-repeat, #0b1d6e;
   }
 }
 
