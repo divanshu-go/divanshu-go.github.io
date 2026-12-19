@@ -1,6 +1,6 @@
 import portrait from "../assets/divanshu-grover.jpg";
 import algora from "../assets/algora.png";
-import sponsors from "../assets/github-sponsors.svg";
+import sponsors from "../assets/github-sponsors.png";
 import louis from "../assets/louis-beaumont.png";
 import mediar from "../assets/mediar.png";
 import screenpipe from "../assets/screenpipe.png";
@@ -28,7 +28,7 @@ export default function Resume() {
       <section>
         <h2>Experience</h2>
         <article>
-          <h3><img className="org-logo" src={screenpipe} alt="" /><a href="https://github.com/screenpipe/screenpipe">screenpipe</a> <span className="batch"><img className="org-logo" src={yc} alt="" /> YC S26</span></h3>
+          <h3><img className="org-logo" src={screenpipe} alt="" /><a href="https://github.com/screenpipe/screenpipe">screenpipe</a> <span className="batch"><img src={yc} alt="" />YC S26</span></h3>
           <p className="role">Software Engineer <span className="byline"> · Mar 2026 – Sep 2026 · San Francisco, CA</span></p>
           <p className="intro">Screenpipe records screen and audio activity locally. The team merged 131 of my pull requests into its main repository.</p>
           <ul>
@@ -57,8 +57,9 @@ export default function Resume() {
       </section>
       <section>
         <h2>Open-source funding</h2>
-        <p className="funding-line"><strong><img className="org-logo" src={algora} alt="" /><a href="https://algora.io/divanshu-go">Algora</a></strong> · Earned $4,617 from 56 paid bounties across four projects.</p>
-        <p className="funding-line"><strong><img className="org-logo" src={sponsors} alt="" /><a href="https://github.com/sponsors/divanshu-go">GitHub Sponsors</a></strong> · <a href="https://github.com/louis030195"><img className="avatar" src={louis} alt="" />Louis Beaumont</a> supported my open-source work with 13 one-time sponsorships totaling $7,050.</p>
+        <p className="funding-line"><strong><img className="org-logo" src={algora} alt="" /><a href="https://algora.io/divanshu-go">Algora</a></strong> · Earned $4,617 from 56 bounties for my work on screenpipe.</p>
+        <p className="funding-line"><strong><img className="org-logo" src={sponsors} alt="" /><a href="https://github.com/sponsors/divanshu-go">GitHub Sponsors</a></strong></p>
+        <p className="sponsor-credit"><a href="https://github.com/louis030195"><img className="avatar" src={louis} alt="" />Louis Beaumont</a> gave $7,050 in 13 one-time sponsorships for my open-source work on screenpipe and mediar.ai.</p>
       </section>
       <footer>
         <a href={import.meta.env.BASE_URL + "Divanshu-Grover-Resume.pdf"} download>Download PDF</a>
