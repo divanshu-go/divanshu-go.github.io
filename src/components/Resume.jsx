@@ -26,21 +26,21 @@ export default function Resume() {
       <section>
         <h2>Profile</h2>
         <p>Divanshu Grover builds open-source developer tools. At screenpipe (YC S26),
-          he works on the Rust software that gives AI agents access to screen and audio
+          he worked on the Rust software that gives AI agents access to screen and audio
           activity captured on a user’s computer. His earlier work at Mediar focused on
           Windows automation and the tools developers use to install and run it.</p>
       </section>
       <section>
         <h2>Experience</h2>
         <article className="position">
-          <div className="dates">Mar 2026 – Present<small>San Francisco, CA</small></div>
+          <div className="dates">Mar 2026 – Sep 2026<small>San Francisco, CA</small></div>
           <div className="details">
             <img className="company-mark" alt="" src={screenpipe} />
             <h3>Software Engineer</h3>
             <p className="organization"><a href="https://github.com/screenpipe/screenpipe">screenpipe</a> <img className="yc-mark" src={yc} alt="" /> YC S26</p>
             <ul>
-              <li>Contribute to the Rust core for local screen and audio capture.</li>
-              <li>Maintain cross-platform builds for Windows and macOS.</li>
+              <li>Contributed to the Rust core for local screen and audio capture.</li>
+              <li>Maintained cross-platform builds for Windows and macOS.</li>
             </ul>
           </div>
         </article>
