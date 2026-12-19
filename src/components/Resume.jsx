@@ -1,4 +1,10 @@
 import portrait from "../assets/divanshu-grover.jpg";
+import algora from "../assets/algora.png";
+import sponsors from "../assets/github-sponsors.svg";
+import louis from "../assets/louis-beaumont.png";
+import mediar from "../assets/mediar.png";
+import screenpipe from "../assets/screenpipe.png";
+import yc from "../assets/yc.svg";
 import "../App.css";
 
 export default function Resume() {
@@ -29,8 +35,9 @@ export default function Resume() {
         <article className="position">
           <div className="dates">Mar 2026 – Present<small>San Francisco, CA</small></div>
           <div className="details">
+            <img className="company-mark" alt="" src={screenpipe} />
             <h3>Software Engineer</h3>
-            <p className="organization"><a href="https://github.com/screenpipe/screenpipe">screenpipe</a> (YC S26)</p>
+            <p className="organization"><a href="https://github.com/screenpipe/screenpipe">screenpipe</a> <img className="yc-mark" src={yc} alt="" /> YC S26</p>
             <ul>
               <li>Contribute to the Rust core for local screen and audio capture.</li>
               <li>Maintain cross-platform builds for Windows and macOS.</li>
@@ -40,6 +47,7 @@ export default function Resume() {
         <article className="position">
           <div className="dates">Jan 2025 – Feb 2026<small>San Francisco, CA</small></div>
           <div className="details">
+            <img className="company-mark" alt="" src={mediar} />
             <h3>Open Source Developer</h3>
             <p className="organization">Mediar, Inc.</p>
             <ul>
@@ -58,8 +66,8 @@ export default function Resume() {
       <section>
         <h2>Open-source achievements</h2>
         <div className="achievements">
-          <div><h3>56 paid bounties</h3><p>Completed work across four projects, earning $4,617 through <a href="https://algora.io/divanshu-go">Algora</a>.</p></div>
-          <div><h3>$7,050 in sponsorships</h3><p>Received support for open-source work through GitHub Sponsors.</p></div>
+          <div><h3><img className="achievement-mark" src={algora} alt="" />56 paid bounties</h3><p>Completed work across four projects, earning $4,617 through <a href="https://algora.io/divanshu-go">Algora</a>.</p></div>
+          <div><h3><img className="achievement-mark" src={sponsors} alt="" />$7,050 in sponsorships</h3><p>Received 13 one-time sponsorships from <a className="sponsor-name" href="https://github.com/louis030195"><img className="sponsor-avatar" src={louis} alt="" />Louis Beaumont</a> through <a href="https://github.com/sponsors/divanshu-go">GitHub Sponsors</a>.</p></div>
         </div>
       </section>
       <section>
