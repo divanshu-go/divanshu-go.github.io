@@ -9,13 +9,12 @@ import louis from "../assets/louis-beaumont.png";
 import mediar from "../assets/mediar.png";
 import screenpipe from "../assets/screenpipe.png";
 import yc from "../assets/yc.svg";
+import { selectedFor } from "../selection";
 import "../App.css";
 
-const PR = ({ repo, n, children }) => (
-  <a href={`https://github.com/${repo}/pull/${n}`}>{children}</a>
-);
-
-export default function Resume() {
+export default function Resume({ ids }) {
+  const bullets = (role) =>
+    selectedFor(role, ids).map((w) => <li key={w.id}>{w.bullet}</li>);
   return (
     <main className="resume">
       <header className="masthead">
@@ -54,25 +53,7 @@ export default function Resume() {
             <em>Software Engineer</em>
             <span>San Francisco, CA</span>
           </div>
-          <ul>
-            <li>Connected Claude Code, Codex and Cursor to screenpipe chat over the{" "}
-              <PR repo="screenpipe/screenpipe" n={5921}>Agent Client Protocol</PR>, so each
-              agent can work with the user’s locally recorded screen and audio.</li>
-            <li>Added <PR repo="screenpipe/screenpipe" n={4554}>echo cancellation</PR> with
-              WebRTC AEC3, using the speaker stream as the reference to clean the microphone
-              track before transcription. Added WASAPI echo cancellation on Windows.</li>
-            <li>Cut heap allocations in the capture hot cache from 16 per frame to{" "}
-              <PR repo="screenpipe/screenpipe" n={3704}>zero</PR> by sharing frame metadata as{" "}
-              <code>Arc&lt;str&gt;</code>.</li>
-            <li><PR repo="screenpipe/screenpipe" n={5520}>Locked down the local control server</PR>{" "}
-              against hostile web pages and DNS rebinding, and stopped the app sending its local
-              API key to remote URLs.</li>
-            <li>Shipped <PR repo="screenpipe/screenpipe" n={2442}>Windows ARM64</PR> builds,
-              signing and installers alongside x64, and moved the end-to-end tests to run on
-              Windows, macOS and Linux.</li>
-            <li>Moved speech-model downloads off the startup path, so a fresh install shows its
-              first captured frame while the models are still downloading.</li>
-          </ul>
+          <ul>{bullets("screenpipe")}</ul>
         </article>
 
         <article className="job">
@@ -87,17 +68,7 @@ export default function Resume() {
             <em>Open Source Developer · Terminator, a Rust library for desktop automation</em>
             <span>San Francisco, CA</span>
           </div>
-          <ul>
-            <li>Wrote the <PR repo="mediar-ai/terminator" n={39}>Node.js and Python bindings</PR>{" "}
-              (PyO3), letting developers find UI elements, drive them and take screenshots from
-              either language.</li>
-            <li>Added <PR repo="mediar-ai/terminator" n={69}>Linux support</PR> and Windows ARM64
-              builds, then published npm packages and Python wheels for every platform.</li>
-            <li>Packaged the CLI so <code>npm install -g terminator-cli</code> installs the right
-              native binary on Linux, macOS or Windows.</li>
-            <li>Captured UI elements correctly across monitors with different display scales, and
-              fixed the Windows wrapper that restarts the MCP server after a crash.</li>
-          </ul>
+          <ul>{bullets("mediar")}</ul>
         </article>
       </section>
 
@@ -131,6 +102,7 @@ export default function Resume() {
       <footer>
         <a href={import.meta.env.BASE_URL + "Divanshu-Grover-Resume.pdf"} download>Download PDF</a>
         <button type="button" onClick={() => window.print()}>Print</button>
+        <a href="#/work">Choose what to show</a>
       </footer>
     </main>
   );
