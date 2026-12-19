@@ -1,21 +1,22 @@
 import { useMemo, useState } from "react";
 import { fmtMonth as fmt, work } from "../data";
-import "../App.css";
 
 const ROLES = [
-  ["all", "All work"],
+  ["all", "All"],
   ["screenpipe", "screenpipe"],
   ["mediar", "Mediar"],
 ];
 const AREAS = [...new Set(work.map((w) => w.area))].sort();
 
-const initialRole = () => {
+const roleFromUrl = () => {
   const org = new URLSearchParams(window.location.search).get("org");
   return ROLES.some(([key]) => key === org) ? org : "all";
 };
 
+// The full archive as a pane: a segmented control, search and a list of
+// expandable rows, like a Mail or Notes list.
 export default function WorkArchive() {
-  const [role, setRole] = useState(initialRole);
+  const [role, setRole] = useState(roleFromUrl);
   const [area, setArea] = useState("");
   const [query, setQuery] = useState("");
   const [sort, setSort] = useState("date");
@@ -32,23 +33,18 @@ export default function WorkArchive() {
   }, [role, area, query, sort]);
 
   return (
-    <main className="picker">
-      <header className="picker-head">
-        <div>
-          <h1>The full archive</h1>
-          <p>
-            Every pull request I merged at screenpipe and Mediar, plus the commits I pushed
-            directly: {work.length} pieces of work, each with the story of what changed and why.
-          </p>
-        </div>
-        <a className="picker-back" href={import.meta.env.BASE_URL}>← Back to portfolio</a>
-      </header>
+    <div className="ar">
+      <p className="pane-lede">
+        Every pull request I merged at screenpipe and Mediar, plus the commits I pushed directly:{" "}
+        {work.length} pieces of work, each with the story of what changed and why.
+      </p>
 
-      <div className="picker-bar">
-        <div className="picker-tabs" role="tablist">
+      <div className="ar-bar">
+        <div className="segmented" role="tablist" aria-label="Company">
           {ROLES.map(([key, label]) => (
             <button
               key={key}
+              type="button"
               role="tab"
               aria-selected={role === key}
               className={role === key ? "on" : ""}
@@ -58,49 +54,42 @@ export default function WorkArchive() {
             </button>
           ))}
         </div>
-        <div className="picker-filters">
-          <input
-            type="search"
-            placeholder="Search the write-ups"
-            value={query}
-            onChange={(e) => setQuery(e.target.value)}
-            aria-label="Search"
-          />
-          <select value={area} onChange={(e) => setArea(e.target.value)} aria-label="Area">
-            <option value="">All areas</option>
-            {AREAS.map((a) => (
-              <option key={a}>{a}</option>
-            ))}
-          </select>
-          <select value={sort} onChange={(e) => setSort(e.target.value)} aria-label="Sort">
-            <option value="date">Newest first</option>
-            <option value="weight">Highlights first</option>
-          </select>
-        </div>
+        <label className="search">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.6" /><path d="m10.4 10.4 3.4 3.4" /></svg>
+          <input type="search" placeholder="Search" value={query} onChange={(e) => setQuery(e.target.value)} aria-label="Search the archive" />
+        </label>
+        <select value={area} onChange={(e) => setArea(e.target.value)} aria-label="Area">
+          <option value="">All areas</option>
+          {AREAS.map((a) => (
+            <option key={a}>{a}</option>
+          ))}
+        </select>
+        <select value={sort} onChange={(e) => setSort(e.target.value)} aria-label="Sort">
+          <option value="date">Newest first</option>
+          <option value="weight">Highlights first</option>
+        </select>
       </div>
 
-      <p className="picker-count">Showing {shown.length}</p>
+      <p className="ar-count">{shown.length} items</p>
 
-      <ol className="picker-list">
+      <ol className="card list">
         {shown.map((w) => (
-          <li key={w.id} className="card">
-            <div className="card-body">
-              <div className="card-meta">
-                <a href={w.url} target="_blank" rel="noreferrer">
-                  {w.repo}
-                  {w.kind === "pr" ? ` #${w.number}` : ` @${w.url.split("/").pop().slice(0, 7)}`}
-                </a>
-                <span>{fmt(w.date)}</span>
-                <span>{w.area}</span>
-                {w.kind === "pr" && w.commits > 1 && <span>{w.commits} commits</span>}
-                {w.kind === "commit" && <span>direct commit</span>}
-              </div>
-              <h2>{w.bullet}</h2>
+          <li key={w.id}>
+            <details className="ar-row">
+              <summary>
+                <span className="ar-title">{w.bullet}</span>
+                <span className="ar-meta">
+                  {w.repo.split("/")[1]} {w.kind === "pr" ? `#${w.number}` : "commit"} · {fmt(w.date)} · {w.area}
+                </span>
+              </summary>
               <p>{w.paragraph}</p>
-            </div>
+              <a href={w.url} target="_blank" rel="noreferrer">
+                View on GitHub ↗
+              </a>
+            </details>
           </li>
         ))}
       </ol>
-    </main>
+    </div>
   );
 }
