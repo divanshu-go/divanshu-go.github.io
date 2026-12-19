@@ -46,7 +46,7 @@ export default function Resume() {
               </ul>
             </article>
             <article>
-              <h3><img src={mediar} alt="" />Mediar, Inc.</h3>
+              <h3><img className="detail-logo" src={mediar} alt="" />Mediar, Inc.</h3>
               <p className="role">Open Source Developer</p>
               <p className="byline">Jan 2025 – Feb 2026 · San Francisco, CA</p>
               <p className="intro">Worked on <a href="https://github.com/mediar-ai/terminator">Terminator</a>, a Rust library for automating desktop apps.</p>
@@ -60,8 +60,8 @@ export default function Resume() {
           </section>
           <section className="contributions">
             <h2>Other open-source work</h2>
-            <p><a className="project-name" href="https://github.com/daytonaio/daytona"><img src={daytona} alt="" />Daytona</a>. Added Git ahead/behind counts for each project and <a href="https://github.com/daytonaio/daytona/pull/1275">SSH option forwarding</a> to the workspace CLI. Daytona merged 11 of my pull requests.</p>
-            <p><a className="project-name" href="https://github.com/nushell/reedline"><img src={nushell} alt="" />Nushell</a>. Fixed a <a href="https://github.com/nushell/reedline/pull/903">Reedline completion bug</a> so the shell highlights the part of a suggestion that matches what you typed.</p>
+            <p><a className="project-name" href="https://github.com/daytonaio/daytona"><img className="detail-logo" src={daytona} alt="" />Daytona</a>. Added Git ahead/behind counts for each project and <a href="https://github.com/daytonaio/daytona/pull/1275">SSH option forwarding</a> to the workspace CLI. Daytona merged 11 of my pull requests.</p>
+            <p><a className="project-name" href="https://github.com/nushell/reedline"><img className="detail-logo" src={nushell} alt="" />Nushell</a>. Fixed a <a href="https://github.com/nushell/reedline/pull/903">Reedline completion bug</a> so the shell highlights the part of a suggestion that matches what you typed.</p>
           </section>
         </div>
         <aside aria-label="Skills and open-source funding">
@@ -78,7 +78,7 @@ export default function Resume() {
             <p>Earned $4,617 from 56 paid bounties across four projects.</p>
             <ul className="org-list" aria-label="Organizations featured on my Algora profile">
               <li><a href="https://github.com/screenpipe/screenpipe"><img src={screenpipe} alt="" />mediar.ai</a></li>
-              <li><a href="https://github.com/spaceandtimefdn/sxt-proof-of-sql" title="Space and Time: Proof of SQL"><img src={spaceAndTime} alt="" />Space and Time</a></li>
+              <li><a href="https://github.com/spaceandtimefdn/sxt-proof-of-sql" title="Space and Time: Proof of SQL"><img className="detail-logo" src={spaceAndTime} alt="" />Space and Time</a></li>
               <li><a href="https://github.com/tscircuit"><img src={tscircuit} alt="" />tscircuit</a></li>
             </ul>
             <h3><img src={sponsors} alt="" /><a href="https://github.com/sponsors/divanshu-go">GitHub Sponsors</a></h3>
