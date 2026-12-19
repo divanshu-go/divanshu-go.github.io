@@ -92,7 +92,7 @@ body { margin: 0; background: #e9e8e4; color: var(--body); font: 18px/1.45 var(-
   .masthead { padding-bottom: 12px; }
   .summary { margin-top: 10px; }
   .resume section { margin-top: 13px; }
-  .resume h2 { margin-bottom: 7px; }
+  .resume h2 { margin-bottom: 7px; letter-spacing: .06em; font-size: .82em; }
   .job + .job { margin-top: 10px; }
   .resume li { margin-top: 2px; }
   .resume footer { display: none; }

@@ -12,13 +12,16 @@ import yc from "../assets/yc.svg";
 import { bulletsFor } from "../selection";
 import "../App.css";
 
+// ?photo=0 renders the photo-free version used for the ATS PDF.
+const showPhoto = new URLSearchParams(window.location.search).get("photo") !== "0";
+
 export default function Resume({ ids }) {
   const bullets = (role) =>
     bulletsFor(role, ids).map((b) => <li key={b.key}>{b.text}</li>);
   return (
     <main className="resume">
       <header className="masthead">
-        <img className="portrait" src={portrait} width="459" height="459" alt="Divanshu Grover" />
+        {showPhoto && <img className="portrait" src={portrait} width="459" height="459" alt="Divanshu Grover" />}
         <div className="identity">
           <h1>Divanshu Grover</h1>
           <p className="tagline">Software Engineer · Rust, desktop systems &amp; developer tools</p>
@@ -50,7 +53,7 @@ export default function Resume({ ids }) {
           </div>
           <div className="job-sub">
             <em>Software Engineer</em>
-            <span>San Francisco, CA</span>
+            <span>Remote</span>
           </div>
           <ul>{bullets("screenpipe")}</ul>
         </article>
@@ -65,7 +68,7 @@ export default function Resume({ ids }) {
           </div>
           <div className="job-sub">
             <em>Open Source Developer · Terminator and mediar-app</em>
-            <span>San Francisco, CA</span>
+            <span>Remote</span>
           </div>
           <ul>{bullets("mediar")}</ul>
         </article>
@@ -100,6 +103,7 @@ export default function Resume({ ids }) {
 
       <footer>
         <a href={import.meta.env.BASE_URL + "Divanshu-Grover-Resume.pdf"} download>Download PDF</a>
+        <a href={import.meta.env.BASE_URL + "Divanshu-Grover-Resume-No-Photo.pdf"} download>PDF without photo</a>
         <button type="button" onClick={() => window.print()}>Print</button>
         <a href="#/work">Choose what to show</a>
       </footer>
