@@ -7,7 +7,8 @@
    "screenpipe/screenpipe#5627",
    "screenpipe/screenpipe#5966",
    "screenpipe/screenpipe#5967"
-  ]
+  ],
+  "title": "Coding agents inside screenpipe"
  },
  {
   "role": "screenpipe",
@@ -17,7 +18,8 @@
    "screenpipe/screenpipe#5669",
    "screenpipe/screenpipe#4082",
    "screenpipe/screenpipe#2598"
-  ]
+  ],
+  "title": "A chat pipeline that holds up"
  },
  {
   "role": "screenpipe",
@@ -33,7 +35,8 @@
    "screenpipe/screenpipe#3631",
    "screenpipe/screenpipe#3656",
    "screenpipe/screenpipe#3406"
-  ]
+  ],
+  "title": "Clean audio"
  },
  {
   "role": "screenpipe",
@@ -44,7 +47,8 @@
    "screenpipe/screenpipe#3778",
    "screenpipe/screenpipe#3836",
    "screenpipe/screenpipe#5024"
-  ]
+  ],
+  "title": "Meeting transcripts you can trust"
  },
  {
   "role": "screenpipe",
@@ -65,7 +69,8 @@
    "screenpipe/screenpipe#5004",
    "screenpipe/screenpipe#3595",
    "screenpipe/screenpipe#2670"
-  ]
+  ],
+  "title": "A rock-solid macOS app"
  },
  {
   "role": "screenpipe",
@@ -79,7 +84,8 @@
    "screenpipe/screenpipe#3948",
    "screenpipe/screenpipe#3888",
    "screenpipe/screenpipe#2593"
-  ]
+  ],
+  "title": "Native macOS experiences"
  },
  {
   "role": "screenpipe",
@@ -87,7 +93,8 @@
   "ids": [
    "screenpipe/screenpipe#5520",
    "screenpipe/screenpipe#3704"
-  ]
+  ],
+  "title": "Security and performance"
  },
  {
   "role": "screenpipe",
@@ -97,7 +104,8 @@
    "screenpipe/screenpipe@915de37",
    "screenpipe/screenpipe#3766",
    "screenpipe/screenpipe#3768"
-  ]
+  ],
+  "title": "The agent's own browser"
  },
  {
   "role": "screenpipe",
@@ -111,7 +119,8 @@
    "screenpipe/screenpipe#3679",
    "screenpipe/screenpipe#4421",
    "screenpipe/screenpipe#2442"
-  ]
+  ],
+  "title": "Releases that ship with confidence"
  },
  {
   "role": "screenpipe",
@@ -121,7 +130,8 @@
    "screenpipe/screenpipe#2234",
    "screenpipe/screenpipe#1688",
    "screenpipe/screenpipe#1766"
-  ]
+  ],
+  "title": "Before the job: open-source contributor"
  },
  {
   "role": "mediar",
@@ -129,7 +139,8 @@
    "mediar-ai/terminator#39",
    "mediar-ai/terminator#55"
   ],
-  "bullet": "Opened Terminator to JavaScript and Python developers with Node.js and Python SDKs, published from CI."
+  "bullet": "Opened Terminator to JavaScript and Python developers with Node.js and Python SDKs, published from CI.",
+  "title": "Node.js and Python SDKs"
  },
  {
   "role": "mediar",
@@ -140,7 +151,8 @@
    "mediar-ai/terminator#171",
    "mediar-ai/terminator#172"
   ],
-  "bullet": "Took Terminator to Linux, then hardened app launching, UI actions and the MCP server on Linux and macOS."
+  "bullet": "Took Terminator to Linux, then hardened app launching, UI actions and the MCP server on Linux and macOS.",
+  "title": "Terminator on Linux"
  },
  {
   "role": "mediar",
@@ -151,7 +163,8 @@
    "mediar-ai/terminator#140",
    "mediar-ai/terminator#145"
   ],
-  "bullet": "Brought Terminator and the Mediar app to Windows on ARM, from native and cross-compiled builds to ARM64 packages for npm and Python, with CI on all four platforms."
+  "bullet": "Brought Terminator and the Mediar app to Windows on ARM, from native and cross-compiled builds to ARM64 packages for npm and Python, with CI on all four platforms.",
+  "title": "Windows on ARM"
  },
  {
   "role": "mediar",
@@ -159,7 +172,8 @@
    "mediar-ai/terminator#363",
    "mediar-ai/terminator#125"
   ],
-  "bullet": "Made Terminator a one-command install on npm, delivering the right native binary for Linux, macOS and Windows."
+  "bullet": "Made Terminator a one-command install on npm, delivering the right native binary for Linux, macOS and Windows.",
+  "title": "One-command install"
  },
  {
   "role": "mediar",
@@ -171,7 +185,8 @@
    "mediar-ai/terminator#51",
    "mediar-ai/terminator#13"
   ],
-  "bullet": "Expanded what Terminator can automate: mouse control and drag, window transparency, launching both classic and Store Windows apps, and accurate screenshots across mixed-DPI monitors."
+  "bullet": "Expanded what Terminator can automate: mouse control and drag, window transparency, launching both classic and Store Windows apps, and accurate screenshots across mixed-DPI monitors.",
+  "title": "A bigger automation toolbox"
  },
  {
   "role": "mediar",
@@ -182,6 +197,7 @@
    "mediar-ai/terminator#121",
    "mediar-ai/mediar-app#51"
   ],
-  "bullet": "Kept the MCP server alive through crashes on Windows, surfaced workflow errors to users in the Mediar app, and built Windows test VMs for automation development."
+  "bullet": "Kept the MCP server alive through crashes on Windows, surfaced workflow errors to users in the Mediar app, and built Windows test VMs for automation development.",
+  "title": "Reliability and tooling"
  }
 ]

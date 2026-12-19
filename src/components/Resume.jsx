@@ -9,15 +9,15 @@ import louis from "../assets/louis-beaumont.png";
 import mediar from "../assets/mediar.png";
 import screenpipe from "../assets/screenpipe.png";
 import yc from "../assets/yc.svg";
-import { bulletsFor } from "../selection";
+import { highlightsFor } from "../data";
 import "../App.css";
 
 // ?photo=0 renders the photo-free version used for the ATS PDF.
 const showPhoto = new URLSearchParams(window.location.search).get("photo") !== "0";
 
-export default function Resume({ ids }) {
+export default function Resume() {
   const bullets = (role) =>
-    bulletsFor(role, ids).map((b) => <li key={b.key}>{b.text}</li>);
+    highlightsFor(role).map((h) => <li key={h.ids[0]}>{h.bullet}</li>);
   return (
     <main className="resume">
       <header className="masthead">
@@ -102,10 +102,10 @@ export default function Resume({ ids }) {
       </section>
 
       <footer>
+        <a href={import.meta.env.BASE_URL}>← Portfolio</a>
+        <span className="footer-gap" />
         <a href={import.meta.env.BASE_URL + "Divanshu-Grover-Resume.pdf"} download>Download PDF</a>
         <a href={import.meta.env.BASE_URL + "Divanshu-Grover-Resume-No-Photo.pdf"} download>PDF without photo</a>
-        <button type="button" onClick={() => window.print()}>Print</button>
-        <a href="#/work">Choose what to show</a>
       </footer>
     </main>
   );

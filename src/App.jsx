@@ -1,22 +1,26 @@
-import { useEffect, useState } from "react";
+import Portfolio from "./components/Portfolio";
 import Resume from "./components/Resume";
-import WorkPicker from "./components/WorkPicker";
-import { useSelection } from "./selection";
+import WorkArchive from "./components/WorkArchive";
 
-const route = () => (window.location.hash === "#/work" ? "work" : "resume");
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
 
-function App() {
-  const [page, setPage] = useState(route);
-  const selection = useSelection();
-  useEffect(() => {
-    const onHash = () => {
-      setPage(route());
-      window.scrollTo(0, 0);
-    };
-    window.addEventListener("hashchange", onHash);
-    return () => window.removeEventListener("hashchange", onHash);
-  }, []);
-  return page === "work" ? <WorkPicker selection={selection} /> : <Resume ids={selection.ids} />;
+function page() {
+  // Old links used #/work; send them to the archive.
+  if (window.location.hash === "#/work") {
+    window.history.replaceState(null, "", `${base}/work`);
+  }
+  const path = window.location.pathname.slice(base.length).replace(/\/+$/, "");
+  if (path === "/resume") {
+    document.title = "Divanshu Grover · Résumé";
+    return <Resume />;
+  }
+  if (path === "/work") {
+    document.title = "Divanshu Grover · All work";
+    return <WorkArchive />;
+  }
+  return <Portfolio />;
 }
 
-export default App;
+export default function App() {
+  return page();
+}

@@ -141,3 +141,4 @@ body { margin: 0; background: #e9e8e4; color: var(--body); font: 18px/1.45 var(-
   .picker-bar { margin: 20px 0 0; padding: 10px 0; }
   .picker-filters input[type="search"] { flex-basis: 100%; }
 }
+.resume .footer-gap { flex: 1; }
