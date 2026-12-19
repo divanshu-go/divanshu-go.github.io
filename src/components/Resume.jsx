@@ -24,7 +24,7 @@ export default function Resume({ ids }) {
         {showPhoto && <img className="portrait" src={portrait} width="459" height="459" alt="Divanshu Grover" />}
         <div className="identity">
           <h1>Divanshu Grover</h1>
-          <p className="tagline">Software Engineer · Rust, desktop systems &amp; developer tools</p>
+          <p className="tagline">Software Engineer · Rust, desktop systems and developer tools</p>
           <address>
             <span>Jaipur, India</span>
             <a href="mailto:divanshugrover2009@gmail.com">divanshugrover2009@gmail.com</a>
