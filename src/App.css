@@ -20,7 +20,7 @@ body { margin: 0; background: #ededeb; color: var(--ink); font: 18px/1.45 var(--
 .resume > section { padding-top: 18px; }
 .resume > section + section { border-top: 1px solid var(--rule); margin-top: 18px; }
 .funding-line img.org-logo { display: inline-block; margin-right: .35em; }
-.org-list + .funding-line { margin-top: .5em; }
+.funding-line + .funding-line { margin-top: .5em; }
 .resume h2 { margin: 0 0 13px; font: bold 14px/1.35 var(--labels); letter-spacing: .075em; text-transform: uppercase; }
 .resume h3 { font: bold 28px/1.15 var(--text); }
 .resume h3 img, .avatar { display: inline-block; height: 1em; width: 1em; margin-right: .35em; vertical-align: -.09em; object-fit: contain; }
@@ -34,15 +34,8 @@ body { margin: 0; background: #ededeb; color: var(--ink); font: 18px/1.45 var(--
 .resume ul { padding-left: 1.1em; list-style: disc; }
 .resume li { padding-left: .15em; margin-top: 5px; }
 .resume article + article { border-top: 1px solid var(--rule); margin-top: 19px; padding-top: 16px; }
-.contributions p + p { margin-top: 7px; }
 
-.resume .org-list { list-style: none; padding: 0; margin-top: .55em; display: flex; flex-wrap: wrap; gap: .35em .8em; }
-.resume .org-list li { padding: 0; margin: 0; }
-.org-list a { display: inline-flex; align-items: center; gap: .4em; font: 0.85em/1.5 var(--labels); }
-.org-list img, .project-name img { width: 1.2em; height: 1.2em; object-fit: contain; }
 .resume img.org-logo, .resume img.avatar { width: 1.8rem; height: 1.8rem; vertical-align: middle; }
-.project-name { font-weight: bold; }
-.project-name img { display: inline-block; margin-right: .3em; vertical-align: -.2em; }
 .resume footer { display: flex; gap: 20px; justify-content: end; margin-top: 26px; border-top: 1px solid var(--rule); padding-top: 14px; font: 14px var(--labels); }
 .resume footer a, .resume button { padding: 10px 0; }
 .resume button { color: inherit; font: inherit; cursor: pointer; text-decoration: underline; text-underline-offset: .15em; }

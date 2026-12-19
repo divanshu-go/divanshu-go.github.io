@@ -1,8 +1,4 @@
 import portrait from "../assets/divanshu-grover.jpg";
-import daytona from "../assets/daytonaio.png";
-import nushell from "../assets/nushell.png";
-import spaceAndTime from "../assets/spaceandtimefdn.png";
-import tscircuit from "../assets/tscircuit.png";
 import algora from "../assets/algora.png";
 import sponsors from "../assets/github-sponsors.svg";
 import louis from "../assets/louis-beaumont.png";
@@ -59,19 +55,9 @@ export default function Resume() {
         <p><strong>Languages</strong> · Rust, Go, TypeScript, Python</p>
         <p><strong>Tools and systems</strong> · Node.js, PyO3, MCP servers, audio capture, desktop automation, CI/CD</p>
       </section>
-      <section className="contributions">
-        <h2>Open-source contributions</h2>
-        <p><a className="project-name" href="https://github.com/daytonaio/daytona"><img className="org-logo" src={daytona} alt="" />Daytona</a>. Added Git ahead/behind counts for each project and <a href="https://github.com/daytonaio/daytona/pull/1275">SSH option forwarding</a> to the workspace CLI. Daytona merged 11 of my pull requests.</p>
-        <p><a className="project-name" href="https://github.com/nushell/reedline"><img className="org-logo" src={nushell} alt="" />Nushell</a>. Fixed a <a href="https://github.com/nushell/reedline/pull/903">Reedline completion bug</a> so the shell highlights the part of a suggestion that matches what you typed.</p>
-      </section>
       <section>
         <h2>Open-source funding</h2>
         <p className="funding-line"><strong><img className="org-logo" src={algora} alt="" /><a href="https://algora.io/divanshu-go">Algora</a></strong> · Earned $4,617 from 56 paid bounties across four projects.</p>
-        <ul className="org-list" aria-label="Organizations featured on my Algora profile">
-          <li><a href="https://github.com/screenpipe/screenpipe"><img className="org-logo" src={screenpipe} alt="" />mediar.ai</a></li>
-          <li><a href="https://github.com/spaceandtimefdn/sxt-proof-of-sql" title="Space and Time: Proof of SQL"><img className="org-logo" src={spaceAndTime} alt="" />Space and Time</a></li>
-          <li><a href="https://github.com/tscircuit"><img className="org-logo" src={tscircuit} alt="" />tscircuit</a></li>
-        </ul>
         <p className="funding-line"><strong><img className="org-logo" src={sponsors} alt="" /><a href="https://github.com/sponsors/divanshu-go">GitHub Sponsors</a></strong> · <a href="https://github.com/louis030195"><img className="avatar" src={louis} alt="" />Louis Beaumont</a> supported my open-source work with 13 one-time sponsorships totaling $7,050.</p>
       </section>
       <footer>
