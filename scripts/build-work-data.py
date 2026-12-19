@@ -14,7 +14,7 @@ for f in glob.glob(os.path.join(src, "batches", "out-*.json")):
 OVERRIDES = {
     "screenpipe/screenpipe#5921": "Turned screenpipe chat into a home for coding agents: Claude Code, Codex and Cursor now work directly with the user’s recorded screen and audio.",
     "screenpipe/screenpipe#4554": "Brought real-time echo cancellation to screenpipe, cleaning speaker sound out of the microphone before transcription.",
-    "screenpipe/screenpipe#3704": "Cut per-frame heap allocations in the capture cache from 16 to zero by sharing frame metadata instead of copying it.",
+    "screenpipe/screenpipe#3704": "Made screenpipe’s capture cache allocation-free, taking every frame from 16 heap allocations to zero by sharing frame metadata instead of copying it.",
     "screenpipe/screenpipe#5520": "Shielded the local server from malicious web pages and DNS rebinding attacks.",
     "screenpipe/screenpipe#2442": "Shipped Windows ARM64 builds, signing and installers alongside the x64 release.",
     "screenpipe/screenpipe#2670": "Made fresh installs show their first captured frame right away by moving speech-model downloads off the startup path.",

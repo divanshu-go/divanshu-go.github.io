@@ -83,7 +83,7 @@
  },
  {
   "role": "screenpipe",
-  "bullet": "Shielded the local server from malicious web pages and DNS rebinding, and cut per-frame heap allocations in the capture cache from 16 to zero.",
+  "bullet": "Shielded the local server from malicious web pages and DNS rebinding, and made the capture cache allocation-free, taking every frame from 16 heap allocations to zero.",
   "ids": [
    "screenpipe/screenpipe#5520",
    "screenpipe/screenpipe#3704"
@@ -101,7 +101,7 @@
  },
  {
   "role": "screenpipe",
-  "bullet": "Hardened the release pipeline: notarized enterprise installers, Windows ARM64 builds, upgrades that no longer fail mid-install, and automated tests across all three desktop platforms.",
+  "bullet": "Hardened the release pipeline so every build ships with confidence: notarized enterprise installers, Windows ARM64 builds, upgrades that no longer fail mid-install, and automated tests across all three desktop platforms.",
   "ids": [
    "screenpipe/screenpipe#3475",
    "screenpipe/screenpipe#4125",

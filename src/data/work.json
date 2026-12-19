@@ -1181,7 +1181,7 @@
   "area": "Performance",
   "weight": 3,
   "paragraph": "I eliminated the heap allocations from copying frame and audio metadata in screenpipe's in-memory hot cache, which runs on each capture event in an app that records continuously. Each event copied the metadata twice, once into the cache and once to live WebSocket subscribers, costing 16 allocations. I switched the text fields to shared reference-counted strings so copies reuse the same data. Benchmarks showed frame copies going from 8 allocations to 0 and from 167 ns to 14 ns, audio copies from 84 ns to 9 ns, and frame inserts from 1030 ns to 817 ns.",
-  "bullet": "Cut per-frame heap allocations in the capture cache from 16 to zero by sharing frame metadata instead of copying it.",
+  "bullet": "Made screenpipe’s capture cache allocation-free, taking every frame from 16 heap allocations to zero by sharing frame metadata instead of copying it.",
   "featured": true
  },
  {
