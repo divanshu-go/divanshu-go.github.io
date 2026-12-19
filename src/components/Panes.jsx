@@ -8,6 +8,7 @@ import mediar from "../assets/mediar.svg";
 import screenpipe from "../assets/screenpipe.png";
 import yc from "../assets/yc.svg";
 import mailIcon from "../assets/mail.svg";
+import githubIcon from "../assets/github.svg";
 import contactsIcon from "../assets/contacts.svg";
 import daytona from "../assets/daytonaio.png";
 import nushell from "../assets/nushell.png";
@@ -205,9 +206,11 @@ export function Company({ role, go, slot }) {
         createPortal(
           <>
             <button type="button" className="tb-pill" onClick={() => go(`/work?org=${role}`)}>
-              Browse all {prCount(role)} pull requests
+              Browse all {prCount(role)} PRs
             </button>
-            <a className="tb-pill tb-pill-accent" href={c.url} target="_blank" rel="noreferrer">Open on GitHub ↗</a>
+            <a className="tb-icon" href={c.url} target="_blank" rel="noreferrer" aria-label="Open on GitHub" title="Open on GitHub">
+              <img src={githubIcon} alt="" />
+            </a>
           </>,
           slot,
         )}
