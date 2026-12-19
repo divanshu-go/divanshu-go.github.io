@@ -34,7 +34,7 @@ export default function Resume() {
           <section>
             <h2>Experience</h2>
             <article>
-              <h3><img src={screenpipe} alt="" /><a href="https://github.com/screenpipe/screenpipe">screenpipe</a> <span className="batch"><img src={yc} alt="" /> YC S26</span></h3>
+              <h3><img className="org-logo" src={screenpipe} alt="" /><a href="https://github.com/screenpipe/screenpipe">screenpipe</a> <span className="batch"><img className="org-logo" src={yc} alt="" /> YC S26</span></h3>
               <p className="role">Software Engineer</p>
               <p className="byline">Mar 2026 – Sep 2026 · San Francisco, CA</p>
               <p className="intro">Screenpipe records screen and audio activity locally. The team merged 131 of my pull requests into its main repository.</p>
@@ -46,7 +46,7 @@ export default function Resume() {
               </ul>
             </article>
             <article>
-              <h3><img className="detail-logo" src={mediar} alt="" />Mediar, Inc.</h3>
+              <h3><img className="org-logo" src={mediar} alt="" />Mediar, Inc.</h3>
               <p className="role">Open Source Developer</p>
               <p className="byline">Jan 2025 – Feb 2026 · San Francisco, CA</p>
               <p className="intro">Worked on <a href="https://github.com/mediar-ai/terminator">Terminator</a>, a Rust library for automating desktop apps.</p>
@@ -60,8 +60,8 @@ export default function Resume() {
           </section>
           <section className="contributions">
             <h2>Other open-source work</h2>
-            <p><a className="project-name" href="https://github.com/daytonaio/daytona"><img className="detail-logo" src={daytona} alt="" />Daytona</a>. Added Git ahead/behind counts for each project and <a href="https://github.com/daytonaio/daytona/pull/1275">SSH option forwarding</a> to the workspace CLI. Daytona merged 11 of my pull requests.</p>
-            <p><a className="project-name" href="https://github.com/nushell/reedline"><img className="detail-logo" src={nushell} alt="" />Nushell</a>. Fixed a <a href="https://github.com/nushell/reedline/pull/903">Reedline completion bug</a> so the shell highlights the part of a suggestion that matches what you typed.</p>
+            <p><a className="project-name" href="https://github.com/daytonaio/daytona"><img className="org-logo" src={daytona} alt="" />Daytona</a>. Added Git ahead/behind counts for each project and <a href="https://github.com/daytonaio/daytona/pull/1275">SSH option forwarding</a> to the workspace CLI. Daytona merged 11 of my pull requests.</p>
+            <p><a className="project-name" href="https://github.com/nushell/reedline"><img className="org-logo" src={nushell} alt="" />Nushell</a>. Fixed a <a href="https://github.com/nushell/reedline/pull/903">Reedline completion bug</a> so the shell highlights the part of a suggestion that matches what you typed.</p>
           </section>
         </div>
         <aside aria-label="Skills and open-source funding">
@@ -74,14 +74,14 @@ export default function Resume() {
           </section>
           <section>
             <h2>Open-source funding</h2>
-            <h3><img src={algora} alt="" /><a href="https://algora.io/divanshu-go">Algora</a></h3>
+            <h3><img className="org-logo" src={algora} alt="" /><a href="https://algora.io/divanshu-go">Algora</a></h3>
             <p>Earned $4,617 from 56 paid bounties across four projects.</p>
             <ul className="org-list" aria-label="Organizations featured on my Algora profile">
-              <li><a href="https://github.com/screenpipe/screenpipe"><img src={screenpipe} alt="" />mediar.ai</a></li>
-              <li><a href="https://github.com/spaceandtimefdn/sxt-proof-of-sql" title="Space and Time: Proof of SQL"><img className="detail-logo" src={spaceAndTime} alt="" />Space and Time</a></li>
-              <li><a href="https://github.com/tscircuit"><img src={tscircuit} alt="" />tscircuit</a></li>
+              <li><a href="https://github.com/screenpipe/screenpipe"><img className="org-logo" src={screenpipe} alt="" />mediar.ai</a></li>
+              <li><a href="https://github.com/spaceandtimefdn/sxt-proof-of-sql" title="Space and Time: Proof of SQL"><img className="org-logo" src={spaceAndTime} alt="" />Space and Time</a></li>
+              <li><a href="https://github.com/tscircuit"><img className="org-logo" src={tscircuit} alt="" />tscircuit</a></li>
             </ul>
-            <h3><img src={sponsors} alt="" /><a href="https://github.com/sponsors/divanshu-go">GitHub Sponsors</a></h3>
+            <h3><img className="org-logo" src={sponsors} alt="" /><a href="https://github.com/sponsors/divanshu-go">GitHub Sponsors</a></h3>
             <p><a href="https://github.com/louis030195"><img className="avatar" src={louis} alt="" />Louis Beaumont</a> supported my open-source work with 13 one-time sponsorships totaling $7,050.</p>
           </section>
         </aside>
