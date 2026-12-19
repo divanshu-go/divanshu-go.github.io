@@ -1,3 +1,4 @@
+import { createPortal } from "react-dom";
 // Content panes shown inside the desktop window.
 import portrait from "../assets/divanshu-grover.jpg";
 import algora from "../assets/algora.png";
@@ -162,7 +163,7 @@ function Chapter({ h }) {
   );
 }
 
-export function Company({ role, go }) {
+export function Company({ role, go, slot }) {
   const c = COMPANIES[role];
   return (
     <div className="co">
@@ -192,12 +193,16 @@ export function Company({ role, go }) {
           ))}
         </div>
       </section>
-      <div className="co-foot">
-        <button type="button" className="pill" onClick={() => go(`/work?org=${role}`)}>
-          Browse all {prCount(role)} pull requests
-        </button>
-        <a className="pill" href={c.url} target="_blank" rel="noreferrer">Open on GitHub ↗</a>
-      </div>
+      {slot &&
+        createPortal(
+          <>
+            <button type="button" className="tb-pill" onClick={() => go(`/work?org=${role}`)}>
+              Browse all {prCount(role)} pull requests
+            </button>
+            <a className="tb-pill tb-pill-accent" href={c.url} target="_blank" rel="noreferrer">Open on GitHub ↗</a>
+          </>,
+          slot,
+        )}
     </div>
   );
 }

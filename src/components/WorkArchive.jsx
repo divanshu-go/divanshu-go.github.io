@@ -1,4 +1,5 @@
 import { useMemo, useState } from "react";
+import { createPortal } from "react-dom";
 import { fmtMonth as fmt, work } from "../data";
 
 const ROLES = [
@@ -15,7 +16,7 @@ const roleFromUrl = () => {
 
 // The full archive as a pane: a segmented control, search and a list of
 // expandable rows, like a Mail or Notes list.
-export default function WorkArchive() {
+export default function WorkArchive({ slot }) {
   const [role, setRole] = useState(roleFromUrl);
   const [area, setArea] = useState("");
   const [query, setQuery] = useState("");
@@ -39,6 +40,7 @@ export default function WorkArchive() {
         {work.length} pieces of work, each with the story of what changed and why.
       </p>
 
+      {slot && createPortal(
       <div className="ar-bar">
         <div className="segmented" role="tablist" aria-label="Company">
           {ROLES.map(([key, label]) => (
@@ -69,6 +71,7 @@ export default function WorkArchive() {
           <option value="weight">Highlights first</option>
         </select>
       </div>
+      , slot)}
 
       <p className="ar-count">{shown.length} items</p>
 

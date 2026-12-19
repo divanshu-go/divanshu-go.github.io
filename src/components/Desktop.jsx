@@ -107,6 +107,8 @@ function Dock({ go, path }) {
 }
 
 export default function Desktop() {
+  // Panes portal their own toolbar actions into this slot.
+  const [slot, setSlot] = useState(null);
   const [path, setPath] = useState(currentPath);
   const [sidebar, setSidebar] = useState(true);
   const content = useRef(null);
@@ -150,9 +152,9 @@ export default function Desktop() {
 
   const sections = [...new Set(PANES.map((p) => p.section))];
   const pane =
-    path === "/screenpipe" ? <Company role="screenpipe" go={go} />
-    : path === "/mediar" ? <Company role="mediar" go={go} />
-    : path === "/work" ? <WorkArchive key={window.location.search} />
+    path === "/screenpipe" ? <Company role="screenpipe" go={go} slot={slot} />
+    : path === "/mediar" ? <Company role="mediar" go={go} slot={slot} />
+    : path === "/work" ? <WorkArchive key={window.location.search} slot={slot} />
     : path === "/recognition" ? <Recognition />
     : path === "/open-source" ? <OpenSource />
     : <Overview go={go} />;
@@ -216,7 +218,7 @@ export default function Desktop() {
               <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m12 4.5-5.5 5.5 5.5 5.5" /></svg>
             </button>
             <h1 className="tb-title">{TITLES[path]}</h1>
-            <a className="tb-cta" href={`mailto:${EMAIL}`}>Hire me</a>
+            <div className="tb-actions" ref={setSlot} />
           </div>
           <div className="pane" key={path}>
             {pane}
