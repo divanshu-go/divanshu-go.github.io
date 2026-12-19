@@ -70,11 +70,6 @@ export default function Resume() {
           <div><h3><img className="achievement-mark" src={sponsors} alt="" />$7,050 in sponsorships</h3><p>Received 13 one-time sponsorships from <a className="sponsor-name" href="https://github.com/louis030195"><img className="sponsor-avatar" src={louis} alt="" />Louis Beaumont</a> through <a href="https://github.com/sponsors/divanshu-go">GitHub Sponsors</a>.</p></div>
         </div>
       </section>
-      <section>
-        <h2>Selected project</h2>
-        <h3><a href="https://github.com/divanshu-go/sparegrid">Sparegrid</a></h3>
-        <p>Built the React site for a marketplace for embedding jobs on idle GPUs. Added browser smoke tests, pull request previews, and production release checks for Cloudflare Pages.</p>
-      </section>
       <footer>
         <a href={import.meta.env.BASE_URL + "Divanshu-Grover-Resume.pdf"} download>Download PDF</a>
         <button onClick={() => window.print()}>Print résumé</button>
