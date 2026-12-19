@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1200" preserveAspectRatio="xMidYMid slice">
+<!-- Original wallpaper: warm light fanning over deep blue, in the macOS style. -->
+<defs>
+ <linearGradient id="bg" x1="0" y1="1" x2=".9" y2="0">
+  <stop offset="0" stop-color="#030835"/><stop offset=".4" stop-color="#0b1d6e"/><stop offset=".75" stop-color="#1f2f80"/><stop offset="1" stop-color="#3a2c6e"/>
+ </linearGradient>
+ <radialGradient id="glow" cx=".53" cy="0" r=".32"><stop offset="0" stop-color="#d79a5f" stop-opacity=".9"/><stop offset="1" stop-color="#d79a5f" stop-opacity="0"/></radialGradient>
+ <filter id="b4"><feGaussianBlur stdDeviation="4"/></filter>
+ <filter id="b6"><feGaussianBlur stdDeviation="6"/></filter>
+ <filter id="b8"><feGaussianBlur stdDeviation="8"/></filter>
+ <filter id="b10"><feGaussianBlur stdDeviation="10"/></filter>
+ <filter id="b12"><feGaussianBlur stdDeviation="12"/></filter>
+ <filter id="b14"><feGaussianBlur stdDeviation="14"/></filter>
+ <filter id="b20"><feGaussianBlur stdDeviation="20"/></filter>
+</defs>
+<rect width="1920" height="1200" fill="url(#bg)"/>
+<path d="M950.0 -60 C137.0 420.0 -556.0 840.0 -1030.0 1280 L-770.0 1280 C-362.0 840.0 254.0 420.0 990.0 -60Z" fill="#a24c22" opacity="0.92" filter="url(#b10)"/>
+<path d="M965.0 -60 C319.75 420.0 -245.5 840.0 -650.0 1280 L-470.0 1280 C-110.5 840.0 402.25 420.0 995.0 -60Z" fill="#ad5f34" opacity="0.92" filter="url(#b6)"/>
+<path d="M975.0 -60 C478.25 420.0 21.500000000000114 840.0 -330.0 1280 L-170.0 1280 C142.5 840.0 553.75 420.0 1005.0 -60Z" fill="#96401c" opacity="0.92" filter="url(#b14)"/>
+<path d="M980.0 -60 C606.5 420.0 253.0 840.0 -30.0 1280 L190.0 1280 C419.0 840.0 709.5 420.0 1020.0 -60Z" fill="#a8572c" opacity="0.92" filter="url(#b20)"/>
+<path d="M960.0 -60 C833.5 420.0 697.0 840.0 570.0 1280 L830.0 1280 C897.0 840.0 963.5 420.0 1020.0 -60Z" fill="#a04d24" opacity="0.92" filter="url(#b8)"/>
+<path d="M970.0 -60 C940.5 420.0 881.0 840.0 800.0 1280 L1160.0 1280 C1157.0 840.0 1118.5 420.0 1050.0 -60Z" fill="#b77546" opacity="0.92" filter="url(#b8)"/>
+<path d="M975.0 -60 C1051.25 420.0 1077.5 840.0 1050.0 1280 L1470.0 1280 C1398.5 840.0 1256.75 420.0 1065.0 -60Z" fill="#c08a58" opacity="0.92" filter="url(#b10)"/>
+<path d="M1010.0 -60 C1071.0 420.0 1092.0 840.0 1070.0 1280 L1230.0 1280 C1216.0 840.0 1153.0 420.0 1050.0 -60Z" fill="#d29e6b" opacity="0.92" filter="url(#b4)"/>
+<path d="M1010.0 -60 C1275.0 420.0 1450.0 840.0 1510.0 1280 L1890.0 1280 C1734.0 840.0 1447.0 420.0 1070.0 -60Z" fill="#a65429" opacity="0.92" filter="url(#b8)"/>
+<path d="M1025.0 -60 C1492.75 420.0 1830.5 840.0 1990.0 1280 L2310.0 1280 C2069.5 840.0 1637.25 420.0 1075.0 -60Z" fill="#ae6236" opacity="0.92" filter="url(#b10)"/>
+<path d="M1040.0 -60 C1700.5 420.0 2201.0 840.0 2470.0 1280 L2730.0 1280 C2395.0 840.0 1817.5 420.0 1080.0 -60Z" fill="#f08c4a" opacity="0.92" filter="url(#b12)"/>
+<path d="M1038.0 -60 C1446.2 420.0 1744.4 840.0 1890.0 1280 L2010.0 1280 C1835.6 840.0 1503.8 420.0 1062.0 -60Z" fill="#bf8452" opacity="0.92" filter="url(#b4)"/>
+<path d="M965.0 -60 C714.75 420.0 464.50000000000006 840.0 250.0 1280 L450.0 1280 C613.5 840.0 804.25 420.0 995.0 -60Z" fill="#4a3f8a" opacity="0.35" filter="url(#b20)"/>
+<path d="M1025.0 -60 C1226.75 420.0 1368.5 840.0 1430.0 1280 L1570.0 1280 C1475.5 840.0 1295.25 420.0 1055.0 -60Z" fill="#4a3f8a" opacity="0.3" filter="url(#b14)"/>
+<rect width="1920" height="1200" fill="url(#glow)"/>
+</svg>
