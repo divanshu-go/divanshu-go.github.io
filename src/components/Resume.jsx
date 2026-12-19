@@ -25,10 +25,10 @@ export default function Resume() {
       </header>
       <section>
         <h2>Profile</h2>
-        <p>Divanshu Grover builds open-source developer tools. At screenpipe (YC S26),
-          he worked on the Rust software that gives AI agents access to screen and audio
-          activity captured on a user’s computer. His earlier work at Mediar focused on
-          Windows automation and the tools developers use to install and run it.</p>
+        <p>Software engineer specializing in Rust, desktop automation, and developer tools.
+          At screenpipe (YC S26), authored 131 pull requests merged into the core repository
+          from March through September 2026. At Mediar, brought a Rust automation library
+          to developers working in Python and JavaScript.</p>
       </section>
       <section>
         <h2>Experience</h2>
@@ -39,8 +39,11 @@ export default function Resume() {
             <h3>Software Engineer</h3>
             <p className="organization"><a href="https://github.com/screenpipe/screenpipe">screenpipe</a> <img className="yc-mark" src={yc} alt="" /> YC S26</p>
             <ul>
-              <li>Contributed to the Rust core for local screen and audio capture.</li>
-              <li>Maintained cross-platform builds for Windows and macOS.</li>
+              <li>Integrated Claude Code, Codex, and Cursor into screenpipe chat through the
+                <a href="https://github.com/screenpipe/screenpipe/pull/5921"> Agent Client Protocol</a>, giving agents access to local screen and audio context.</li>
+              <li>Added acoustic echo cancellation to the recorder, using speaker output as a reference to remove echo from microphone audio before transcription.</li>
+              <li>Automated Windows ARM64 builds, code signing, and installer publication alongside existing x64 releases.</li>
+              <li>Moved speech-model downloads off the startup path so users could see their first captured frame while the models downloaded.</li>
             </ul>
           </div>
         </article>
@@ -51,17 +54,26 @@ export default function Resume() {
             <h3>Open Source Developer</h3>
             <p className="organization">Mediar, Inc.</p>
             <ul>
-              <li>Built a wrapper that restarts the MCP server after a crash.</li>
-              <li>Linked the C runtime statically for Windows ARM64 builds.</li>
-              <li>Packaged terminator-cli for installation through npm.</li>
+              <li>Built <a href="https://github.com/mediar-ai/terminator/pull/39">Node.js and Python bindings</a> for Terminator, exposing Rust desktop automation APIs for interacting with UI elements and taking screenshots.</li>
+              <li>Implemented Windows UI-element screenshots across monitors with different display scaling.</li>
+              <li>Published platform-specific Linux, macOS, and Windows binaries behind a single npm install command for terminator-cli.</li>
+              <li>Fixed Windows crash recovery in the MCP server wrapper so it could restart the server after a failure.</li>
             </ul>
           </div>
         </article>
       </section>
       <section>
+        <h2>Additional open-source contributions</h2>
+        <ul>
+          <li><strong>Daytona</strong> · Authored 11 merged pull requests. Added per-project Git ahead/behind counts and
+            <a href="https://github.com/daytonaio/daytona/pull/1275"> SSH option forwarding</a> to the workspace CLI.</li>
+          <li><strong>Nushell</strong> · Fixed <a href="https://github.com/nushell/reedline/pull/903">completion highlighting</a> in Reedline so the shell highlights the matching text within a suggestion.</li>
+        </ul>
+      </section>
+      <section>
         <h2>Technical skills</h2>
         <p><strong>Languages</strong> · Rust, Go, TypeScript, Python</p>
-        <p><strong>Tools &amp; systems</strong> · MCP servers, command-line tools, cross-platform builds, release automation</p>
+        <p><strong>Tools &amp; systems</strong> · Node.js, PyO3, MCP, desktop automation, audio capture, CI/CD</p>
       </section>
       <section>
         <h2>Open-source achievements</h2>

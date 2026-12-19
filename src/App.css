@@ -1,4 +1,4 @@
-body { margin: 0; background: #efefef; color: #171717; font: 16px/1.45 Georgia, "Times New Roman", serif; }
+body { margin: 0; background: #efefef; color: #171717; font: 17px/1.4 "Times New Roman", Times, serif; }
 .sheet { box-sizing: border-box; max-width: 850px; margin: 32px auto; padding: 48px 54px 28px; background: #fff; border: 1px solid #ccc; }
 .sheet header { display: flex; justify-content: space-between; align-items: center; gap: 18px; padding-bottom: 21px; border-bottom: 3px double #333; }
 .sheet header img { width: clamp(64px, 11vw, 96px); height: auto; border-radius: 50%; flex: none; }
@@ -39,9 +39,11 @@ body { margin: 0; background: #efefef; color: #171717; font: 16px/1.45 Georgia, 
 }
 @page { size: A4; margin: 14mm; }
 @media print {
-  body { background: #fff; font-size: 11pt; }
+  body { background: #fff; font-size: 11pt; line-height: 1.32; }
+  .position { grid-template-columns: 132px 1fr; }
+  .details { padding-left: 16px; }
   .sheet { margin: 0; padding: 0; max-width: none; border: none; }
   .sheet header img { width: 72px; }
-  .sheet section { margin-top: 15px; break-inside: avoid; }
+  .sheet section { margin-top: 14px; break-inside: avoid; }
   .sheet footer { display: none; }
 }
