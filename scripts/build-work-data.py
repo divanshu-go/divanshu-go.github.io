@@ -12,17 +12,17 @@ for f in glob.glob(os.path.join(src, "batches", "out-*.json")):
 
 # Hand-edited résumé bullets that replace the generated ones.
 OVERRIDES = {
-    "screenpipe/screenpipe#5921": "Connected Claude Code, Codex and Cursor to screenpipe chat over the Agent Client Protocol, so each agent can work with the user’s locally recorded screen and audio.",
-    "screenpipe/screenpipe#4554": "Added echo cancellation with WebRTC AEC3, using the speaker stream as the reference to clean the microphone track before transcription.",
-    "screenpipe/screenpipe#3704": "Cut heap allocations in the capture hot cache from 16 per frame to zero by sharing frame metadata as Arc<str>.",
-    "screenpipe/screenpipe#5520": "Locked down the local control server against hostile web pages and DNS rebinding.",
+    "screenpipe/screenpipe#5921": "Turned screenpipe chat into a home for coding agents: Claude Code, Codex and Cursor now work directly with the user’s recorded screen and audio.",
+    "screenpipe/screenpipe#4554": "Brought real-time echo cancellation to screenpipe, cleaning speaker sound out of the microphone before transcription.",
+    "screenpipe/screenpipe#3704": "Made the screen-capture loop allocation-free on every frame by sharing frame metadata instead of copying it.",
+    "screenpipe/screenpipe#5520": "Shielded the local server from malicious web pages and DNS rebinding attacks.",
     "screenpipe/screenpipe#2442": "Shipped Windows ARM64 builds, signing and installers alongside the x64 release.",
-    "screenpipe/screenpipe#2670": "Moved speech-model downloads off the startup path, so a fresh install shows its first captured frame while the models are still downloading.",
-    "mediar-ai/terminator#39": "Wrote the Node.js and Python (PyO3) bindings for Terminator, letting developers find UI elements, drive them and take screenshots from either language.",
-    "mediar-ai/terminator#69": "Added Linux support to Terminator’s desktop automation engine.",
-    "mediar-ai/terminator#363": "Packaged the CLI so npm install -g terminator-cli installs the right native binary on Linux, macOS or Windows.",
-    "mediar-ai/terminator#61": "Captured UI-element screenshots correctly across monitors with different display scales.",
-    "mediar-ai/terminator#350": "Fixed the Windows wrapper that restarts the MCP server after a crash.",
+    "screenpipe/screenpipe#2670": "Made fresh installs show their first captured frame right away by moving speech-model downloads off the startup path.",
+    "mediar-ai/terminator#39": "Opened Terminator to JavaScript and Python developers with Node.js and Python SDKs for finding, driving and capturing UI elements.",
+    "mediar-ai/terminator#69": "Took Terminator’s desktop automation engine to Linux.",
+    "mediar-ai/terminator#363": "Made Terminator’s CLI a one-command npm install that delivers the right native binary for Linux, macOS or Windows.",
+    "mediar-ai/terminator#61": "Delivered accurate UI-element screenshots across monitors with different display scaling.",
+    "mediar-ai/terminator#350": "Kept the MCP server alive through crashes on Windows by fixing its restart wrapper.",
 }
 
 out, missing = [], []
