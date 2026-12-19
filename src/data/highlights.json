@@ -37,7 +37,7 @@
  },
  {
   "role": "screenpipe",
-  "bullet": "Made meeting transcripts trustworthy: every participant captured, no duplicate lines, calls kept whole, and speaker names that stick when renamed.",
+  "bullet": "Made meeting transcripts trustworthy: every participant captured, full meetings preserved from first word to last instead of cutting off mid-call, no duplicate lines, and speaker names that stick.",
   "ids": [
    "screenpipe/screenpipe#3776",
    "screenpipe/screenpipe#4894",
@@ -48,7 +48,7 @@
  },
  {
   "role": "screenpipe",
-  "bullet": "Eliminated seven crashes on macOS deep in native audio, menus and screen text recognition, upstreamed a fix to Tauri, and made recording recover by itself after the screen locks.",
+  "bullet": "Eliminated seven macOS crashes in native audio, menus and screen text recognition, including a long-standing memory-safety bug in Tauri’s official menu library that I fixed and got merged upstream, so other Tauri apps get the fix too.",
   "ids": [
    "screenpipe/screenpipe#3721",
    "screenpipe/screenpipe#3813",
