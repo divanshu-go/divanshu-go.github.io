@@ -1,5 +1,6 @@
 import portrait from "../assets/divanshu-grover.jpg";
 import daytona from "../assets/daytonaio.png";
+import nushell from "../assets/nushell.png";
 import spaceAndTime from "../assets/spaceandtimefdn.png";
 import tscircuit from "../assets/tscircuit.png";
 import algora from "../assets/algora.png";
@@ -60,7 +61,7 @@ export default function Resume() {
           <section className="contributions">
             <h2>Other open-source work</h2>
             <p><a className="project-name" href="https://github.com/daytonaio/daytona"><img src={daytona} alt="" />Daytona</a>. Added Git ahead/behind counts for each project and <a href="https://github.com/daytonaio/daytona/pull/1275">SSH option forwarding</a> to the workspace CLI. Daytona merged 11 of my pull requests.</p>
-            <p><strong>Nushell.</strong> Fixed a <a href="https://github.com/nushell/reedline/pull/903">Reedline completion bug</a> so the shell highlights the part of a suggestion that matches what you typed.</p>
+            <p><a className="project-name" href="https://github.com/nushell/reedline"><img src={nushell} alt="" />Nushell</a>. Fixed a <a href="https://github.com/nushell/reedline/pull/903">Reedline completion bug</a> so the shell highlights the part of a suggestion that matches what you typed.</p>
           </section>
         </div>
         <aside aria-label="Skills and open-source funding">
@@ -77,7 +78,7 @@ export default function Resume() {
             <p>Earned $4,617 from 56 paid bounties across four projects.</p>
             <ul className="org-list" aria-label="Organizations featured on my Algora profile">
               <li><a href="https://github.com/screenpipe/screenpipe"><img src={screenpipe} alt="" />mediar.ai</a></li>
-              <li><a href="https://github.com/spaceandtimefdn"><img src={spaceAndTime} alt="" />Space and Time</a></li>
+              <li><a href="https://github.com/spaceandtimefdn/sxt-proof-of-sql" title="Space and Time: Proof of SQL"><img src={spaceAndTime} alt="" />Space and Time</a></li>
               <li><a href="https://github.com/tscircuit"><img src={tscircuit} alt="" />tscircuit</a></li>
             </ul>
             <h3><img src={sponsors} alt="" /><a href="https://github.com/sponsors/divanshu-go">GitHub Sponsors</a></h3>

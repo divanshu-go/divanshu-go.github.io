@@ -21,6 +21,7 @@ body { margin: 0; background: #ededeb; color: var(--ink); font: 18px/1.45 var(--
 .resume h2 { margin: 0 0 13px; font: italic 26px/1.1 var(--text); }
 .resume h3 { font: bold 24px/1.2 var(--text); }
 .resume h3 img, .avatar { display: inline-block; height: 1em; width: 1em; margin-right: .35em; vertical-align: -.09em; object-fit: contain; }
+.resume h3 img, .org-list img, .project-name img { border-radius: 22%; }
 .avatar { border-radius: 50%; }
 .batch { font: 12px var(--labels); white-space: nowrap; vertical-align: middle; margin-left: 4px; }
 .batch img { margin-right: 0; }
