@@ -32,9 +32,8 @@ export default function Resume({ ids }) {
       </header>
 
       <p className="summary">
-        I build the Rust underneath desktop apps: audio and screen capture, UI automation,
-        cross-platform releases. screenpipe merged 131 of my pull requests
-        and Mediar merged 63.
+        I build the Rust underneath desktop apps. screenpipe merged 196 of my pull requests
+        and Mediar merged 76.
       </p>
 
       <section>
@@ -65,7 +64,7 @@ export default function Resume({ ids }) {
             <span className="when">Jan 2025 – Feb 2026</span>
           </div>
           <div className="job-sub">
-            <em>Open Source Developer · Terminator and screenpipe</em>
+            <em>Open Source Developer · Terminator and mediar-app</em>
             <span>San Francisco, CA</span>
           </div>
           <ul>{bullets("mediar")}</ul>
@@ -83,7 +82,7 @@ export default function Resume({ ids }) {
           <img className="org-logo" src={sponsors} alt="" />
           <p><a href="https://github.com/sponsors/divanshu-go"><strong>GitHub Sponsors</strong></a> ·{" "}
             <a className="person" href="https://github.com/louis030195"><img className="avatar" src={louis} alt="" />Louis Beaumont</a>{" "}
-            gave $7,050 in 13 one-time sponsorships for my work on screenpipe and mediar.ai.</p>
+            gave $7,050 in 13 sponsorships for my screenpipe and Mediar work.</p>
         </div>
       </section>
 
@@ -93,7 +92,7 @@ export default function Resume({ ids }) {
           <dt>Languages</dt>
           <dd>Rust, TypeScript, Python, Go</dd>
           <dt>Systems</dt>
-          <dd>Audio capture and echo cancellation, desktop UI automation, Tauri, MCP servers, PyO3 and Node bindings</dd>
+          <dd>Audio pipelines, desktop UI automation, Tauri, MCP servers, PyO3 and Node bindings</dd>
           <dt>Shipping</dt>
           <dd>Cross-platform CI/CD, Windows ARM64, code signing, npm and Python wheel packaging</dd>
         </dl>

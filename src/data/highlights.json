@@ -11,7 +11,7 @@
  },
  {
   "role": "screenpipe",
-  "bullet": "Rebuilt the chat agent’s command queue with per-request waiters, refcounted aborts and idle timeouts, ending races between aborts, model switches and prompts.",
+  "bullet": "Rebuilt the chat agent’s command queue with per-request waiters and refcounted aborts, ending prompt and abort races.",
   "ids": [
    "screenpipe/screenpipe#5659",
    "screenpipe/screenpipe#5669",
@@ -68,7 +68,7 @@
  },
  {
   "role": "screenpipe",
-  "bullet": "Built native macOS features: ASWebAuthenticationSession sign-in, drag-to-grant permissions, and live per-monitor previews and pause in the tray from the ScreenCaptureKit stream.",
+  "bullet": "Built native macOS sign-in, drag-to-grant permissions, and live per-monitor previews and pause in the tray.",
   "ids": [
    "screenpipe/screenpipe#4004",
    "screenpipe/screenpipe#3898",
@@ -82,7 +82,7 @@
  },
  {
   "role": "screenpipe",
-  "bullet": "Locked the local control server against hostile web pages and DNS rebinding, and cut capture hot-cache heap allocations from 16 per frame to zero with Arc<str>.",
+  "bullet": "Locked the local control server against hostile pages and DNS rebinding; cut per-frame heap allocations from 16 to 0.",
   "ids": [
    "screenpipe/screenpipe#5520",
    "screenpipe/screenpipe#3704"
@@ -113,41 +113,74 @@
   ]
  },
  {
-  "role": "mediar",
-  "bullet": "Wrote Terminator’s Node.js and Python (PyO3) bindings and added mouse control and drag to its automation API.",
-  "ids": [
-   "mediar-ai/terminator#39",
-   "mediar-ai/terminator#29",
-   "mediar-ai/terminator#18"
-  ]
- },
- {
-  "role": "mediar",
-  "bullet": "Ported Terminator to Linux and the Mediar app to Windows ARM64, and packaged the CLI so npm install -g terminator-cli installs the right native binary on every platform.",
-  "ids": [
-   "mediar-ai/terminator#69",
-   "mediar-ai/mediar-app#13",
-   "mediar-ai/terminator#363"
-  ]
- },
- {
-  "role": "mediar",
-  "bullet": "Fixed UI-element screenshots across mixed-DPI monitors and the wrapper that restarts a crashed MCP server; built Vagrant Windows VMs for automation work.",
-  "ids": [
-   "mediar-ai/terminator#61",
-   "mediar-ai/terminator#350",
-   "mediar-ai/terminator#152",
-   "mediar-ai/terminator#121"
-  ]
- },
- {
-  "role": "mediar",
-  "bullet": "On screenpipe, built an enterprise Windows build for Intune, timeline frame actions, Linux browser-URL detection and end-to-end CI on Windows and Linux.",
+  "role": "screenpipe",
+  "bullet": "Earlier, as an open-source contributor in 2025, built an enterprise Windows build for Intune, timeline frame actions, Linux browser-URL detection and end-to-end CI on Windows and Linux.",
   "ids": [
    "screenpipe/screenpipe#2306",
    "screenpipe/screenpipe#2234",
    "screenpipe/screenpipe#1688",
    "screenpipe/screenpipe#1766"
   ]
+ },
+ {
+  "role": "mediar",
+  "ids": [
+   "mediar-ai/terminator#39",
+   "mediar-ai/terminator#55"
+  ],
+  "bullet": "Wrote Terminator’s Node.js and Python (PyO3) bindings, exposing the Rust automation API for finding UI elements, driving them and taking screenshots, with CI that builds and publishes both packages."
+ },
+ {
+  "role": "mediar",
+  "ids": [
+   "mediar-ai/terminator#69",
+   "mediar-ai/terminator#92",
+   "mediar-ai/terminator#143",
+   "mediar-ai/terminator#171",
+   "mediar-ai/terminator#172"
+  ],
+  "bullet": "Ported Terminator’s automation engine to Linux, then fixed crashes in perform_action, PID and D-Bus resolution in open_application, and the MCP server on Linux and macOS."
+ },
+ {
+  "role": "mediar",
+  "ids": [
+   "mediar-ai/mediar-app#13",
+   "mediar-ai/terminator#320",
+   "mediar-ai/terminator#341",
+   "mediar-ai/terminator#140",
+   "mediar-ai/terminator#145"
+  ],
+  "bullet": "Brought Windows ARM64 to the Terminator MCP agent and mediar-app: native and cross-compiled builds, a statically linked C runtime, ARM64 npm packages and Python wheels, and CI on all four platforms."
+ },
+ {
+  "role": "mediar",
+  "ids": [
+   "mediar-ai/terminator#363",
+   "mediar-ai/terminator#125"
+  ],
+  "bullet": "Packaged terminator-cli and the MCP agent for npm, so one install command fetches the right native binary."
+ },
+ {
+  "role": "mediar",
+  "ids": [
+   "mediar-ai/terminator#29",
+   "mediar-ai/terminator#18",
+   "mediar-ai/terminator#61",
+   "mediar-ai/terminator#101",
+   "mediar-ai/terminator#51",
+   "mediar-ai/terminator#13"
+  ],
+  "bullet": "Extended the automation API with mouse control and drag, window transparency, UWP and Win32 app launching, and UI-element screenshots that stay correct across mixed-DPI monitors."
+ },
+ {
+  "role": "mediar",
+  "ids": [
+   "mediar-ai/terminator#350",
+   "mediar-ai/terminator#326",
+   "mediar-ai/terminator#152",
+   "mediar-ai/terminator#121",
+   "mediar-ai/mediar-app#51"
+  ],
+  "bullet": "Fixed the Windows wrapper that restarts a crashed MCP server and surfaced workflow errors in mediar-app; built Vagrant Windows 10 VMs that launch GUI apps over SSH for automation testing."
  }
 ]

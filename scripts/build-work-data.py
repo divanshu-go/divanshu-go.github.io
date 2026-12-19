@@ -40,7 +40,7 @@ for it in items:
         "date": it["date"],
         "url": it["url"],
         "commits": len(it["commits"]),
-        "role": "screenpipe" if it["date"] >= "2026-03-01" else "mediar",
+        "role": "mediar" if it["repo"].startswith("mediar-ai/") else "screenpipe",
         "area": w["area"],
         "weight": int(w["weight"]),
         "paragraph": w["paragraph"],
