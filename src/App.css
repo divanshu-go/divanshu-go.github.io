@@ -1,49 +1,66 @@
-body { margin: 0; background: #efefef; color: #171717; font: 17px/1.4 "Times New Roman", Times, serif; }
-.sheet { box-sizing: border-box; max-width: 850px; margin: 32px auto; padding: 48px 54px 28px; background: #fff; border: 1px solid #ccc; }
-.sheet header { display: flex; justify-content: space-between; align-items: center; gap: 18px; padding-bottom: 21px; border-bottom: 3px double #333; }
-.sheet header img { width: clamp(64px, 11vw, 96px); height: auto; border-radius: 50%; flex: none; }
-.sheet h1 { margin: 0; font-weight: 700; font-size: clamp(34px, 5.8vw, 54px); line-height: 1.06; letter-spacing: -.035em; }
-.specialty { margin: 7px 0; font-size: 18px; font-style: italic; }
-.sheet address { display: flex; flex-wrap: wrap; gap: 4px 13px; font: normal 12px/1.5 Arial, sans-serif; color: #404040; overflow-wrap: anywhere; }
-.sheet a, .sheet button { color: inherit; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: #999; }
-.sheet a:hover, .sheet button:hover { text-decoration-color: #111; }
-.sheet section { margin-top: 23px; }
-.sheet h2 { margin: 0 0 10px; padding-bottom: 4px; border-bottom: 1px solid #bbb; font: bold 13px/1.4 Arial, sans-serif; letter-spacing: .13em; text-transform: uppercase; }
-.sheet h3 { margin: 0; font-size: 19px; font-weight: bold; }
-.sheet section p { margin: 3px 0; }
-.position { display: grid; grid-template-columns: 155px 1fr; }
-.dates { font: bold 13px/1.5 Arial, sans-serif; padding-top: 4px; }
-.dates small { display: block; color: #555; font-weight: normal; }
-.details { position: relative; padding-left: 23px; border-left: 1px solid #ccc; }
-.position + .position .details, .position + .position .dates { padding-top: 14px; }
-.details::before { content: ""; position: absolute; top: 10px; left: -4px; width: 7px; height: 7px; border-radius: 50%; background: #222; }
-.position + .position .details::before { top: 24px; }
-.achievement-mark, .sponsor-avatar { display: inline-block; width: 20px; height: 20px; object-fit: contain; margin-right: 6px; vertical-align: -3px; }
-.sponsor-name { white-space: nowrap; }
-.sponsor-avatar { border-radius: 50%; width: 18px; height: 18px; margin-right: 4px; }
-.company-mark { float: right; width: 28px; height: 28px; object-fit: contain; margin-left: 10px; }
-.yc-mark { display: inline-block; width: 15px; height: 15px; vertical-align: -2px; margin-left: 4px; }
-.organization { font-style: italic; }
-.sheet ul { list-style: disc; padding-left: 18px; margin: 5px 0 0; }
-.achievements { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
-.sheet footer { display: flex; gap: 18px; justify-content: flex-end; border-top: 1px solid #bbb; padding-top: 14px; margin-top: 26px; font: 13px Arial, sans-serif; }
-.sheet button { background: none; border: 0; padding: 0; font: inherit; cursor: pointer; }
-@media (max-width: 600px) {
-  .sheet { margin: 0; border: 0; padding: 24px 20px; }
-  .sheet header { align-items: flex-start; }
-  .position, .achievements { grid-template-columns: 1fr; gap: 6px; }
-  .achievements { gap: 12px; }
-  .dates small { display: inline; margin-left: 8px; }
-  .position + .position .details { padding-top: 0; }
-  .position + .position .details::before { top: 10px; }
+:root {
+  --ink: #1e1e1e;
+  --quiet: #505050;
+  --rule: #bcbcbc;
+  --paper: #fff;
+  --text: "Times New Roman", Times, serif;
+  --labels: Arial, Helvetica, sans-serif;
 }
-@page { size: A4; margin: 14mm; }
+body { margin: 0; background: #ededeb; color: var(--ink); font: 18px/1.45 var(--text); }
+.resume { max-width: 1030px; margin: 32px auto; padding: 48px clamp(22px, 5vw, 68px) 28px; background: var(--paper); }
+.masthead { display: flex; gap: 24px; align-items: center; border-top: 4px solid; padding: 27px 0 23px; }
+.portrait { width: 94px; height: 108px; object-fit: cover; }
+.resume h1 { font: 600 clamp(36px, 6vw, 64px)/1 var(--text); letter-spacing: -.035em; }
+.profession { font: bold 18px/1.4 var(--labels); margin-top: 9px; }
+.specialty { color: var(--quiet); font-style: italic; }
+.resume address { display: flex; flex-wrap: wrap; column-gap: 22px; row-gap: 5px; padding: 10px 0; border-block: 1px solid var(--rule); font: normal 14px/1.5 var(--labels); overflow-wrap: anywhere; }
+.resume a { color: inherit; text-decoration: underline; text-decoration-color: #888; text-underline-offset: .15em; }
+.resume a:hover { text-decoration-color: currentColor; }
+.resume :focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+.columns { display: grid; grid-template-columns: minmax(0, 2.8fr) minmax(0, 1fr); gap: 34px; padding-top: 25px; }
+.resume h2 { margin: 0 0 13px; font: italic 26px/1.1 var(--text); }
+.resume h3 { font: bold 24px/1.2 var(--text); }
+.resume h3 img, .avatar { display: inline-block; height: 1em; width: 1em; margin-right: .35em; vertical-align: -.09em; object-fit: contain; }
+.avatar { border-radius: 50%; }
+.batch { font: 12px var(--labels); white-space: nowrap; vertical-align: middle; margin-left: 4px; }
+.batch img { margin-right: 0; }
+.role { font: bold 14px/1.5 var(--labels); margin-top: 4px; }
+.byline { font: 13px/1.5 var(--labels); color: var(--quiet); }
+.intro { margin-top: 10px; }
+.resume ul { padding-left: 1.1em; list-style: disc; }
+.resume li { padding-left: .15em; margin-top: 5px; }
+.resume article + article, .contributions { border-top: 1px solid var(--rule); margin-top: 19px; padding-top: 16px; }
+.contributions p + p { margin-top: 7px; }
+.resume aside { padding-left: 22px; border-left: 1px solid var(--rule); }
+.resume aside h2 { font-size: 23px; }
+.resume aside h3 { font-size: 18px; margin: 15px 0 5px; }
+.resume aside .item-label { font: bold 14px var(--labels); }
+.resume aside section + section { border-top: 1px solid var(--rule); margin-top: 24px; padding-top: 18px; }
+.resume footer { display: flex; gap: 20px; justify-content: end; margin-top: 26px; border-top: 1px solid var(--rule); padding-top: 14px; font: 14px var(--labels); }
+.resume footer a, .resume button { padding: 10px 0; }
+.resume button { color: inherit; font: inherit; cursor: pointer; text-decoration: underline; text-underline-offset: .15em; }
+@media screen and (max-width: 720px) {
+  .resume { margin: 0 auto; padding: 20px; }
+  .masthead { gap: 14px; }
+  .portrait { width: 64px; height: 80px; }
+  .profession { font-size: 16px; }
+  .columns { display: block; }
+  .resume aside { margin-top: 20px; border: 0; border-top: 1px solid var(--rule); padding: 16px 0 0; }
+}
+@page { size: A4; margin: 13mm; }
 @media print {
-  body { background: #fff; font-size: 11pt; line-height: 1.32; }
-  .position { grid-template-columns: 132px 1fr; }
-  .details { padding-left: 16px; }
-  .sheet { margin: 0; padding: 0; max-width: none; border: none; }
-  .sheet header img { width: 72px; }
-  .sheet section { margin-top: 14px; break-inside: avoid; }
-  .sheet footer { display: none; }
+  body { background: white; font-size: 11.5pt; line-height: 1.36; }
+  .resume { max-width: none; margin: 0; padding: 0; }
+  .masthead { padding: 13px 0; gap: 18px; }
+  .portrait { width: 69px; height: 78px; }
+  .resume h1 { font-size: 38pt; }
+  .profession { margin-top: 4px; font-size: 12pt; }
+  .resume address { font-size: 9pt; padding: 7px 0; }
+  .columns { padding-top: 14px; gap: 22px; grid-template-columns: minmax(0, 2.9fr) minmax(0, 1fr); }
+  .resume h2, .resume aside h2 { font-size: 16pt; }
+  .resume h3 { font-size: 15pt; }
+  .resume aside { padding-left: 14px; }
+  .resume aside h3 { font-size: 12pt; }
+  .resume li { margin-top: 4px; }
+  .resume footer { display: none; }
 }

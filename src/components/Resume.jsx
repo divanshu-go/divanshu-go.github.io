@@ -9,79 +9,74 @@ import "../App.css";
 
 export default function Resume() {
   return (
-    <main className="sheet">
-      <header>
+    <main className="resume">
+      <header className="masthead">
+        <img className="portrait" src={portrait} width="108" height="108" alt="Divanshu Grover" />
         <div>
           <h1>Divanshu Grover</h1>
-          <p className="specialty">Software Engineer · Rust &amp; Developer Tools</p>
-          <address>
-            <span>Jaipur, India</span>
-            <a href="mailto:divanshugrover2009@gmail.com">divanshugrover2009@gmail.com</a>
-            <a href="https://github.com/divanshu-go">GitHub</a>
-            <a href="https://www.linkedin.com/in/divanshu-go/">LinkedIn</a>
-          </address>
+          <p className="profession">Software engineer</p>
+          <p className="specialty">Rust, desktop automation and developer tools</p>
         </div>
-        <img src={portrait} width="96" height="96" alt="Divanshu Grover" />
       </header>
-      <section>
-        <h2>Profile</h2>
-        <p>Software engineer specializing in Rust, desktop automation, and developer tools.
-          At screenpipe (YC S26), authored 131 pull requests merged into the core repository
-          from March through September 2026. At Mediar, brought a Rust automation library
-          to developers working in Python and JavaScript.</p>
-      </section>
-      <section>
-        <h2>Experience</h2>
-        <article className="position">
-          <div className="dates">Mar 2026 – Sep 2026<small>San Francisco, CA</small></div>
-          <div className="details">
-            <img className="company-mark" alt="" src={screenpipe} />
-            <h3>Software Engineer</h3>
-            <p className="organization"><a href="https://github.com/screenpipe/screenpipe">screenpipe</a> <img className="yc-mark" src={yc} alt="" /> YC S26</p>
-            <ul>
-              <li>Integrated Claude Code, Codex, and Cursor into screenpipe chat through the
-                <a href="https://github.com/screenpipe/screenpipe/pull/5921"> Agent Client Protocol</a>, giving agents access to local screen and audio context.</li>
-              <li>Added acoustic echo cancellation to the recorder, using speaker output as a reference to remove echo from microphone audio before transcription.</li>
-              <li>Automated Windows ARM64 builds, code signing, and installer publication alongside existing x64 releases.</li>
-              <li>Moved speech-model downloads off the startup path so users could see their first captured frame while the models downloaded.</li>
-            </ul>
-          </div>
-        </article>
-        <article className="position">
-          <div className="dates">Jan 2025 – Feb 2026<small>San Francisco, CA</small></div>
-          <div className="details">
-            <img className="company-mark" alt="" src={mediar} />
-            <h3>Open Source Developer</h3>
-            <p className="organization">Mediar, Inc.</p>
-            <ul>
-              <li>Built <a href="https://github.com/mediar-ai/terminator/pull/39">Node.js and Python bindings</a> for Terminator, exposing Rust desktop automation APIs for interacting with UI elements and taking screenshots.</li>
-              <li>Implemented Windows UI-element screenshots across monitors with different display scaling.</li>
-              <li>Published platform-specific Linux, macOS, and Windows binaries behind a single npm install command for terminator-cli.</li>
-              <li>Fixed Windows crash recovery in the MCP server wrapper so it could restart the server after a failure.</li>
-            </ul>
-          </div>
-        </article>
-      </section>
-      <section>
-        <h2>Additional open-source contributions</h2>
-        <ul>
-          <li><strong>Daytona</strong> · Authored 11 merged pull requests. Added per-project Git ahead/behind counts and
-            <a href="https://github.com/daytonaio/daytona/pull/1275"> SSH option forwarding</a> to the workspace CLI.</li>
-          <li><strong>Nushell</strong> · Fixed <a href="https://github.com/nushell/reedline/pull/903">completion highlighting</a> in Reedline so the shell highlights the matching text within a suggestion.</li>
-        </ul>
-      </section>
-      <section>
-        <h2>Technical skills</h2>
-        <p><strong>Languages</strong> · Rust, Go, TypeScript, Python</p>
-        <p><strong>Tools &amp; systems</strong> · Node.js, PyO3, MCP, desktop automation, audio capture, CI/CD</p>
-      </section>
-      <section>
-        <h2>Open-source achievements</h2>
-        <div className="achievements">
-          <div><h3><img className="achievement-mark" src={algora} alt="" />56 paid bounties</h3><p>Completed work across four projects, earning $4,617 through <a href="https://algora.io/divanshu-go">Algora</a>.</p></div>
-          <div><h3><img className="achievement-mark" src={sponsors} alt="" />$7,050 in sponsorships</h3><p>Received 13 one-time sponsorships from <a className="sponsor-name" href="https://github.com/louis030195"><img className="sponsor-avatar" src={louis} alt="" />Louis Beaumont</a> through <a href="https://github.com/sponsors/divanshu-go">GitHub Sponsors</a>.</p></div>
+      <address>
+        <span>Jaipur, India</span>
+        <a href="mailto:divanshugrover2009@gmail.com">divanshugrover2009@gmail.com</a>
+        <a href="https://github.com/divanshu-go">GitHub</a>
+        <a href="https://www.linkedin.com/in/divanshu-go/">LinkedIn</a>
+      </address>
+
+      <div className="columns">
+        <div>
+          <section>
+            <h2>Experience</h2>
+            <article>
+              <h3><img src={screenpipe} alt="" /><a href="https://github.com/screenpipe/screenpipe">screenpipe</a> <span className="batch"><img src={yc} alt="" /> YC S26</span></h3>
+              <p className="role">Software Engineer</p>
+              <p className="byline">Mar 2026 – Sep 2026 · San Francisco, CA</p>
+              <p className="intro">Screenpipe records screen and audio activity locally. The team merged 131 of my pull requests into its main repository.</p>
+              <ul>
+                <li>Connected Claude Code, Codex and Cursor to screenpipe chat through the <a href="https://github.com/screenpipe/screenpipe/pull/5921">Agent Client Protocol</a>. This gave each agent access to locally recorded screen and audio context.</li>
+                <li>Added echo cancellation before transcription. The recorder uses speaker output to filter the same sound out of the microphone track.</li>
+                <li>Added Windows ARM64 to the release pipeline so it builds, signs and publishes installers alongside the x64 release.</li>
+                <li>Moved speech-model downloads into the background so a fresh install could show the first captured frame before the models finished downloading.</li>
+              </ul>
+            </article>
+            <article>
+              <h3><img src={mediar} alt="" />Mediar, Inc.</h3>
+              <p className="role">Open Source Developer</p>
+              <p className="byline">Jan 2025 – Feb 2026 · San Francisco, CA</p>
+              <p className="intro">Worked on Terminator, a Rust library for automating desktop apps.</p>
+              <ul>
+                <li>Wrote the <a href="https://github.com/mediar-ai/terminator/pull/39">Node.js and Python bindings</a> so developers could find UI elements, interact with them and take screenshots.</li>
+                <li>Made Windows capture the right UI element even when two monitors used different display scales.</li>
+                <li>Packaged the CLI so one npm command installs the right binary on Linux, macOS or Windows.</li>
+                <li>Fixed the Windows wrapper that restarts the MCP server after a crash.</li>
+              </ul>
+            </article>
+          </section>
+          <section className="contributions">
+            <h2>Other open-source work</h2>
+            <p><strong>Daytona.</strong> Added Git ahead/behind counts for each project and <a href="https://github.com/daytonaio/daytona/pull/1275">SSH option forwarding</a> to the workspace CLI. Daytona merged 11 of my pull requests.</p>
+            <p><strong>Nushell.</strong> Fixed a <a href="https://github.com/nushell/reedline/pull/903">Reedline completion bug</a> so the shell highlights the part of a suggestion that matches what you typed.</p>
+          </section>
         </div>
-      </section>
+        <aside aria-label="Skills and open-source funding">
+          <section>
+            <h2>Technical skills</h2>
+            <h3 className="item-label">Languages</h3>
+            <p>Rust, Go, TypeScript, Python</p>
+            <h3 className="item-label">Tools and systems</h3>
+            <p>Node.js, PyO3, MCP servers, audio capture, desktop automation, CI/CD</p>
+          </section>
+          <section>
+            <h2>Open-source funding</h2>
+            <h3><img src={algora} alt="" /><a href="https://algora.io/divanshu-go">Algora</a></h3>
+            <p>Earned $4,617 from 56 paid bounties across four projects.</p>
+            <h3><img src={sponsors} alt="" /><a href="https://github.com/sponsors/divanshu-go">GitHub Sponsors</a></h3>
+            <p><a href="https://github.com/louis030195"><img className="avatar" src={louis} alt="" />Louis Beaumont</a> supported my open-source work with 13 one-time sponsorships totaling $7,050.</p>
+          </section>
+        </aside>
+      </div>
       <footer>
         <a href={import.meta.env.BASE_URL + "Divanshu-Grover-Resume.pdf"} download>Download PDF</a>
         <button onClick={() => window.print()}>Print résumé</button>
