@@ -60,9 +60,12 @@ export default function Resume() {
           <Rule />
           <div className="grid grid-cols-1 md:grid-cols-[2fr_1fr] gap-6 pt-5">
             <p className="font-serif text-[15px] leading-relaxed text-ink/85 max-w-[52ch]">
-              <strong>Software engineer at screenpipe (YC S26).</strong>{" "}
-              I build Rust software for Windows and macOS. My work spans local
-              AI infrastructure, desktop automation, and command-line tools.
+              Divanshu Grover is a software engineer at screenpipe (YC S26), an open-
+              source tool that gives AI agents access to screen and audio activity
+              captured on a user’s computer. He works on its Rust core and its Windows and
+              macOS builds. Previously, at Mediar, he built crash recovery for an MCP
+              server and packaged a Windows automation tool for npm. He has completed 56
+              paid open-source bounties across four projects.
             </p>
             <div className="font-mono text-[11px] leading-relaxed text-ink/75 space-y-1">
               <div className="no-print">
