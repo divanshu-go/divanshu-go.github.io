@@ -53,7 +53,7 @@ export default function Resume({ ids }) {
           </div>
           <div className="job-sub">
             <em>Software Engineer</em>
-            <span>Remote</span>
+            <span>San Francisco, CA (Remote)</span>
           </div>
           <ul>{bullets("screenpipe")}</ul>
         </article>
@@ -68,7 +68,7 @@ export default function Resume({ ids }) {
           </div>
           <div className="job-sub">
             <em>Open Source Developer · Terminator and mediar-app</em>
-            <span>Remote</span>
+            <span>San Francisco, CA (Remote)</span>
           </div>
           <ul>{bullets("mediar")}</ul>
         </article>
