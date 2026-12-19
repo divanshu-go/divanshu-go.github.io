@@ -48,7 +48,7 @@
  },
  {
   "role": "screenpipe",
-  "bullet": "Eliminated seven macOS crashes in native audio, menus and screen text recognition, including a long-standing memory-safety bug in Tauri’s official menu library that I fixed and got merged upstream, so other Tauri apps get the fix too.",
+  "bullet": "Eliminated seven macOS crashes in native audio, menus and screen text recognition, including a long-standing memory-safety bug in Tauri’s official menu library, fixed and merged upstream so other Tauri apps get it too.",
   "ids": [
    "screenpipe/screenpipe#3721",
    "screenpipe/screenpipe#3813",
