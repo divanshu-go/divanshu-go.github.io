@@ -348,13 +348,13 @@ body:has(.desktop) { overflow: hidden; background: #888; }
 
 /* Shipped code at */
 .shipped { margin-top: 26px; }
-.shipped ul { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.shipped ul { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
 .shipped-item {
-  display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px 6px 7px; border: .5px solid var(--separator); border-radius: 999px;
+  display: inline-flex; align-items: center; gap: 7px; padding: 5px 11px 5px 5px; border: .5px solid var(--separator); border-radius: 999px;
   background: var(--card); color: var(--label); font: 500 13px/1 var(--sys); text-decoration: none; cursor: pointer; transition: transform .15s, box-shadow .15s;
 }
 .shipped-item:hover { transform: translateY(-1px); box-shadow: 0 6px 16px rgba(0, 0, 0, .1); }
-.shipped-item img { width: 24px; height: 24px; border-radius: 22.5%; object-fit: cover; }
+.shipped-item img { width: 22px; height: 22px; border-radius: 22.5%; object-fit: cover; }
 
 /* Featured work */
 .featured { display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px; margin: 0; padding: 0; list-style: none; }

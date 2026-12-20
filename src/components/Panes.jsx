@@ -72,13 +72,15 @@ const STORY = [
 ];
 
 // [name, logo, pane path or URL]
+// Sorted by stars on each organization's most-starred repo (GitHub, Dec 2026).
 const SHIPPED_AT = [
-  ["screenpipe", screenpipe, "/screenpipe"],
-  ["Mediar", mediar, "/mediar"],
-  ["Tauri", tauri, "https://github.com/tauri-apps/muda/pull/361"],
   ["Kubernetes", kubernetes, "/open-source"],
+  ["Tauri", tauri, "https://github.com/tauri-apps/muda/pull/361"],
   ["Nushell", nushell, "/open-source"],
+  ["screenpipe", screenpipe, "/screenpipe"],
+  ["Space and Time", spaceAndTime, "/open-source"],
   ["tscircuit", tscircuit, "/open-source"],
+  ["Mediar", mediar, "/mediar"],
 ];
 
 // Three standout pieces of work, each shown with the screenshot from its pull request.
