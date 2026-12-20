@@ -1,90 +1,82 @@
 [
- {
-  "org": "Daytona",
-  "repo": "daytonaio/daytona",
-  "logo": "daytona",
-  "count": 12,
-  "url": "https://github.com/daytonaio/daytona/pulls?q=is%3Apr+author%3Adivanshu-go+is%3Amerged",
-  "text": "Commit signing with SSH and GPG keys, SSH options passed through the CLI, ahead and behind commit counts, input autocomplete and a run of CLI fixes, plus a launch post for project configuration on the Daytona blog."
- },
- {
-  "org": "tscircuit",
-  "repo": "tscircuit",
-  "logo": "tscircuit",
-  "count": 5,
-  "url": "https://github.com/pulls?q=is%3Apr+author%3Adivanshu-go+is%3Amerged+org%3Atscircuit",
-  "text": "Fixed global CLI updates, simplified the CLI build, added multi-file drag and drop to the DSN viewer and bundle-size reports on pull requests."
- },
- {
-  "org": "CX Linux",
-  "repo": "cxlinux-ai/cx-core",
-  "logo": "org-cxlinux-ai",
-  "count": 3,
-  "url": "https://github.com/cxlinux-ai/cx-core/pulls?q=is%3Apr+author%3Adivanshu-go+is%3Amerged",
-  "text": "Added zero-configuration API key detection and consolidated the project's dependencies."
- },
- {
-  "org": "Tauri",
-  "repo": "tauri-apps/muda",
-  "logo": "org-tauri-apps",
-  "count": 1,
-  "url": "https://github.com/tauri-apps/muda/pull/361",
-  "text": "Fixed a long-standing macOS memory-safety crash in Tauri's official menu library."
- },
- {
-  "org": "Nushell",
-  "repo": "nushell/reedline",
-  "logo": "nushell",
-  "count": 1,
-  "url": "https://github.com/nushell/reedline/pull/903",
-  "text": "Made shell completions highlight exactly the part of a suggestion that matches what you typed."
- },
- {
-  "org": "Kubernetes",
-  "repo": "kubernetes/minikube",
-  "logo": "org-kubernetes",
-  "count": 1,
-  "url": "https://github.com/pulls?q=is%3Apr+author%3Adivanshu-go+is%3Amerged+repo%3Akubernetes%2Fminikube",
-  "text": "Documentation fix for the minikube roadmap."
- },
- {
-  "org": "Space and Time",
-  "repo": "spaceandtimefdn/sxt-proof-of-sql",
-  "logo": "spaceandtimefdn",
-  "count": 1,
-  "url": "https://github.com/pulls?q=is%3Apr+author%3Adivanshu-go+is%3Amerged+repo%3Aspaceandtimefdn%2Fsxt-proof-of-sql",
-  "text": "Tightened lint handling across the Proof of SQL codebase."
- },
- {
-  "org": "Caravan",
-  "repo": "caravan-bitcoin/caravan",
-  "logo": "org-caravan-bitcoin",
-  "count": 1,
-  "url": "https://github.com/pulls?q=is%3Apr+author%3Adivanshu-go+is%3Amerged+repo%3Acaravan-bitcoin%2Fcaravan",
-  "text": "Migrated the Bitcoin multisig coordinator's test suite from Jest to Vitest."
- },
- {
-  "org": "xcap",
-  "repo": "nashaofu/xcap",
-  "logo": null,
-  "count": 1,
-  "url": "https://github.com/pulls?q=is%3Apr+author%3Adivanshu-go+is%3Amerged+repo%3Anashaofu%2Fxcap",
-  "text": "Fixed empty window titles and wrong app names in a Rust screen-capture library."
- },
- {
-  "org": "cidre",
-  "repo": "yury/cidre",
-  "logo": "org-yury",
-  "count": 1,
-  "url": "https://github.com/pulls?q=is%3Apr+author%3Adivanshu-go+is%3Amerged+repo%3Ayury%2Fcidre",
-  "text": "Hardened error handling in Rust bindings for Apple frameworks."
- },
- {
-  "org": "Keygate",
-  "repo": "tabloy/keygate",
-  "logo": "org-tabloy",
-  "count": 1,
-  "url": "https://github.com/pulls?q=is%3Apr+author%3Adivanshu-go+is%3Amerged+repo%3Atabloy%2Fkeygate",
-  "text": "Translated the portal's quota usage messages."
- }
+  {
+    "org": "tscircuit",
+    "repo": "tscircuit",
+    "logo": "tscircuit",
+    "count": 5,
+    "url": "https://github.com/pulls?q=is%3Apr+author%3Adivanshu-go+is%3Amerged+org%3Atscircuit",
+    "text": "Fixed global CLI updates, simplified the CLI build, added multi-file drag and drop to the DSN viewer and bundle-size reports on pull requests."
+  },
+  {
+    "org": "CX Linux",
+    "repo": "cxlinux-ai/cx-core",
+    "logo": "org-cxlinux-ai",
+    "count": 3,
+    "url": "https://github.com/cxlinux-ai/cx-core/pulls?q=is%3Apr+author%3Adivanshu-go+is%3Amerged",
+    "text": "Added zero-configuration API key detection and consolidated the project's dependencies."
+  },
+  {
+    "org": "Tauri",
+    "repo": "tauri-apps/muda",
+    "logo": "org-tauri-apps",
+    "count": 1,
+    "url": "https://github.com/tauri-apps/muda/pull/361",
+    "text": "Fixed a long-standing macOS memory-safety crash in Tauri's official menu library."
+  },
+  {
+    "org": "Nushell",
+    "repo": "nushell/reedline",
+    "logo": "nushell",
+    "count": 1,
+    "url": "https://github.com/nushell/reedline/pull/903",
+    "text": "Made shell completions highlight exactly the part of a suggestion that matches what you typed."
+  },
+  {
+    "org": "Kubernetes",
+    "repo": "kubernetes/minikube",
+    "logo": "org-kubernetes",
+    "count": 1,
+    "url": "https://github.com/pulls?q=is%3Apr+author%3Adivanshu-go+is%3Amerged+repo%3Akubernetes%2Fminikube",
+    "text": "Documentation fix for the minikube roadmap."
+  },
+  {
+    "org": "Space and Time",
+    "repo": "spaceandtimefdn/sxt-proof-of-sql",
+    "logo": "spaceandtimefdn",
+    "count": 1,
+    "url": "https://github.com/pulls?q=is%3Apr+author%3Adivanshu-go+is%3Amerged+repo%3Aspaceandtimefdn%2Fsxt-proof-of-sql",
+    "text": "Tightened lint handling across the Proof of SQL codebase."
+  },
+  {
+    "org": "Caravan",
+    "repo": "caravan-bitcoin/caravan",
+    "logo": "org-caravan-bitcoin",
+    "count": 1,
+    "url": "https://github.com/pulls?q=is%3Apr+author%3Adivanshu-go+is%3Amerged+repo%3Acaravan-bitcoin%2Fcaravan",
+    "text": "Migrated the Bitcoin multisig coordinator's test suite from Jest to Vitest."
+  },
+  {
+    "org": "xcap",
+    "repo": "nashaofu/xcap",
+    "logo": null,
+    "count": 1,
+    "url": "https://github.com/pulls?q=is%3Apr+author%3Adivanshu-go+is%3Amerged+repo%3Anashaofu%2Fxcap",
+    "text": "Fixed empty window titles and wrong app names in a Rust screen-capture library."
+  },
+  {
+    "org": "cidre",
+    "repo": "yury/cidre",
+    "logo": "org-yury",
+    "count": 1,
+    "url": "https://github.com/pulls?q=is%3Apr+author%3Adivanshu-go+is%3Amerged+repo%3Ayury%2Fcidre",
+    "text": "Hardened error handling in Rust bindings for Apple frameworks."
+  },
+  {
+    "org": "Keygate",
+    "repo": "tabloy/keygate",
+    "logo": "org-tabloy",
+    "count": 1,
+    "url": "https://github.com/pulls?q=is%3Apr+author%3Adivanshu-go+is%3Amerged+repo%3Atabloy%2Fkeygate",
+    "text": "Translated the portal's quota usage messages."
+  }
 ]

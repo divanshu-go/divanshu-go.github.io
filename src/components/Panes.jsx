@@ -16,7 +16,6 @@ import featTray from "../assets/feat-tray.webp";
 import featTerminator from "../assets/feat-terminator.webp";
 import githubIcon from "../assets/github.svg";
 import contactsIcon from "../assets/contacts.svg";
-import daytona from "../assets/daytonaio.png";
 import nushell from "../assets/nushell.png";
 import spaceAndTime from "../assets/spaceandtimefdn.png";
 import tscircuit from "../assets/tscircuit.png";
@@ -29,7 +28,7 @@ import keygate from "../assets/org-tabloy.png";
 import { elsewhere, elsewhereCount, fmtMonth, highlightsFor, itemsOf, prCount } from "../data";
 
 const LOGOS = {
-  daytona, nushell, spaceandtimefdn: spaceAndTime, tscircuit,
+  nushell, spaceandtimefdn: spaceAndTime, tscircuit,
   "org-tauri-apps": tauri, "org-kubernetes": kubernetes, "org-cxlinux-ai": cxlinux,
   "org-caravan-bitcoin": caravan, "org-yury": cidre, "org-tabloy": keygate,
 };
@@ -66,7 +65,6 @@ export const COMPANIES = {
 
 // [when, what, logo, where it leads: a pane path or an external URL]
 const STORY = [
-  ["Sep 2024", "First merged PRs, on Daytona's developer-environment CLI.", daytona, "/open-source"],
   ["Nov 2024", "First contribution to screenpipe, followed by 56 paid bounties through Algora.", algora, "/recognition"],
   ["Jan 2025", "Joined Mediar as an open-source developer on Terminator.", mediar, "/mediar"],
   ["Mar 2026", "Joined screenpipe as a software engineer during its YC S26 batch.", screenpipe, "/screenpipe"],
@@ -79,7 +77,6 @@ const SHIPPED_AT = [
   ["Mediar", mediar, "/mediar"],
   ["Tauri", tauri, "https://github.com/tauri-apps/muda/pull/361"],
   ["Kubernetes", kubernetes, "/open-source"],
-  ["Daytona", daytona, "/open-source"],
   ["Nushell", nushell, "/open-source"],
   ["tscircuit", tscircuit, "/open-source"],
 ];
