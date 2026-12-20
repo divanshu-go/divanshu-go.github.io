@@ -208,7 +208,8 @@ body:has(.desktop) { overflow: hidden; background: #888; }
 .story-prose p { margin: 0; }
 .story-prose p + p { margin-top: 12px; }
 .timeline { margin: 0; padding: 10px; list-style: none; position: relative; }
-.timeline::before { content: ""; position: absolute; left: 31px; top: 26px; bottom: 26px; width: 1.5px; background: var(--separator); }
+/* One connector per item, icon to next icon, so the line ends at the last entry however tall the card is. */
+.timeline li:not(:last-child)::before { content: ""; position: absolute; left: 20.25px; top: 21px; bottom: -21px; width: 1.5px; background: var(--separator); }
 .timeline li { position: relative; font-size: 13px; }
 .tl-link { display: flex; gap: 12px; align-items: flex-start; width: 100%; padding: 8px; border: 0; border-radius: 10px; background: none; color: inherit; font: inherit; text-align: left; text-decoration: none; cursor: pointer; transition: background .15s; }
 .tl-link:hover { background: var(--selected); }

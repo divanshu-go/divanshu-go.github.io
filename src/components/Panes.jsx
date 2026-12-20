@@ -67,6 +67,7 @@ export const COMPANIES = {
 const STORY = [
   ["Nov 2024", "First contribution to screenpipe, followed by 56 paid bounties through Algora.", algora, "/recognition"],
   ["Jan 2025", "Joined Mediar as an open-source developer on Terminator.", mediar, "/mediar"],
+  ["Dec 2025", "Louis Beaumont, screenpipe's founder, became my first GitHub Sponsor.", sponsors, "/recognition"],
   ["Mar 2026", "Joined screenpipe as a software engineer during its YC S26 batch.", screenpipe, "/screenpipe"],
   ["Jul 2026", "A crash fix merged upstream into Tauri's official menu library.", tauri, "https://github.com/tauri-apps/muda/pull/361"],
 ];
