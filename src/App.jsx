@@ -6,7 +6,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, "");
 export default function App() {
   const path = window.location.pathname.slice(base.length).replace(/\/+$/, "");
   if (path === "/resume") {
-    document.title = "Divanshu Grover · Résumé";
+    document.title = "Divanshu Grover · Resume";
     return <Resume />;
   }
   return <Desktop />;

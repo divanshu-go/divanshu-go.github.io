@@ -82,7 +82,7 @@ function Dock({ go, path }) {
     { label: "Mediar", img: mediar, action: () => go("/mediar"), on: path === "/mediar" },
     { label: "Recognition", img: algora, action: () => go("/recognition"), on: path === "/recognition" },
     { sep: true },
-    { label: "Résumé", img: contactsIcon, href: base + "/resume" },
+    { label: "Resume", img: contactsIcon, href: base + "/resume" },
     { label: "Email", img: mailIcon, href: `mailto:${EMAIL}` },
     { label: "GitHub", img: githubIcon, href: "https://github.com/divanshu-go" },
   ];
@@ -174,7 +174,7 @@ export default function Desktop() {
         <button type="button" onClick={() => go("/screenpipe")}>Experience</button>
         <button type="button" onClick={() => go("/work")}>Archive</button>
         <button type="button" onClick={() => go("/recognition")}>Open Source</button>
-        <a href={base + "/resume"}>Résumé</a>
+        <a href={base + "/resume"}>Resume</a>
         <span className="menubar-right">
           <button type="button" className="menubar-search" onClick={() => setSpot(true)} aria-label="Search (⌘K)" title="Search (⌘K)">
             <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.6" /><path d="m10.4 10.4 3.4 3.4" /></svg>
@@ -210,7 +210,7 @@ export default function Desktop() {
           ))}
           <a className="side-item side-resume" href={base + "/resume"}>
             <Icon d={ICONS.doc} />
-            <span>Résumé</span>
+            <span>Resume</span>
           </a>
         </aside>
 

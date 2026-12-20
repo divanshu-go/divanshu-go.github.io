@@ -167,7 +167,7 @@ function CountUp({ value, format = (n) => n }) {
 export function Overview({ go, slot }) {
   const actions = (
     <>
-      <a className="tb-icon" href={import.meta.env.BASE_URL + "resume"} aria-label="Open résumé" title="Open résumé">
+      <a className="tb-icon" href={import.meta.env.BASE_URL + "resume"} aria-label="Open resume" title="Open resume">
         <img src={contactsIcon} alt="" />
       </a>
       <a className="tb-icon" href={`mailto:${EMAIL}`} aria-label="Email me" title="Email me">
