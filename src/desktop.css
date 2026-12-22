@@ -461,17 +461,6 @@ body:has(.desktop) { overflow: hidden; background: #888; }
 .cp-head { margin: 4px 4px 18px; }
 .cp-head h2 { margin: 0; font: 500 38px/1.1 var(--serif); letter-spacing: -.01em; }
 .cp-sub { margin: 4px 0 0; font-size: 15px; color: var(--secondary); }
-.cp-stats { display: flex; flex-wrap: wrap; gap: 6px; margin: 12px 0 0; }
-.cp-stats span { display: inline-flex; align-items: center; gap: 5px; padding: 3px 10px 3px 8px; border-radius: 999px; background: var(--selected); font-size: 12px; color: var(--secondary); }
-.cp-stats strong { color: var(--label); font-weight: 600; }
-.cp-stats img { width: 14px; height: 14px; border-radius: 22.5%; }
-.cp-impacts { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin: 0 0 6px; padding: 0; list-style: none; }
-.cp-impacts button { display: grid; gap: 6px; width: 100%; height: 100%; padding: 16px 18px; border: 0; background: none; text-align: left; cursor: pointer; align-content: start; }
-.cp-value { font: 500 44px/1 var(--serif); color: var(--label); letter-spacing: -.02em; }
-.cp-label { font-size: 13px; line-height: 1.4; color: var(--secondary); }
-.cp-ref { margin-top: 4px; font-size: 11.5px; color: var(--accent); }
-.cp-impacts .card { transition: transform .2s, box-shadow .2s; }
-.cp-impacts .card:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(0, 0, 0, .12); }
 .chapter ul.cp-rows { padding: 0 8px 8px 16px; }
 .cp-rows li { padding: 0; border-top: .5px solid var(--separator); }
 .cp-rows button { display: flex; align-items: baseline; gap: 12px; width: 100%; padding: 10px 28px 10px 8px; border: 0; border-radius: 8px; background: none; text-align: left; cursor: pointer; position: relative; }
@@ -494,8 +483,5 @@ body:has(.desktop) { overflow: hidden; background: #888; }
 @media (prefers-reduced-motion: reduce) { .sheet[open] { animation: none; } }
 @media (max-width: 760px) {
   .cp-head h2 { font-size: 30px; }
-  .cp-impacts { grid-template-columns: 1fr 1fr; gap: 10px; }
-  .cp-impacts li:first-child { grid-column: 1 / -1; }
-  .cp-value { font-size: 36px; }
   .sheet { margin: auto auto 0; width: 100vw; max-width: 100vw; border-radius: 18px 18px 0 0; }
 }

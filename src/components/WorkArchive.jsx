@@ -128,13 +128,8 @@ const ref = (w) => (w.kind === "pr" ? `#${w.number}` : "commit");
 // Rows name the repo only when it isn't the company's main one, so "cpal #3" reads clearly.
 const MAIN_REPOS = new Set(["screenpipe/screenpipe", "mediar-ai/terminator"]);
 const rowRef = (w) => (MAIN_REPOS.has(w.repo) ? ref(w) : `${w.repo.split("/")[1]} ${ref(w)}`);
-const span = (items) => {
-  const dates = items.map((w) => w.date).sort();
-  const [first, last] = [fmt(dates[0]), fmt(dates[dates.length - 1])];
-  return first === last ? first : `${first} – ${last}`;
-};
 
-// Inside a chapter: a compact header, impact numbers, then themes that expand to short
+// Inside a chapter: a compact header, then themes that expand to short
 // rows; a row opens a sheet with the full story. Chapters without curated themes yet
 // fall back to a single theme holding everything, newest first.
 function ChapterPage({ chapter }) {
@@ -143,37 +138,12 @@ function ChapterPage({ chapter }) {
   const themes = curated?.themes.map((t) => ({ ...t, items: t.ids.map((id) => byIdMap.get(id)) })) ?? [
     { title: "Everything in this chapter", line: chapter.sub, items: [...chapter.items].sort(byDate) },
   ];
-  const prs = chapter.items.filter((w) => w.kind === "pr").length;
-  const roles = ROLES.filter(([key]) => chapter.items.some((w) => w.role === key));
   return (
     <>
       <header className="cp-head">
         <h2>{chapter.title}</h2>
         <p className="cp-sub">{chapter.sub}</p>
-        <p className="cp-stats">
-          <span><strong>{prs}</strong> PRs</span>
-          {roles.map(([key, name, logo]) => (
-            <span key={key}><img src={logo} alt="" />{name}</span>
-          ))}
-          <span>{span(chapter.items)}</span>
-        </p>
       </header>
-      {curated?.impacts && (
-        <ul className="cp-impacts">
-          {curated.impacts.map((m) => {
-            const w = byIdMap.get(m.id);
-            return (
-              <li key={m.id} className="card">
-                <button type="button" onClick={() => setSheet(w)}>
-                  <span className="cp-value">{m.value}</span>
-                  <span className="cp-label">{m.label}</span>
-                  <span className="cp-ref">{w.repo.split("/")[1]} {ref(w)}</span>
-                </button>
-              </li>
-            );
-          })}
-        </ul>
-      )}
       <section className="group">
         <h3 className="group-title">Themes</h3>
         <div className="card list">
