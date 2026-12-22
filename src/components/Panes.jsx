@@ -236,7 +236,7 @@ function PhoneHome({ go }) {
       </p>
       <svg className="ph-tilde" viewBox="0 0 40 10" aria-hidden="true"><path d="M2 6c6-6 12-6 18 0s12 6 18 0" /></svg>
       <p>
-        I started with 56 <Tag img={algora}>Algora</Tag> bounties on screenpipe ($4,617), which led to{" "}
+        I started with <Tag img={algora}>Algora</Tag> bounties on screenpipe ($4,617), which led to{" "}
         <Tag img={mediar}>Mediar</Tag> and then the screenpipe team. <Tag img={louis} round>Louis Beaumont</Tag>{" "}
         backed my work with $10,050 through <Tag img={sponsors}>GitHub Sponsors</Tag>.
       </p>
