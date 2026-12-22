@@ -256,20 +256,6 @@ export function Overview({ go, slot }) {
           <span className="ov-rec-label">GitHub Sponsors ↗</span>
         </a>
       </section>
-      {/* Phones: every other project as an icon grid; this replaces the Elsewhere tab there. */}
-      <section className="shipped shipped-phone" aria-label="Shipped code at">
-        <h2 className="group-title">Shipped code at</h2>
-        <ul>
-          {ELSEWHERE_BY_STARS.map((e) => (
-            <li key={e.repo}>
-              <a className="shipped-item" href={e.url} target="_blank" rel="noreferrer">
-                {e.logo ? <img src={LOGOS[e.logo]} alt="" /> : <span className="os-tile" aria-hidden="true">{e.org[0]}</span>}
-                {e.org}
-              </a>
-            </li>
-          ))}
-        </ul>
-      </section>
       <section className="shipped shipped-desktop" aria-label="Shipped code at">
         <h2 className="group-title">Shipped code at</h2>
         <ul>
@@ -319,6 +305,21 @@ export function Overview({ go, slot }) {
             ))}
           </ol>
         </div>
+      </section>
+      {/* Phones only: every other project as a compact list; replaces the Elsewhere tab there. */}
+      <section className="group shipped-phone" aria-label="Shipped code at">
+        <h2 className="group-title">Shipped code at</h2>
+        <ul className="card list">
+          {ELSEWHERE_BY_STARS.map((e) => (
+            <li key={e.repo}>
+              <a className="sp-row" href={e.url} target="_blank" rel="noreferrer">
+                {e.logo ? <img src={LOGOS[e.logo]} alt="" /> : <span className="os-tile" aria-hidden="true">{e.org[0]}</span>}
+                <span className="sp-name">{e.org}</span>
+                <span className="sp-count">{e.count} {e.count === 1 ? "PR" : "PRs"}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
       </section>
     </div>
   );
