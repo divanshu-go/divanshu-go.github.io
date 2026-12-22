@@ -3,7 +3,7 @@
 // fallback for anything else.
 import { copyFileSync, mkdirSync } from "node:fs";
 
-for (const route of ["resume", "work", "screenpipe", "mediar", "recognition", "open-source"]) {
+for (const route of ["resume", "screenpipe", "mediar", "recognition", "open-source"]) {
   mkdirSync(`dist/${route}`, { recursive: true });
   copyFileSync("dist/index.html", `dist/${route}/index.html`);
 }

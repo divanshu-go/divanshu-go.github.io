@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import CompanyWork from "./CompanyWork";
 import { createPortal } from "react-dom";
 // Content panes shown inside the desktop window.
 import portrait from "../assets/divanshu-grover.jpg";
@@ -194,7 +195,7 @@ export function Overview({ go, slot }) {
   );
   const total = prCount("screenpipe") + prCount("mediar") + elsewhereCount;
   const stats = [
-    ["Merged PRs", total, "/work"],
+    ["Merged PRs", total, "/screenpipe"],
     ["At screenpipe", prCount("screenpipe"), "/screenpipe"],
     ["At Mediar", prCount("mediar"), "/mediar"],
     ["OSS earnings", ALGORA.amount + SPONSORS.amount, "/recognition", money],
@@ -309,7 +310,7 @@ function Chapter({ h }) {
   );
 }
 
-export function Company({ role, go, slot }) {
+export function Company({ role, slot }) {
   const c = COMPANIES[role];
   return (
     <div className="co">
@@ -339,12 +340,10 @@ export function Company({ role, go, slot }) {
           ))}
         </div>
       </section>
+      <CompanyWork key={role} role={role} />
       {slot &&
         createPortal(
           <>
-            <button type="button" className="tb-pill" onClick={() => go(`/work?org=${role}`)}>
-              Browse all {prCount(role)} PRs
-            </button>
             <a className="tb-icon" href={c.url} target="_blank" rel="noreferrer" aria-label="Open on GitHub" title="Open on GitHub">
               <img src={githubIcon} alt="" />
             </a>

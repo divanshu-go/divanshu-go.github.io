@@ -6,9 +6,7 @@ import mailIcon from "../assets/mail.svg";
 import contactsIcon from "../assets/contacts.svg";
 import screenpipe from "../assets/screenpipe.png";
 import algora from "../assets/algora.png";
-import { work } from "../data";
 import { Company, EMAIL, OpenSource, Overview, Recognition } from "./Panes";
-import WorkArchive from "./WorkArchive";
 import Spotlight from "./Spotlight";
 import "../desktop.css";
 
@@ -21,7 +19,6 @@ const Icon = ({ d }) => (
 );
 const ICONS = {
   person: "M10 10a3.2 3.2 0 1 0 0-6.4 3.2 3.2 0 0 0 0 6.4ZM4 16.4c.6-3 3-4.6 6-4.6s5.4 1.6 6 4.6",
-  archive: "M3.5 5h13v3h-13zM4.5 8v8h11V8M8 11h4",
   star: "m10 3 2.1 4.4 4.8.6-3.5 3.3.9 4.7L10 13.7 5.7 16l.9-4.7L3.1 8l4.8-.6Z",
   branch: "M6 4v12M6 9c0 2 1.5 3 3.5 3H12M14 6.5a2 2 0 1 0 0-.1M6 4a1.6 1.6 0 1 0 0 .1",
   doc: "M5.5 3h6l3 3v11h-9zM11.5 3v3h3M8 10h4.5M8 13h4.5",
@@ -31,26 +28,18 @@ export const PANES = [
   { path: "/", label: "Overview", short: "Home", section: "Divanshu", icon: <Icon d={ICONS.person} /> },
   { path: "/screenpipe", label: "screenpipe", short: "Screen", section: "Experience", img: screenpipe },
   { path: "/mediar", label: "Mediar", section: "Experience", img: mediar },
-  { path: "/work", label: "All work", short: "Archive", section: "Experience", icon: <Icon d={ICONS.archive} />, badge: work.length },
   { path: "/recognition", label: "Recognition", short: "Funding", section: "Open source", img: algora },
-  // On phones this pane shares the Archive tab; a switcher at the top of both panes moves between them.
-  { path: "/open-source", label: "Elsewhere", short: "OSS", section: "Open source", icon: <Icon d={ICONS.branch} />, phoneTab: "/work" },
+    { path: "/open-source", label: "Elsewhere", short: "OSS", section: "Open source", icon: <Icon d={ICONS.branch} /> },
 ];
 const TITLES = {
   "/": "Divanshu Grover",
   "/screenpipe": "screenpipe",
   "/mediar": "Mediar",
-  "/work": "All work",
   "/recognition": "Recognition",
   "/open-source": "Open source elsewhere",
 };
 
-// Panes folded into another tab on phones: pane path -> tab path, and the panes sharing that tab.
-const PHONE_TAB = Object.fromEntries(PANES.filter((p) => p.phoneTab).map((p) => [p.path, p.phoneTab]));
-const PHONE_GROUP = PANES.filter((p) => Object.values(PHONE_TAB).includes(p.path) || PHONE_TAB[p.path]).map((p) => p.path);
-
 const currentPath = () => {
-  if (window.location.hash === "#/work") return "/work";
   const p = window.location.pathname.slice(base.length).replace(/\/+$/, "") || "/";
   return TITLES[p] ? p : "/";
 };
@@ -131,7 +120,6 @@ export default function Desktop() {
   };
 
   useEffect(() => {
-    if (window.location.hash === "#/work") window.history.replaceState(null, "", base + "/work");
     const onPop = () => setPath(currentPath());
     window.addEventListener("popstate", onPop);
     // ⌘1–⌘6 switch panes, ⌘\ toggles the sidebar.
@@ -164,9 +152,8 @@ export default function Desktop() {
 
   const sections = [...new Set(PANES.map((p) => p.section))];
   const pane =
-    path === "/screenpipe" ? <Company role="screenpipe" go={go} slot={slot} />
-    : path === "/mediar" ? <Company role="mediar" go={go} slot={slot} />
-    : path === "/work" ? <WorkArchive key={window.location.search} slot={slot} />
+    path === "/screenpipe" ? <Company role="screenpipe" slot={slot} />
+    : path === "/mediar" ? <Company role="mediar" slot={slot} />
     : path === "/recognition" ? <Recognition />
     : path === "/open-source" ? <OpenSource />
     : <Overview go={go} slot={slot} />;
@@ -177,7 +164,6 @@ export default function Desktop() {
         <span className="menubar-mark" aria-hidden="true">DG</span>
         <strong>Divanshu</strong>
         <button type="button" onClick={() => go("/screenpipe")}>Experience</button>
-        <button type="button" onClick={() => go("/work")}>Archive</button>
         <button type="button" onClick={() => go("/recognition")}>Open Source</button>
         <a href={base + "/resume"}>Resume</a>
         <span className="menubar-right">
@@ -201,7 +187,7 @@ export default function Desktop() {
                 <button
                   key={p.path}
                   type="button"
-                  className={`side-item${path === p.path ? " on" : ""}${p.phoneTab ? " phone-hidden" : ""}${PHONE_TAB[path] === p.path ? " phone-on" : ""}`}
+                  className={`side-item${path === p.path ? " on" : ""}`}
                   onClick={() => go(p.path)}
                   aria-current={path === p.path ? "page" : undefined}
                 >
@@ -236,15 +222,6 @@ export default function Desktop() {
             <div className="tb-actions" ref={setSlot} />
           </div>
           <div className="pane" key={path}>
-            {PHONE_GROUP.includes(path) && (
-              <div className="segmented phone-switch" role="tablist" aria-label="Work">
-                {PHONE_GROUP.map((to) => (
-                  <button key={to} type="button" role="tab" aria-selected={path === to} className={path === to ? "on" : ""} onClick={() => go(to)}>
-                    {PANES.find((p) => p.path === to).label}
-                  </button>
-                ))}
-              </div>
-            )}
             {pane}
           </div>
         </main>
