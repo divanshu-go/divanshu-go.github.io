@@ -332,7 +332,8 @@ body:has(.desktop) { overflow: hidden; background: #888; }
 .site .ph > .feed { grid-column: 1 / -1; width: min(960px, 100%); justify-self: center; margin-top: 4px; }
 .feed .feat { cursor: zoom-in; }
 .feed .feat h3 { font-size: 17px; }
-.feed .feat p { font-size: 16px; line-height: 1.6; }
+/* The description lives in the open card; the grid keeps just the name and title. */
+.feed .feat p { display: none; }
 .feed .feat-shot .feed-media { width: 100%; height: 100%; object-fit: cover; object-position: top left; }
 .feed .feat-shot video.feed-media { object-position: top center; }
 .feed .feat-wide .feat-shot { aspect-ratio: 4 / 3; }
