@@ -28,8 +28,7 @@ import keygate from "../assets/org-tabloy.png";
 import { elsewhere, elsewhereCount, fmtMonth, itemsOf, prCount, workGroupsFor } from "../data";
 
 // Stars on each project's most-starred GitHub repo (Dec 2026), for ordering the phone grid.
-const STARS = { Kubernetes: 127800, Tauri: 113900, Nushell: 41300, "Space and Time": 5400, tscircuit: 3200, xcap: 2793, Keygate: 304, cidre: 227, Caravan: 93, "CX Linux": 86 };
-const ELSEWHERE_BY_STARS = [...elsewhere].sort((a, b) => (STARS[b.org] ?? 0) - (STARS[a.org] ?? 0));
+const STARS = { Kubernetes: 127800, Tauri: 113900, Nushell: 41300, screenpipe: 22800, "Space and Time": 5400, tscircuit: 3200, xcap: 2793, Mediar: 1700, Keygate: 304, cidre: 227, Caravan: 93, "CX Linux": 86 };
 
 const LOGOS = {
   nushell, spaceandtimefdn: spaceAndTime, tscircuit,
@@ -197,6 +196,12 @@ export function Overview({ go, slot }) {
     </>
   );
   const total = prCount("screenpipe") + prCount("mediar") + elsewhereCount;
+  // Phones: both employers and every other project in one list, by GitHub stars.
+  const shippedEverywhere = [
+    { org: "screenpipe", img: screenpipe, count: prCount("screenpipe"), to: "/screenpipe" },
+    { org: "Mediar", img: mediar, count: prCount("mediar"), to: "/mediar" },
+    ...elsewhere.map((e) => ({ org: e.org, img: LOGOS[e.logo], count: e.count, to: e.url })),
+  ].sort((a, b) => (STARS[b.org] ?? 0) - (STARS[a.org] ?? 0));
   const stats = [
     ["Merged PRs", total, "/screenpipe"],
     ["At screenpipe", prCount("screenpipe"), "/screenpipe"],
@@ -306,17 +311,17 @@ export function Overview({ go, slot }) {
           </ol>
         </div>
       </section>
-      {/* Phones only: every other project as a compact list; replaces the Elsewhere tab there. */}
+      {/* Phones only: everywhere I shipped code, as a compact list. */}
       <section className="group shipped-phone" aria-label="Shipped code at">
         <h2 className="group-title">Shipped code at</h2>
         <ul className="card list">
-          {ELSEWHERE_BY_STARS.map((e) => (
-            <li key={e.repo}>
-              <a className="sp-row" href={e.url} target="_blank" rel="noreferrer">
-                {e.logo ? <img src={LOGOS[e.logo]} alt="" /> : <span className="os-tile" aria-hidden="true">{e.org[0]}</span>}
+          {shippedEverywhere.map((e) => (
+            <li key={e.org}>
+              <Go to={e.to} go={go} className="sp-row">
+                {e.img ? <img src={e.img} alt="" /> : <span className="os-tile" aria-hidden="true">{e.org[0]}</span>}
                 <span className="sp-name">{e.org}</span>
                 <span className="sp-count">{e.count} {e.count === 1 ? "PR" : "PRs"}</span>
-              </a>
+              </Go>
             </li>
           ))}
         </ul>
