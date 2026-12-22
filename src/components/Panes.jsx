@@ -1,5 +1,5 @@
-import { useRef, useState } from "react";
-import { createPortal } from "react-dom";
+import { useEffect, useRef, useState } from "react";
+import { createPortal, flushSync } from "react-dom";
 // Content panes shown inside the desktop window.
 import portrait from "../assets/divanshu-grover.jpg";
 import algora from "../assets/algora.png";
@@ -163,43 +163,121 @@ function Tag({ img, mask, rust = false, flag = false, round = false, children })
 // Work feed on wider screens: one column of big, looping clips with a two-line caption.
 const media = (f) => import.meta.env.BASE_URL + "work/" + f;
 const FEED = [
-  { title: "Drag-to-grant macOS permissions", by: "screenpipe ∙ 2026", video: "permissions", ratio: "4 / 3", url: "https://github.com/screenpipe/screenpipe/pull/3898" },
-  { title: "Drag-to-grant detail", by: "screenpipe ∙ 2026", video: "permissions-detail", ratio: "1 / 1", url: "https://github.com/screenpipe/screenpipe/pull/3898" },
-  { title: "Translucent sidebar", by: "screenpipe ∙ 2026", video: "sidebar", ratio: "1 / 1", url: "https://github.com/screenpipe/screenpipe/pull/2593" },
-  { title: "Translucent sidebar detail", by: "screenpipe ∙ 2026", video: "sidebar-detail", ratio: "4 / 5", url: "https://github.com/screenpipe/screenpipe/pull/2593" },
-  { title: "Coding agents inside screenpipe", by: "screenpipe ∙ 2026", img: featAgents, url: "https://github.com/screenpipe/screenpipe/pull/5921" },
-  { title: "Live monitor previews in the menu bar", by: "screenpipe ∙ 2026", img: featTray, url: "https://github.com/screenpipe/screenpipe/pull/4950" },
-  { title: "Terminator on Linux", by: "Mediar ∙ 2025", img: featTerminator, url: "https://github.com/mediar-ai/terminator/pull/69" },
+  {
+    title: "Drag-to-grant macOS permissions", by: "screenpipe ∙ 2026", video: "permissions", ratio: "4 / 3",
+    url: "https://github.com/screenpipe/screenpipe/pull/3898",
+    text: "Instead of sending people into System Settings to hunt for a toggle, screenpipe shows a floating panel with its icon to drag straight into the list, and holds back capture until access is granted.",
+  },
+  {
+    title: "Translucent sidebar", by: "screenpipe ∙ 2026", video: "sidebar", ratio: "1 / 1",
+    url: "https://github.com/screenpipe/screenpipe/pull/2593",
+    text: "Native window vibrancy gives screenpipe's sidebar the frosted-glass look of a Mac app. It picks up the colour of whatever wallpaper is behind it and follows light, dark and automatic appearance.",
+  },
+  {
+    title: "Coding agents inside screenpipe", by: "screenpipe ∙ 2026", img: featAgents, ratio: "1200 / 756",
+    url: "https://github.com/screenpipe/screenpipe/pull/5921",
+    text: "Claude Code, Codex, Cursor and Copilot running in screenpipe chat over the Agent Client Protocol, streaming live output with the user's screen and audio as context.",
+  },
+  {
+    title: "Live monitor previews in the menu bar", by: "screenpipe ∙ 2026", img: featTray, ratio: "1126 / 1062",
+    url: "https://github.com/screenpipe/screenpipe/pull/4950",
+    text: "Each display in screenpipe's macOS menu shows a live thumbnail of what is being recorded, with a per-monitor pause right next to it.",
+  },
+  {
+    title: "Terminator on Linux", by: "Mediar ∙ 2025", img: featTerminator, ratio: "1057 / 406",
+    url: "https://github.com/mediar-ai/terminator/pull/69",
+    text: "The Rust automation engine running on a Linux desktop and driven from the Node.js and Python SDKs I wrote, listing every running app.",
+  },
 ];
 
-function Feed() {
+function FeedMedia({ f, big = false, start = 0 }) {
+  if (!f.video) return <img className="feed-media" style={{ aspectRatio: f.ratio }} src={f.img} alt={big ? "" : f.title} loading={big ? "eager" : "lazy"} />;
   return (
-    <ul className="feed">
-      {FEED.map((f) => (
-        <li key={f.title}>
-          <a className="feed-item" href={f.url} target="_blank" rel="noreferrer">
-            <span className="feed-title">{f.title}</span>
-            <span className="feed-by">{f.by}</span>
-            {f.video ? (
-              <video
-                className="feed-media"
-                style={{ aspectRatio: f.ratio }}
-                src={media(f.video + ".mp4")}
-                poster={media(f.video + ".webp")}
-                aria-label={f.title}
-                autoPlay
-                muted
-                loop
-                playsInline
-                preload="metadata"
-              />
-            ) : (
-              <img className="feed-media" src={f.img} alt={f.title} loading="lazy" />
-            )}
-          </a>
-        </li>
-      ))}
-    </ul>
+    <video
+      className="feed-media"
+      style={{ aspectRatio: f.ratio }}
+      src={media(f.video + ".mp4")}
+      poster={media(f.video + ".webp")}
+      aria-label={big ? undefined : f.title}
+      onLoadedMetadata={start ? (e) => { e.currentTarget.currentTime = start; } : undefined}
+      autoPlay
+      muted
+      loop
+      playsInline
+      preload="metadata"
+    />
+  );
+}
+
+// Swaps state inside a view transition when the browser has one, so the clicked
+// clip morphs into the open card and back. Otherwise it just swaps.
+const morph = (update) => {
+  if (!document.startViewTransition || matchMedia("(prefers-reduced-motion: reduce)").matches) return update();
+  document.startViewTransition(() => flushSync(update));
+};
+
+function Feed() {
+  const [open, setOpen] = useState(null);
+  // The item that owns the shared transition names: the open one, or the one just closed.
+  const [last, setLast] = useState(null);
+  const startAt = useRef(0);
+  const closeBtn = useRef(null);
+
+  const show = (i, e) => {
+    e.preventDefault();
+    startAt.current = e.currentTarget.querySelector("video")?.currentTime ?? 0;
+    setLast(i);
+    morph(() => setOpen(i));
+  };
+  const hide = () => morph(() => setOpen(null));
+
+  useEffect(() => {
+    if (open === null) return;
+    closeBtn.current?.focus();
+    const scroller = document.querySelector(".site");
+    if (scroller) scroller.style.overflow = "hidden";
+    const onKey = (e) => e.key === "Escape" && hide();
+    window.addEventListener("keydown", onKey);
+    return () => {
+      if (scroller) scroller.style.overflow = "";
+      window.removeEventListener("keydown", onKey);
+    };
+  }, [open]);
+
+  const f = open === null ? null : FEED[open];
+  return (
+    <>
+      <ul className="feed">
+        {FEED.map((item, i) => (
+          <li key={item.title} className={i === last && open === null ? "feed-morph" : ""}>
+            <a className="feed-item" href={item.url} onClick={(e) => show(i, e)} aria-haspopup="dialog">
+              <span className="feed-title">{item.title}</span>
+              <span className="feed-by">{item.by}</span>
+              <span className="feed-frame"><FeedMedia f={item} /></span>
+            </a>
+          </li>
+        ))}
+      </ul>
+      {f && createPortal(
+        <div className="feed-open" role="dialog" aria-modal="true" aria-label={f.title} onClick={(e) => e.target === e.currentTarget && hide()}>
+          <article className="feed-card feed-morph" style={{ "--r": f.ratio }}>
+            <span className="feed-frame"><FeedMedia f={f} big start={startAt.current} /></span>
+            <div className="feed-card-body">
+              <div>
+                <h3 className="feed-title">{f.title}</h3>
+                <p className="feed-by">{f.by}</p>
+              </div>
+              <a className="feed-cta" href={f.url} target="_blank" rel="noreferrer">See the PR ↗</a>
+            </div>
+            <p className="feed-card-text">{f.text}</p>
+            <button type="button" className="feed-close" ref={closeBtn} onClick={hide} aria-label="Close">
+              <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" /></svg>
+            </button>
+          </article>
+        </div>,
+        document.body,
+      )}
+    </>
   );
 }
 
