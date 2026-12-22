@@ -25,7 +25,7 @@ import cxlinux from "../assets/org-cxlinux-ai.png";
 import caravan from "../assets/org-caravan-bitcoin.png";
 import cidre from "../assets/org-yury.png";
 import keygate from "../assets/org-tabloy.png";
-import { elsewhere, elsewhereCount, fmtMonth, highlightsFor, itemsOf, prCount } from "../data";
+import { elsewhere, elsewhereCount, fmtMonth, itemsOf, prCount, workGroupsFor } from "../data";
 
 const LOGOS = {
   nushell, spaceandtimefdn: spaceAndTime, tscircuit,
@@ -289,12 +289,14 @@ export function Overview({ go, slot }) {
 
 function Chapter({ h }) {
   const items = itemsOf(h);
+  // The badge counts PRs only; directly pushed work is listed but not counted as a PR.
+  const prs = items.filter((w) => w.kind === "pr").length;
   return (
     <details className="chapter">
       <summary>
         <span className="chapter-head">
           <strong>{h.title}</strong>
-          <span className="chapter-count">{items.length} {items.length === 1 ? "PR" : "PRs"}</span>
+          {prs > 0 && <span className="chapter-count">{prs} {prs === 1 ? "PR" : "PRs"}</span>}
         </span>
         <span className="chapter-lede">{h.bullet}</span>
       </summary>
@@ -302,7 +304,7 @@ function Chapter({ h }) {
         {items.map((w) => (
           <li key={w.id}>
             <a href={w.url} target="_blank" rel="noreferrer">
-              {w.repo.split("/")[1]} {w.kind === "pr" ? `#${w.number}` : "commit"} ↗
+              {w.repo.split("/")[1]} {w.kind === "pr" ? `#${w.number}` : w.id.split("@")[1]} ↗
             </a>
             <span className="chapter-date">{fmtMonth(w.date)}</span>
             <p>{w.bullet}</p>
@@ -338,7 +340,7 @@ export function Company({ role, slot }) {
       <section className="group">
         <h2 className="group-title">Highlights</h2>
         <div className="card list">
-          {highlightsFor(role).map((h) => (
+          {workGroupsFor(role).map((h) => (
             <Chapter key={h.ids[0]} h={h} />
           ))}
         </div>

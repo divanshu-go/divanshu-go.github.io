@@ -1,0 +1,305 @@
+{
+  "screenpipe": {
+    "add": {
+      "Coding agents inside screenpipe": [
+        "screenpipe/screenpipe#2560",
+        "screenpipe/screenpipe#2566",
+        "screenpipe/screenpipe#5826"
+      ],
+      "A chat pipeline that holds up": [
+        "screenpipe/screenpipe#2990",
+        "screenpipe/screenpipe#4371",
+        "screenpipe/screenpipe#4054",
+        "screenpipe/screenpipe#2680",
+        "screenpipe/screenpipe#4346",
+        "screenpipe/screenpipe#4326",
+        "screenpipe/screenpipe#2594"
+      ],
+      "Clean audio": [
+        "screenpipe/cpal#2",
+        "screenpipe/cpal#1",
+        "screenpipe/screenpipe#3257",
+        "screenpipe/screenpipe@b6eeb8c",
+        "screenpipe/screenpipe@ca17ad1",
+        "screenpipe/audiopipe#4",
+        "screenpipe/screenpipe#2954",
+        "screenpipe/screenpipe#3724"
+      ],
+      "Meeting transcripts you can trust": [
+        "screenpipe/screenpipe#2912",
+        "screenpipe/screenpipe#3361",
+        "screenpipe/screenpipe#2955",
+        "screenpipe/screenpipe#3334",
+        "screenpipe/screenpipe#3136",
+        "screenpipe/screenpipe#3837",
+        "screenpipe/screenpipe#3453",
+        "screenpipe/screenpipe#3414"
+      ],
+      "A rock-solid macOS app": [
+        "screenpipe/screenpipe#5260",
+        "screenpipe/screenpipe#2263",
+        "screenpipe/screenpipe#3764",
+        "screenpipe/screenpipe#5193",
+        "screenpipe/screenpipe#3147",
+        "screenpipe/screenpipe#2894"
+      ],
+      "Native macOS experiences": [
+        "screenpipe/screenpipe#5724",
+        "screenpipe/screenpipe#5016",
+        "screenpipe/screenpipe#5203",
+        "screenpipe/muda@327f3f8",
+        "screenpipe/eventkit-rs@9dd5278"
+      ],
+      "Security and performance": [
+        "screenpipe/screenpipe#5521",
+        "screenpipe/screenpipe#2981",
+        "screenpipe/screenpipe#2989",
+        "screenpipe/screenpipe@bcef037",
+        "screenpipe/screenpipe#3071",
+        "screenpipe/screenpipe#3624",
+        "screenpipe/screenpipe#2891",
+        "screenpipe/screenpipe#3586"
+      ],
+      "The agent's own browser": [
+        "screenpipe/screenpipe#3780",
+        "screenpipe/screenpipe@0b618f9"
+      ],
+      "Releases that ship with confidence": [
+        "screenpipe/screenpipe#4207",
+        "screenpipe/audiopipe#12",
+        "screenpipe/audiopipe#1",
+        "screenpipe/screenpipe#3719",
+        "screenpipe/screenpipe#2870",
+        "screenpipe/screenpipe#5036",
+        "screenpipe/screenpipe#4453",
+        "screenpipe/screenpipe#2863",
+        "screenpipe/screenpipe#2498",
+        "screenpipe/screenpipe#4272",
+        "screenpipe/screenpipe#2270",
+        "screenpipe/tauri-helper@17f463d",
+        "screenpipe/tauri-helper@663082d",
+        "screenpipe/tauri-helper@23cac20",
+        "screenpipe/tauri-helper@e25ff1d",
+        "screenpipe/tauri-helper@593f414",
+        "screenpipe/screenpipe#3688",
+        "screenpipe/screenpipe#2534",
+        "screenpipe/screenpipe#4693"
+      ],
+      "Before the job: open-source contributor": [
+        "screenpipe/screenpipe#658",
+        "screenpipe/screenpipe#1030",
+        "screenpipe/screenpipe#1430",
+        "screenpipe/screenpipe#1502",
+        "screenpipe/screenpipe#1500",
+        "screenpipe/screenpipe#1514",
+        "screenpipe/screenpipe#1528",
+        "screenpipe/screenpipe#1536",
+        "screenpipe/screenpipe#1557",
+        "screenpipe/screenpipe#1573",
+        "screenpipe/screenpipe#1571",
+        "screenpipe/screenpipe#1585",
+        "screenpipe/screenpipe#1584",
+        "screenpipe/screenpipe#1577",
+        "screenpipe/screenpipe#1592",
+        "screenpipe/screenpipe#1597",
+        "screenpipe/screenpipe#1596",
+        "screenpipe/screenpipe#1591",
+        "screenpipe/screenpipe#1616",
+        "screenpipe/screenpipe#1615",
+        "screenpipe/screenpipe#1613",
+        "screenpipe/screenpipe#1612",
+        "screenpipe/screenpipe#1625",
+        "screenpipe/screenpipe#1622",
+        "screenpipe/screenpipe#1651",
+        "screenpipe/screenpipe#1675",
+        "screenpipe/screenpipe#1647",
+        "screenpipe/screenpipe#1684",
+        "screenpipe/screenpipe#1686",
+        "screenpipe/screenpipe#1708",
+        "screenpipe/screenpipe#1711",
+        "screenpipe/screenpipe#1729",
+        "screenpipe/screenpipe#1727",
+        "screenpipe/screenpipe#1724",
+        "screenpipe/screenpipe#1732",
+        "screenpipe/screenpipe#1717",
+        "screenpipe/screenpipe#1761",
+        "screenpipe/screenpipe#1759",
+        "screenpipe/screenpipe#1748",
+        "screenpipe/screenpipe#1744",
+        "screenpipe/screenpipe#1757",
+        "screenpipe/screenpipe#1751",
+        "screenpipe/screenpipe#1643",
+        "screenpipe/uniOCR#5",
+        "screenpipe/uniOCR#8",
+        "screenpipe/uniOCR#9"
+      ]
+    },
+    "groups": [
+      {
+        "title": "Search and timeline",
+        "line": "Sped up app-filtered search with a composite SQLite index, pinned search filters above results, fixed mirrored OCR highlights, and sharpened timeline app icons.",
+        "ids": [
+          "screenpipe/screenpipe#4282",
+          "screenpipe/screenpipe#4289",
+          "screenpipe/screenpipe#2262",
+          "screenpipe/screenpipe#2220",
+          "screenpipe/screenpipe#4118"
+        ]
+      },
+      {
+        "title": "Startup and capture reliability",
+        "line": "Kept recording running by launching silently into the tray on login, falling back when displays vanish, and fixing hung restarts and Windows icon-lookup crashes.",
+        "ids": [
+          "screenpipe/screenpipe#5211",
+          "screenpipe/screenpipe#5195",
+          "screenpipe/screenpipe#3657",
+          "screenpipe/screenpipe#2892",
+          "screenpipe/screenpipe#4019",
+          "screenpipe/screenpipe#2273",
+          "screenpipe/screenpipe#2889",
+          "screenpipe/screenpipe#2918"
+        ]
+      },
+      {
+        "title": "Leaner Windows builds",
+        "line": "Simplified the Windows build by removing vcpkg and redundant LLVM installs, using prebuilt NASM objects, and fixing C runtime linker and bundling issues.",
+        "ids": [
+          "screenpipe/screenpipe#2376",
+          "screenpipe/screenpipe#2374",
+          "screenpipe/screenpipe#2385",
+          "screenpipe/screenpipe#2377",
+          "screenpipe/screenpipe#2314",
+          "screenpipe/screenpipe#2375"
+        ]
+      },
+      {
+        "title": "Settings and app UI",
+        "line": "Turned settings into a full linkable page, redesigned the connection details dialog, made copying native and reliable, and unified viewer-link handling.",
+        "ids": [
+          "screenpipe/screenpipe#2909",
+          "screenpipe/screenpipe#3335",
+          "screenpipe/screenpipe#4317",
+          "screenpipe/screenpipe#3572",
+          "screenpipe/screenpipe#2185"
+        ]
+      },
+      {
+        "title": "Chat interface polish",
+        "line": "Added a persisted reasoning effort control to chat and fixed clickable links, history buttons, mention autocomplete, sidebar glitches and short-chat layout.",
+        "ids": [
+          "screenpipe/screenpipe#4170",
+          "screenpipe/screenpipe#3570",
+          "screenpipe/screenpipe#2597",
+          "screenpipe/screenpipe#2595",
+          "screenpipe/screenpipe#3691",
+          "screenpipe/screenpipe#5687"
+        ]
+      },
+      {
+        "title": "Dependency hygiene",
+        "line": "Consolidated dependencies from 19 Rust crates into one workspace declaration with a CI check, pinned git dependencies, upgraded ONNX Runtime bindings and cut log noise.",
+        "ids": [
+          "screenpipe/screenpipe#3815",
+          "screenpipe/screenpipe#3709",
+          "screenpipe/screenpipe#3009",
+          "screenpipe/audiopipe#6",
+          "screenpipe/eventkit-rs@4c0367f",
+          "screenpipe/screenpipe#3148"
+        ]
+      }
+    ]
+  },
+  "mediar": {
+    "add": {
+      "Node.js and Python SDKs": [
+        "mediar-ai/terminator#127",
+        "mediar-ai/terminator#74",
+        "mediar-ai/terminator#164",
+        "mediar-ai/terminator#52",
+        "mediar-ai/terminator#49",
+        "mediar-ai/terminator#45"
+      ],
+      "Terminator on Linux": [
+        "mediar-ai/terminator#93",
+        "mediar-ai/terminator#333"
+      ],
+      "Windows on ARM": [
+        "mediar-ai/terminator#323",
+        "mediar-ai/terminator#351"
+      ],
+      "One-command install": [
+        "mediar-ai/terminator#138",
+        "mediar-ai/terminator#137",
+        "mediar-ai/terminator#327",
+        "mediar-ai/terminator#141",
+        "mediar-ai/terminator#144"
+      ],
+      "A bigger automation toolbox": [
+        "mediar-ai/terminator#8",
+        "mediar-ai/terminator#20",
+        "mediar-ai/terminator#176",
+        "mediar-ai/terminator#53",
+        "mediar-ai/terminator#34"
+      ],
+      "Reliability and tooling": [
+        "mediar-ai/terminator#135",
+        "mediar-ai/terminator#3"
+      ]
+    },
+    "groups": [
+      {
+        "title": "Mediar app experience",
+        "line": "Redesigned Settings into responsive tabs, added Start on Boot, branded the Windows installer, and fixed file renaming, tab layout, maximize and reset cleanup.",
+        "ids": [
+          "mediar-ai/mediar-app#14",
+          "mediar-ai/mediar-app#106",
+          "mediar-ai/mediar-app#91",
+          "mediar-ai/mediar-app#52",
+          "mediar-ai/mediar-app#18",
+          "mediar-ai/mediar-app#12",
+          "mediar-ai/mediar-app#11"
+        ]
+      },
+      {
+        "title": "Examples and docs",
+        "line": "Fixed and added runnable examples for Calculator, Notepad, Paint, multi-monitor and TypeScript, clarified install docs, and added MCP configurations for more client apps.",
+        "ids": [
+          "mediar-ai/terminator#124",
+          "mediar-ai/terminator#319",
+          "mediar-ai/terminator#382",
+          "mediar-ai/terminator#146",
+          "mediar-ai/terminator#7",
+          "mediar-ai/terminator#10",
+          "mediar-ai/terminator#129",
+          "mediar-ai/terminator#11",
+          "mediar-ai/terminator#139"
+        ]
+      },
+      {
+        "title": "Code health and API cleanup",
+        "line": "Simplified the Locator API and entry point, fixed doc tests and a module-resolution error, added CI formatting checks and cleared Clippy warnings.",
+        "ids": [
+          "mediar-ai/terminator#84",
+          "mediar-ai/terminator#71",
+          "mediar-ai/terminator#178",
+          "mediar-ai/terminator#150",
+          "mediar-ai/terminator#96",
+          "mediar-ai/terminator#99",
+          "mediar-ai/terminator#179",
+          "mediar-ai/terminator#108",
+          "mediar-ai/terminator#128"
+        ]
+      },
+      {
+        "title": "Mediar app builds",
+        "line": "Restored broken Mediar app builds, tuned Vite for Tauri v2, made release binaries portable across x86-64 machines and trimmed unused dependencies.",
+        "ids": [
+          "mediar-ai/mediar-app#93",
+          "mediar-ai/mediar-app#92",
+          "mediar-ai/mediar-app#16",
+          "mediar-ai/mediar-app#105"
+        ]
+      }
+    ]
+  }
+}

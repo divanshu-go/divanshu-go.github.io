@@ -37,7 +37,7 @@ export default function Spotlight({ open, onClose, panes, go }) {
       .slice(0, 40)
       .map((w) => ({
         key: w.id,
-        kind: `${w.repo.split("/")[1]} ${w.kind === "pr" ? "#" + w.number : "commit"} · ${fmtMonth(w.date)}`,
+        kind: `${w.repo.split("/")[1]} ${w.kind === "pr" ? "#" + w.number : w.id.split("@")[1]} · ${fmtMonth(w.date)}`,
         title: w.bullet,
         img: logoFor(w.role),
         run: () => window.open(w.url, "_blank", "noreferrer"),
