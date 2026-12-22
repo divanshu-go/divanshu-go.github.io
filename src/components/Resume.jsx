@@ -96,7 +96,7 @@ export default function Resume() {
         <h2>Skills</h2>
         <dl className="skills">
           <dt>Languages</dt>
-          <dd>Rust, TypeScript, Python, Go</dd>
+          <dd>Rust, TypeScript, Python</dd>
           <dt>Systems</dt>
           <dd>Audio pipelines, desktop UI automation, Tauri, MCP servers, PyO3 and Node bindings</dd>
           <dt>Shipping</dt>
