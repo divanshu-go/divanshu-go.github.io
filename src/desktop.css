@@ -273,10 +273,11 @@ body:has(.desktop) { overflow: hidden; background: #888; }
   }
   .sidebar .traffic, .side-heading, .side-badge, .side-resume { display: none; }
   .side-group { display: contents; }
-  .side-item { flex: 1 1 0; min-width: 52px; width: auto; flex-direction: column; align-items: center; gap: 3px; padding: 6px 2px; border-radius: 16px; font-size: 10px; letter-spacing: -.02em; font-size: 9.5px; text-align: center; justify-content: center; }
-  .side-label { display: none; }
-  .side-short { display: block; }
-  .side-item span { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  /* Icon-only tabs; the label stays in the accessibility tree, visually hidden. */
+  .side-item { flex: 1 1 0; min-width: 44px; width: auto; height: 46px; align-items: center; justify-content: center; padding: 0; border-radius: 16px; }
+  .side-item > svg, .side-item > img { width: 24px; height: 24px; }
+  .side-short { display: none; }
+  .side-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   .side-item.on { background: var(--selected); color: var(--accent); }
   .side-item.on .sf { color: var(--accent); }
   .toolbar .traffic, .toolbar .tb-btn { display: none; }
