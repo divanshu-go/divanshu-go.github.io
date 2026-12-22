@@ -314,7 +314,7 @@ body:has(.desktop) { overflow: hidden; background: #888; }
 
 /* Small screens: the window fills the screen; the sidebar becomes a glass tab bar. */
 @media (max-width: 760px) {
-  .menubar > button, .menubar > a, .menubar-right a { display: none; }
+  .menubar { display: none; }
   .window { grid-template-columns: 1fr; margin: 0; border-radius: 0; box-shadow: none; animation: none; }
   .window.no-sidebar { grid-template-columns: 1fr; }
   .sidebar {
