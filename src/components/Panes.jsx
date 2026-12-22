@@ -240,15 +240,9 @@ function PhoneHome({ go }) {
         I started as an open-source contributor to screenpipe in late 2024 and earned $4,617
         from 56 <Tag img={algora}>Algora</Tag> bounties. That work led to a job at{" "}
         <Tag img={mediar}>Mediar</Tag> building Terminator, and then to the screenpipe team.{" "}
-        <Tag img={louis} round>Louis Beaumont</Tag> backed my screenpipe and Mediar work with 16{" "}
-        <Tag img={sponsors}>GitHub Sponsors</Tag> sponsorships, $10,050 in total.
+        <Tag img={louis} round>Louis Beaumont</Tag> sponsored my screenpipe and Mediar work through{" "}
+        <Tag img={sponsors}>GitHub Sponsors</Tag>, $10,050 in total.
       </p>
-      <p>
-        I write Rust, TypeScript and Python. Most of it is audio pipelines, desktop UI automation,{" "}
-        <Tag img={tauri}>Tauri</Tag> apps, MCP servers, and PyO3 and Node bindings. I also do release
-        engineering: cross-platform CI/CD, code signing, Windows ARM64 builds, and npm and Python packaging.
-      </p>
-      <p>I'm looking for my next role.</p>
 
       <h2 className="ph-label">Experience</h2>
       <ul className="ph-list">
