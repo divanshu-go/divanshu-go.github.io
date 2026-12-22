@@ -49,7 +49,7 @@ export default function WorkArchive({ slot }) {
   const [query, setQuery] = useState("");
   const [sort, setSort] = useState("weight");
   const chapter = CHAPTERS.find((c) => c.key === chapterKey);
-  const flat = chapterKey === "all" || role !== "all" || query.trim() !== "";
+  const flat = role !== "all" || query.trim() !== "";
 
   const open = (key) => {
     setChapterKey(key);
@@ -148,7 +148,6 @@ export default function WorkArchive({ slot }) {
           </li>
         ))}
       </ul>
-      <button type="button" className="ch-all" onClick={() => open("all")}>Browse all {work.length} as a list</button>
     </div>
   );
 }

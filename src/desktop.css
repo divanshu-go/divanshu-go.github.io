@@ -445,8 +445,7 @@ body:has(.desktop) { overflow: hidden; background: #888; }
 .ch-title { font: 600 15px/1.25 var(--sys); color: var(--label); }
 .ch-sub { font-size: 12.5px; color: var(--secondary); }
 .ch-count { margin-top: 6px; font-size: 11px; font-weight: 600; color: var(--tertiary); }
-.ar .ch-all, .ar .ch-back { padding: 4px 0; border: 0; background: none; color: var(--accent); font: 500 13px var(--sys); cursor: pointer; }
-.ch-all { display: block; margin: 16px auto 0; }
+.ar .ch-back { padding: 4px 0; border: 0; background: none; color: var(--accent); font: 500 13px var(--sys); cursor: pointer; }
 .ch-back { margin: 0 0 10px; }
 .ch-hero { position: relative; overflow: hidden; margin-bottom: 22px; }
 .ch-hero .ch-cover { aspect-ratio: 5 / 2; }
