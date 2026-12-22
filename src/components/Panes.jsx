@@ -33,7 +33,6 @@ import keygate from "../assets/org-tabloy.png";
 import { elsewhere, elsewhereCount, fmtMonth, itemsOf, prCount, workGroupsFor } from "../data";
 
 // Stars on each project's most-starred GitHub repo (Dec 2026); breaks ties when sorting by PRs.
-const STARS = { Kubernetes: 127800, Tauri: 113900, Nushell: 41300, screenpipe: 22800, "Space and Time": 5400, tscircuit: 3200, xcap: 2793, Mediar: 1700, Keygate: 304, cidre: 227, Caravan: 93, "CX Linux": 86 };
 
 const LOGOS = {
   nushell, spaceandtimefdn: spaceAndTime, tscircuit,
@@ -213,11 +212,6 @@ function PhoneHome({ go }) {
     { name: "GitHub Sponsors", what: `${SPONSORS.count} sponsorships from Louis Beaumont`, pill: money(SPONSORS.amount), to: "https://github.com/sponsors/divanshu-go" },
     { name: "Algora", what: `${ALGORA.bounties} paid bounties on screenpipe`, pill: money(ALGORA.amount), to: "https://algora.io/divanshu-go" },
   ];
-  const shipped = [
-    { name: "screenpipe", count: prCount("screenpipe"), to: "/screenpipe" },
-    { name: "Mediar", count: prCount("mediar"), to: "/mediar" },
-    ...elsewhere.map((e) => ({ name: e.org, count: e.count, to: e.url })),
-  ].sort((a, b) => b.count - a.count || (STARS[b.name] ?? 0) - (STARS[a.name] ?? 0));
   const Row = ({ to, title, sub, pill }) => (
     <li>
       <Go to={to} go={go} className="ph-row">
@@ -251,18 +245,13 @@ function PhoneHome({ go }) {
         {jobs.map((j) => <Row key={j.name} to={j.to} title={j.name} sub={j.role} pill={j.when} />)}
       </ul>
 
-      <h2 className="ph-label">Featured</h2>
-      <Featured bare />
-
       <h2 className="ph-label">Funding</h2>
       <ul className="ph-list">
         {funding.map((f) => <Row key={f.name} to={f.to} title={f.name} sub={f.what} pill={f.pill} />)}
       </ul>
 
-      <h2 className="ph-label">Shipped code at</h2>
-      <ul className="ph-list">
-        {shipped.map((e) => <Row key={e.name} to={e.to} title={e.name} pill={`${e.count} ${e.count === 1 ? "PR" : "PRs"}`} />)}
-      </ul>
+      <h2 className="ph-label">Featured</h2>
+      <Featured bare />
     </div>
   );
 }
