@@ -134,6 +134,9 @@ body:has(.desktop) { overflow: hidden; background: #888; }
 .tb-title { margin: 0 0 0 6px; font-size: 15px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .tb-actions { flex: 1 1 auto; min-width: 0; display: flex; justify-content: flex-end; align-items: center; gap: 8px; }
 .tb-actions:empty { display: none; }
+.tb-cal { display: inline-flex; align-items: center; gap: 7px; height: 30px; padding: 0 12px 0 4px; border-radius: 15px; background: var(--selected); color: var(--label); font: 500 13px/1 var(--sys); text-decoration: none; white-space: nowrap; transition: transform .15s, filter .15s; }
+.tb-cal:hover { transform: translateY(-1px); filter: brightness(1.08); }
+.tb-cal img { width: 22px; height: 22px; border-radius: 50%; box-shadow: 0 0 0 .5px rgba(255, 255, 255, .25); }
 .tb-icon { display: grid; place-items: center; width: 34px; height: 30px; border-radius: 8px; transition: background .15s, transform .15s; }
 .tb-icon:hover { background: var(--selected); transform: translateY(-1px); }
 .tb-icon img { width: 24px; height: 24px; border-radius: 22.5%; box-shadow: 0 1px 3px rgba(0, 0, 0, .25); }
@@ -314,7 +317,7 @@ body:has(.desktop) { overflow: hidden; background: #888; }
   .co-count { display: none; }
   .toolbar { flex-wrap: wrap; }
   .tb-actions { flex-basis: 100%; justify-content: flex-start; }
-  .tb-actions:has(> .tb-icon) { flex-basis: auto; justify-content: flex-end; }
+  .tb-actions:has(> .tb-icon, > .tb-cal) { flex-basis: auto; justify-content: flex-end; }
 }
 
 /* Shipped code at */

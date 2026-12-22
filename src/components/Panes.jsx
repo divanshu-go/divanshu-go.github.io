@@ -13,14 +13,13 @@ import appleIcon from "../assets/icon-apple.svg";
 import windowsIcon from "../assets/icon-windows.svg";
 import linuxIcon from "../assets/icon-linux.svg";
 import yc from "../assets/yc.svg";
-import mailIcon from "../assets/mail.svg";
+import calIcon from "../assets/cal.png";
 import featAgents from "../assets/feat-agents.webp";
 import featPermissions from "../assets/feat-permissions.webp";
 import featSidebar from "../assets/feat-sidebar.webp";
 import featTray from "../assets/feat-tray.webp";
 import featTerminator from "../assets/feat-terminator.webp";
 import githubIcon from "../assets/github.svg";
-import contactsIcon from "../assets/contacts.svg";
 import nushell from "../assets/nushell.png";
 import spaceAndTime from "../assets/spaceandtimefdn.png";
 import tscircuit from "../assets/tscircuit.png";
@@ -279,11 +278,9 @@ function PhoneHome({ go }) {
 export function Overview({ go, slot }) {
   const actions = (
     <>
-      <a className="tb-icon" href={import.meta.env.BASE_URL + "resume"} aria-label="Open resume" title="Open resume">
-        <img src={contactsIcon} alt="" />
-      </a>
-      <a className="tb-icon" href={`mailto:${EMAIL}`} aria-label="Email me" title="Email me">
-        <img src={mailIcon} alt="" />
+      <a className="tb-cal" href="https://cal.com/divanshu-grover" target="_blank" rel="noreferrer">
+        <img src={calIcon} alt="" />
+        Book a Call
       </a>
     </>
   );
