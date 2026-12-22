@@ -233,6 +233,13 @@ export function Overview({ go, slot }) {
         ))}
       </ul>
 
+      <section className="ov-jobs" aria-label="Experience">
+        {["screenpipe", "mediar"].map((role) => (
+          <button key={role} type="button" className="card co-head" onClick={() => go("/" + role)}>
+            <CompanyId c={COMPANIES[role]} Name="span" />
+          </button>
+        ))}
+      </section>
       <section className="shipped" aria-label="Shipped code at">
         <h2 className="group-title">Shipped code at</h2>
         <ul>
@@ -315,22 +322,32 @@ function Chapter({ h }) {
   );
 }
 
+// Logo, name, role and dates: the company pane's header, and the job cards on the phone Overview.
+// Inside a button (the Overview cards) it must use phrasing elements, so pass Name="span".
+function CompanyId({ c, Name = "h1" }) {
+  return (
+    <>
+      <img className="co-logo" src={c.logo} alt="" />
+      <span className="co-id">
+        <Name className="co-name">
+          {c.name}
+          {c.yc && (
+            <span className="yc"><img src={yc} alt="" />YC S26</span>
+          )}
+        </Name>
+        <span className="co-role">{c.title}</span>
+        <span className="co-meta">{c.when}<span className="co-where"> · {c.where}</span></span>
+      </span>
+    </>
+  );
+}
+
 export function Company({ role, slot }) {
   const c = COMPANIES[role];
   return (
     <div className="co">
       <header className="card co-head">
-        <img className="co-logo" src={c.logo} alt="" />
-        <div className="co-id">
-          <h1>
-            {c.name}
-            {c.yc && (
-              <span className="yc"><img src={yc} alt="" />YC S26</span>
-            )}
-          </h1>
-          <p>{c.title}</p>
-          <p className="co-meta">{c.when} · {c.where}</p>
-        </div>
+        <CompanyId c={c} />
         <div className="co-count">
           <strong>{prCount(role)}</strong>
           merged PRs

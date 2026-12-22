@@ -192,9 +192,11 @@ body:has(.desktop) { overflow: hidden; background: #888; }
 /* Company */
 .co-head { display: grid; grid-template-columns: auto 1fr auto; gap: 16px; align-items: center; padding: 18px 20px; }
 .co-logo { width: 58px; height: 58px; border-radius: 14px; object-fit: cover; box-shadow: 0 6px 16px rgba(0, 0, 0, .18); }
-.co-id h1 { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 0; font: 500 30px/1.1 var(--serif); }
-.co-id p { margin: 2px 0 0; font-size: 13px; font-weight: 500; }
-.co-id .co-meta { font-weight: 400; color: var(--secondary); }
+.co-id { display: grid; }
+.co-name { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 0; font: 500 30px/1.1 var(--serif); }
+.co-role, .co-meta { margin-top: 2px; font-size: 13px; font-weight: 500; }
+.co-meta { font-weight: 400; color: var(--secondary); }
+.ov-jobs { display: none; }
 .yc { display: inline-flex; align-items: center; gap: 5px; padding: 2px 8px 2px 4px; border-radius: 999px; background: rgba(255, 102, 0, .12); color: #e05a00; font: 600 11px/1.6 var(--sys); }
 .yc img { width: 15px; height: 15px; border-radius: 4px; }
 .co-count { text-align: right; font-size: 11px; color: var(--secondary); }
@@ -212,6 +214,7 @@ body:has(.desktop) { overflow: hidden; background: #888; }
 .chapter-head strong { font-size: 14px; font-weight: 600; }
 .chapter-count { font-size: 11px; color: var(--secondary); padding: 0 6px; border-radius: 999px; background: var(--selected); }
 .chapter-lede { font-size: 13px; color: var(--secondary); }
+.chapter-count { white-space: nowrap; }
 .chapter ul { margin: 0; padding: 0 16px 10px 28px; list-style: none; }
 .chapter li { padding: 10px 0; border-top: .5px dashed var(--separator); font-size: 13px; }
 .chapter li a { font-weight: 600; color: var(--accent); text-decoration: none; }
@@ -275,7 +278,6 @@ body:has(.desktop) { overflow: hidden; background: #888; }
   .side-group { display: contents; }
   /* Icon-only tabs; the label stays in the accessibility tree, visually hidden. */
   .side-item { flex: 1 1 0; min-width: 44px; width: auto; height: 46px; align-items: center; justify-content: center; padding: 0; border-radius: 16px; }
-  .side-item > svg, .side-item > img { width: 24px; height: 24px; }
   .side-short { display: none; }
   .side-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   .side-item.on { background: var(--selected); color: var(--accent); }
@@ -302,7 +304,20 @@ body:has(.desktop) { overflow: hidden; background: #888; }
   .stat-label { justify-content: center; font-size: 10.5px; line-height: 1.2; white-space: normal; }
   .stat-go { display: none; }
   .story, .rec-grid { grid-template-columns: 1fr; }
-  .co-head { grid-template-columns: auto 1fr; }
+  .co-head { grid-template-columns: auto 1fr; gap: 14px; padding: 14px 16px; }
+  .co-logo { width: 48px; height: 48px; border-radius: 12px; }
+  .co-name { font-size: 24px; gap: 8px; }
+  .co-where { display: none; }
+  /* Phone Overview: the two jobs as cards instead of the "Shipped code at" grid. */
+  .ov-jobs { display: grid; gap: 10px; margin-top: 22px; }
+  .ov-jobs .co-head { width: 100%; border: .5px solid var(--separator); text-align: left; color: inherit; cursor: pointer; }
+  .shipped { display: none; }
+  /* Less text on phones: keep titles, numbers and links; drop the longer prose. */
+  .co-intro, .chapter-lede, .story-prose, .featured .feat-body p, .os-row p, .rec-card p:last-child { display: none; }
+  .story { gap: 0; }
+  /* Bigger tab bar icons. */
+  .side-item > svg { width: 28px; height: 28px; }
+  .side-item > img { width: 30px; height: 30px; border-radius: 8px; }
   .co-count { display: none; }
   .toolbar { flex-wrap: wrap; }
   .tb-actions { flex-basis: 100%; justify-content: flex-start; }
