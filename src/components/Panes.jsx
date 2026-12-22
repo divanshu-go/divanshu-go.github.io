@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 // Content panes shown inside the desktop window.
 import portrait from "../assets/divanshu-grover.jpg";
@@ -113,11 +113,22 @@ const FEATURED = [
   },
 ];
 
+// On phones the list becomes a swipeable carousel (CSS scroll snap); the dots track and jump between cards.
 function Featured() {
+  const list = useRef(null);
+  const [active, setActive] = useState(0);
+  const cards = () => [...list.current.children];
+  const onScroll = () => {
+    const el = list.current;
+    const mid = el.scrollLeft + el.clientWidth / 2;
+    const i = cards().findIndex((c) => c.offsetLeft + c.offsetWidth > mid);
+    setActive(i < 0 ? FEATURED.length - 1 : i);
+  };
+  const show = (i) => cards()[i].scrollIntoView({ behavior: "smooth", block: "nearest", inline: "center" });
   return (
     <section className="group">
       <h2 className="group-title">Featured work</h2>
-      <ul className="featured">
+      <ul className="featured" ref={list} onScroll={onScroll}>
         {FEATURED.map((f) => (
           <li key={f.url} className={f.wide ? "feat-wide" : ""}>
             <a className="feat card" href={f.url} target="_blank" rel="noreferrer">
@@ -132,6 +143,12 @@ function Featured() {
           </li>
         ))}
       </ul>
+      <div className="feat-dots">
+        {FEATURED.map((f, i) => (
+          <button key={f.url} type="button" className={i === active ? "on" : ""} onClick={() => show(i)}
+            aria-label={`Show ${f.title}`} aria-current={i === active ? "true" : undefined} />
+        ))}
+      </div>
     </section>
   );
 }

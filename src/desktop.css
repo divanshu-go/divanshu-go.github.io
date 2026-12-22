@@ -407,4 +407,21 @@ body:has(.desktop) { overflow: hidden; background: #888; }
 .spot-kind { display: block; font-size: 11px; color: var(--secondary); }
 .spot-empty { margin: 0; padding: 18px; border-top: .5px solid var(--separator); color: var(--secondary); font-size: 13px; }
 @media (max-width: 900px) { .featured { grid-template-columns: 1fr; } .featured > li, .featured > li.feat-wide { grid-column: auto; } }
+.feat-dots { display: none; }
+/* Phones: one swipeable row; the next card peeks in from the right. */
+@media (max-width: 760px) {
+  .featured {
+    display: flex; gap: 10px; margin: 0 -16px; padding: 2px 16px 6px; overflow-x: auto; overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory; scroll-padding: 0 16px; scrollbar-width: none;
+  }
+  .featured::-webkit-scrollbar { display: none; }
+  .featured > li, .featured > li.feat-wide { flex: 0 0 86%; scroll-snap-align: center; }
+  .feat-wide .feat-shot { aspect-ratio: 16 / 10; }
+  .feat:hover { transform: none; }
+  .feat p { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; line-clamp: 3; overflow: hidden; }
+  .feat-dots { display: flex; justify-content: center; gap: 2px; margin-top: 8px; }
+  .feat-dots button { width: 22px; height: 22px; padding: 0; border: 0; background: none; cursor: pointer; display: grid; place-items: center; }
+  .feat-dots button::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--secondary); opacity: .35; transition: width .2s, opacity .2s; }
+  .feat-dots button.on::before { width: 18px; border-radius: 4px; opacity: .9; }
+}
 @media (prefers-reduced-motion: reduce) { .spot, .spot-backdrop { animation: none; } }
