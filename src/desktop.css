@@ -327,17 +327,16 @@ body:has(.desktop) { overflow: hidden; background: #888; }
 }
 @keyframes rise { from { opacity: 0; transform: translateY(10px); } }
 
-/* Work feed (Site only): big looping clips, one per row, each with a two-line caption.
+/* Work feed (Site only): the Featured card grid, with looping clips where there is a recording.
    Clicking one morphs it into an open card (view transition) with the story and the PR link. */
-.site .ph > .feed { grid-column: 1 / -1; }
-.feed { display: flex; flex-direction: column; gap: 56px; width: 100%; margin: 18px 0 0; padding: 0; list-style: none; }
-.feed-item { display: grid; color: inherit; text-decoration: none; cursor: zoom-in; }
+.site .ph > .feed { grid-column: 1 / -1; width: min(960px, 100%); justify-self: center; margin-top: 4px; }
+.feed .feat { cursor: zoom-in; }
+.feed .feat-shot .feed-media { width: 100%; height: 100%; object-fit: cover; object-position: center; }
 .feed-title { margin: 0; font-size: 16px; font-weight: 550; line-height: 20px; color: var(--label); }
 .feed-by { margin: 3px 0 20px; font-size: 15px; line-height: 18px; color: var(--tertiary); }
-.feed-frame { display: block; overflow: hidden; outline: 1px solid var(--separator); outline-offset: -1px; background: #000; }
+.feed-frame { display: block; overflow: hidden; background: #000; }
 .feed-media { display: block; width: 100%; height: auto; transition: transform .9s cubic-bezier(.2, .8, .2, 1), filter .9s; }
-.feed-item:hover .feed-media { transform: scale(1.025); }
-.feed-item:hover .feed-title { text-decoration: underline; text-decoration-color: var(--tertiary); text-underline-offset: .2em; }
+.feed .feat:hover .feed-media { transform: scale(1.04); }
 
 /* The item that morphs: the clicked clip travels into the card; the rest fades. */
 .feed-morph .feed-frame { view-transition-name: feed-frame; }
@@ -376,7 +375,7 @@ body:has(.desktop) { overflow: hidden; background: #888; }
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
     .site .ph > .feed { animation: feed-grow linear both; animation-timeline: view(); animation-range: entry 300px entry 1000px; transform-origin: 50% 0; }
-    @keyframes feed-grow { from { scale: .58; } to { scale: 1; } }
+    @keyframes feed-grow { from { scale: .67; } to { scale: 1; } }
   }
 }
 @media (prefers-reduced-motion: reduce) {

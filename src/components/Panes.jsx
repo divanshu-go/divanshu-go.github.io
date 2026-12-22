@@ -164,27 +164,27 @@ function Tag({ img, mask, rust = false, flag = false, round = false, children })
 const media = (f) => import.meta.env.BASE_URL + "work/" + f;
 const FEED = [
   {
-    title: "Drag-to-grant macOS permissions", by: "screenpipe ∙ 2026", video: "permissions", ratio: "4 / 3",
+    title: "Drag-to-grant macOS permissions", by: "screenpipe ∙ 2026", org: "screenpipe", logo: screenpipe, video: "permissions", ratio: "4 / 3",
     url: "https://github.com/screenpipe/screenpipe/pull/3898",
     text: "Instead of sending people into System Settings to hunt for a toggle, screenpipe shows a floating panel with its icon to drag straight into the list, and holds back capture until access is granted.",
   },
   {
-    title: "Translucent sidebar", by: "screenpipe ∙ 2026", video: "sidebar", ratio: "1 / 1",
+    title: "A translucent macOS sidebar", by: "screenpipe ∙ 2026", org: "screenpipe", logo: screenpipe, video: "sidebar", ratio: "1 / 1",
     url: "https://github.com/screenpipe/screenpipe/pull/2593",
     text: "Native window vibrancy gives screenpipe's sidebar the frosted-glass look of a Mac app. It picks up the colour of whatever wallpaper is behind it and follows light, dark and automatic appearance.",
   },
   {
-    title: "Coding agents inside screenpipe", by: "screenpipe ∙ 2026", img: featAgents, ratio: "1200 / 756",
+    title: "Coding agents inside screenpipe", by: "screenpipe ∙ 2026", org: "screenpipe", logo: screenpipe, img: featAgents, ratio: "1200 / 756",
     url: "https://github.com/screenpipe/screenpipe/pull/5921",
     text: "Claude Code, Codex, Cursor and Copilot running in screenpipe chat over the Agent Client Protocol, streaming live output with the user's screen and audio as context.",
   },
   {
-    title: "Live monitor previews in the menu bar", by: "screenpipe ∙ 2026", img: featTray, ratio: "1126 / 1062",
+    title: "Live monitor previews in the menu bar", by: "screenpipe ∙ 2026", org: "screenpipe", logo: screenpipe, img: featTray, ratio: "1126 / 1062",
     url: "https://github.com/screenpipe/screenpipe/pull/4950",
     text: "Each display in screenpipe's macOS menu shows a live thumbnail of what is being recorded, with a per-monitor pause right next to it.",
   },
   {
-    title: "Terminator on Linux", by: "Mediar ∙ 2025", img: featTerminator, ratio: "1057 / 406",
+    title: "Terminator on Linux", by: "Mediar ∙ 2025", org: "Mediar", logo: mediar, img: featTerminator, ratio: "1057 / 406",
     url: "https://github.com/mediar-ai/terminator/pull/69",
     text: "The Rust automation engine running on a Linux desktop and driven from the Node.js and Python SDKs I wrote, listing every running app.",
   },
@@ -247,13 +247,16 @@ function Feed() {
   const f = open === null ? null : FEED[open];
   return (
     <>
-      <ul className="feed">
+      <ul className="feed featured">
         {FEED.map((item, i) => (
-          <li key={item.title} className={i === last && open === null ? "feed-morph" : ""}>
-            <a className="feed-item" href={item.url} onClick={(e) => show(i, e)} aria-haspopup="dialog">
-              <span className="feed-title">{item.title}</span>
-              <span className="feed-by">{item.by}</span>
-              <span className="feed-frame"><FeedMedia f={item} /></span>
+          <li key={item.title} className={`${i < 2 ? "feat-wide" : ""}${i === last && open === null ? " feed-morph" : ""}`}>
+            <a className="feat card" href={item.url} onClick={(e) => show(i, e)} aria-haspopup="dialog">
+              <span className="feat-shot feed-frame"><FeedMedia f={item} /></span>
+              <span className="feat-body">
+                <span className="feat-org"><img src={item.logo} alt="" />{item.org}</span>
+                <h3>{item.title}</h3>
+                <p>{item.text}</p>
+              </span>
             </a>
           </li>
         ))}
@@ -333,7 +336,7 @@ export function PhoneHome({ go, feed = false }) {
         {funding.map((f) => <Row key={f.name} to={f.to} title={f.name} sub={f.what} pill={f.pill} />)}
       </ul>
 
-      <h2 className="ph-label">{feed ? "Work" : "Featured"}</h2>
+      <h2 className="ph-label">Featured</h2>
       {feed ? <Feed /> : <Featured bare />}
 
       <h2 className="ph-label">Connect</h2>
