@@ -26,7 +26,7 @@ export default function Spotlight({ open, onClose, panes, go }) {
     const words = q.split(/\s+/);
     const hit = (text) => words.every((w) => text.toLowerCase().includes(w));
     const sections = panes
-      .filter((p) => hit(`${p.label} ${p.section}`))
+      .filter((p) => hit(p.label))
       .map((p) => ({ key: p.path, kind: "Section", title: p.label, img: p.img, icon: p.icon, run: () => go(p.path) }));
     const chapters = highlights
       .filter((h) => hit(`${h.title} ${h.bullet}`))

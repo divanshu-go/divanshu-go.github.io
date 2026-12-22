@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useRef, useState } from "react";
 import { createPortal } from "react-dom";
 // Content panes shown inside the desktop window.
 import portrait from "../assets/divanshu-grover.jpg";
@@ -69,27 +69,6 @@ export const COMPANIES = {
   },
 };
 
-// [when, what, logo, where it leads: a pane path or an external URL]
-const STORY = [
-  ["Nov 2024", "First contribution to screenpipe, followed by 56 paid bounties through Algora.", algora, "/recognition"],
-  ["Jan 2025", "Joined Mediar as an open-source developer on Terminator.", mediar, "/mediar"],
-  ["Dec 2025", "Louis Beaumont, screenpipe's founder, became my first GitHub Sponsor.", sponsors, "/recognition"],
-  ["Mar 2026", "Joined screenpipe as a software engineer during its YC S26 batch.", screenpipe, "/screenpipe"],
-  ["Jul 2026", "A crash fix merged upstream into Tauri's official menu library.", tauri, "https://github.com/tauri-apps/muda/pull/361"],
-];
-
-// [name, logo, pane path or URL]
-// Sorted by stars on each organization's most-starred repo (GitHub, Dec 2026).
-const SHIPPED_AT = [
-  ["Kubernetes", kubernetes, "/open-source"],
-  ["Tauri", tauri, "https://github.com/tauri-apps/muda/pull/361"],
-  ["Nushell", nushell, "/open-source"],
-  ["screenpipe", screenpipe, "/screenpipe"],
-  ["Space and Time", spaceAndTime, "/open-source"],
-  ["tscircuit", tscircuit, "/open-source"],
-  ["Mediar", mediar, "/mediar"],
-];
-
 // Three standout pieces of work, each shown with the screenshot from its pull request.
 const FEATURED = [
   {
@@ -133,7 +112,7 @@ function Featured({ bare = false }) {
   };
   const show = (i) => cards()[i].scrollIntoView({ behavior: "smooth", block: "nearest", inline: "center" });
   return (
-    <section className={bare ? "" : "group"}>
+    <section className={bare ? "feat-section" : "group"}>
       {!bare && <h2 className="group-title">Featured work</h2>}
       <ul className="featured" ref={list} onScroll={onScroll}>
         {FEATURED.map((f) => (
@@ -169,25 +148,6 @@ function Go({ to, go, className, children, label }) {
   );
 }
 
-// Counts a number up from zero once, unless the visitor prefers reduced motion.
-function CountUp({ value, format = (n) => n }) {
-  const still = typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const [shown, setShown] = useState(still ? value : 0);
-  useEffect(() => {
-    if (still) return;
-    let frame;
-    const start = performance.now();
-    const tick = (t) => {
-      const k = Math.min(1, (t - start) / 1100);
-      setShown(Math.round(value * (1 - Math.pow(1 - k, 3))));
-      if (k < 1) frame = requestAnimationFrame(tick);
-    };
-    frame = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(frame);
-  }, [value, still]);
-  return <span aria-label={format(value)}>{format(shown)}</span>;
-}
-
 // A word with its logo in front, for the phone intro. `mask` tints a one-colour icon with the
 // text colour (so it works in dark mode); `rust` gives the word Rust's crab orange.
 function Tag({ img, mask, rust = false, flag = false, round = false, children }) {
@@ -200,9 +160,9 @@ function Tag({ img, mask, rust = false, flag = false, round = false, children })
   );
 }
 
-// Phones get their own quiet home page: a short intro, then plain lists with a pill on the right.
-// The desktop Overview is hidden there (desktop.css), and this is hidden on desktop.
-function PhoneHome({ go }) {
+// The home page: a short intro, then plain lists with a pill on the right.
+// Phone and Site both show it.
+export function PhoneHome({ go }) {
   const jobs = [
     { name: "screenpipe", role: "Software Engineer", when: "2026", to: "/screenpipe" },
     { name: "Mediar", role: "Open Source Developer", when: "2025 · 2026", to: "/mediar" },
@@ -269,104 +229,15 @@ function PhoneHome({ go }) {
 
 export function Overview({ go, slot }) {
   const actions = (
-    <>
-      <a className="tb-cal" href="https://cal.com/divanshu-grover" target="_blank" rel="noreferrer">
-        <img src={calIcon} alt="" />
-        Book a Call
-      </a>
-    </>
+    <a className="tb-cal" href="https://cal.com/divanshu-grover" target="_blank" rel="noreferrer">
+      <img src={calIcon} alt="" />
+      Book a Call
+    </a>
   );
-  const total = prCount("screenpipe") + prCount("mediar") + elsewhereCount;
-  const stats = [
-    ["Merged PRs", total, "/screenpipe"],
-    ["At screenpipe", prCount("screenpipe"), "/screenpipe"],
-    ["At Mediar", prCount("mediar"), "/mediar"],
-    ["OSS earnings", ALGORA.amount + SPONSORS.amount, "/recognition", money],
-    ["Organizations", 2 + elsewhere.length, "/open-source"],
-  ];
   return (
     <>
       {slot && createPortal(actions, slot)}
       <PhoneHome go={go} />
-      <div className="ov">
-      <header className="ov-hero">
-        <img className="ov-photo" src={portrait} width="459" height="459" alt="Divanshu Grover" />
-        <div>
-          <p className="ov-kicker">Software engineer · Jaipur, India</p>
-          <h1>I build the Rust underneath desktop apps.</h1>
-          <p className="ov-lede">
-            Screen and audio capture, desktop automation, coding agents and the releases that ship
-            them to macOS, Windows and Linux.{" "}
-            Most recently at{" "}
-            <button type="button" className="inline-link" onClick={() => go("/screenpipe")}>screenpipe</button>{" "}
-            <span className="nowrap">(YC S26)</span>, before that at{" "}
-            <button type="button" className="inline-link" onClick={() => go("/mediar")}>Mediar</button>.
-          </p>
-        </div>
-      </header>
-
-      <ul className="stats">
-        {stats.map(([label, value, to, format]) => (
-          <li key={label}>
-            <button type="button" onClick={() => go(to)}>
-              <span className="stat-value"><CountUp value={value} format={format} /></span>
-              <span className="stat-label">{label}<span className="stat-go" aria-hidden="true">›</span></span>
-            </button>
-          </li>
-        ))}
-      </ul>
-
-      <section className="shipped" aria-label="Shipped code at">
-        <h2 className="group-title">Shipped code at</h2>
-        <ul>
-          {SHIPPED_AT.map(([name, logo, to]) => (
-            <li key={name}>
-              <Go to={to} go={go} className="shipped-item">
-                <img src={logo} alt="" />
-                {name}
-              </Go>
-            </li>
-          ))}
-        </ul>
-      </section>
-
-      <Featured />
-
-      <section className="group">
-        <h2 className="group-title">The story so far</h2>
-        <div className="story">
-          <div className="card story-prose">
-            <p>
-              I taught myself to program, and I learned to ship in public: my work at screenpipe and
-              Terminator is open source, reviewed and merged where anyone can read it.
-            </p>
-            <p>
-              It started with small fixes to other people's tools. Bounties on screenpipe turned
-              into a steady run of merged work, then into a role at Mediar building Terminator, and
-              finally into a seat on the screenpipe team as it went through Y Combinator.
-            </p>
-            <p>
-              The work I like best sits where software meets the operating system: audio callbacks
-              that must never stall, crashes that only happen on one version of macOS, installers
-              that have to work on a machine I will never see.
-            </p>
-          </div>
-          <ol className="card timeline">
-            {STORY.map(([when, what, logo, to]) => (
-              <li key={when}>
-                <Go to={to} go={go} className="tl-link">
-                  <img src={logo} alt="" />
-                  <span>
-                    <span className="tl-when">{when}</span>
-                    {what}
-                  </span>
-                </Go>
-              </li>
-            ))}
-          </ol>
-        </div>
-      </section>
-      </div>
     </>
   );
 }
