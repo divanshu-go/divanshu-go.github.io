@@ -1,7 +1,9 @@
-import { useRef, useState } from "react";
+import { lazy, Suspense, useRef, useState } from "react";
 import { TITLES, useRoute } from "../routes";
-import { Company, OpenSource, Overview, Recognition } from "./Panes";
+import { OpenSource, Overview, Recognition } from "./Panes";
 import "../desktop.css";
+
+const Company = lazy(() => import("./Company"));
 
 // Phones: a toolbar and one page at a time. Other pages lead back to the home page.
 export default function Phone() {
@@ -11,8 +13,8 @@ export default function Phone() {
   const [path, go] = useRoute(content);
 
   const pane =
-    path === "/screenpipe" ? <Company role="screenpipe" slot={slot} />
-    : path === "/mediar" ? <Company role="mediar" slot={slot} />
+    path === "/screenpipe" ? <Suspense><Company role="screenpipe" slot={slot} /></Suspense>
+    : path === "/mediar" ? <Suspense><Company role="mediar" slot={slot} /></Suspense>
     : path === "/recognition" ? <Recognition />
     : path === "/open-source" ? <OpenSource />
     : <Overview go={go} slot={slot} />;

@@ -2,22 +2,19 @@ import { useSyncExternalStore } from "react";
 import Resume from "./components/Resume";
 import Phone from "./components/Phone";
 import Site from "./components/Site";
+import { pathname } from "./routes";
 
-const base = import.meta.env.BASE_URL.replace(/\/$/, "");
-
-// Phones get Phone; wider screens get Site.
-const phone = window.matchMedia("(max-width: 760px)");
+// Phones get Phone; wider screens get Site. The build prerenders both, and
+// `phone` says which one this render is for.
+export const PHONE_QUERY = "(max-width: 760px)";
+const media = typeof window === "undefined" ? null : window.matchMedia(PHONE_QUERY);
 const subscribe = (cb) => {
-  phone.addEventListener("change", cb);
-  return () => phone.removeEventListener("change", cb);
+  media.addEventListener("change", cb);
+  return () => media.removeEventListener("change", cb);
 };
 
-export default function App() {
-  const isPhone = useSyncExternalStore(subscribe, () => phone.matches);
-  const path = window.location.pathname.slice(base.length).replace(/\/+$/, "");
-  if (path === "/resume") {
-    document.title = "Divanshu Grover · Resume";
-    return <Resume />;
-  }
+export default function App({ phone = false }) {
+  const isPhone = useSyncExternalStore(subscribe, () => media.matches, () => phone);
+  if (pathname() === "/resume") return <Resume />;
   return isPhone ? <Phone /> : <Site />;
 }

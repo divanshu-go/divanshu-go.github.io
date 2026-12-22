@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { fmtMonth, highlights, work } from "../data";
+import { fmtMonth, highlights } from "../data";
+import { work } from "../work";
 import screenpipeLogo from "../assets/screenpipe.png";
 import mediarLogo from "../assets/mediar.svg";
 

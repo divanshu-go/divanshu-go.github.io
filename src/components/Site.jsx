@@ -1,9 +1,12 @@
-import { useEffect, useRef, useState } from "react";
+import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import calIcon from "../assets/cal.png";
 import { PANES, TITLES, useRoute } from "../routes";
-import { Company, OpenSource, PhoneHome, Recognition } from "./Panes";
-import Spotlight from "./Spotlight";
+import { OpenSource, PhoneHome, Recognition } from "./Panes";
 import "../desktop.css";
+
+// Both pull in the full work list, so they load only when needed.
+const Company = lazy(() => import("./Company"));
+const Spotlight = lazy(() => import("./Spotlight"));
 
 // Wider screens: the phone home page as a calm, centred site, without the macOS shell.
 export default function Site() {
@@ -39,8 +42,8 @@ export default function Site() {
   };
 
   const page =
-    path === "/screenpipe" ? <Company role="screenpipe" slot={slot} />
-    : path === "/mediar" ? <Company role="mediar" slot={slot} />
+    path === "/screenpipe" ? <Suspense><Company role="screenpipe" slot={slot} /></Suspense>
+    : path === "/mediar" ? <Suspense><Company role="mediar" slot={slot} /></Suspense>
     : path === "/recognition" ? <Recognition />
     : path === "/open-source" ? <OpenSource />
     : <PhoneHome go={go} feed />;
@@ -70,7 +73,11 @@ export default function Site() {
         {page}
       </main>
 
-      <Spotlight open={spot} onClose={() => setSpot(false)} panes={PANES} go={go} />
+      {spot && (
+        <Suspense>
+          <Spotlight open onClose={() => setSpot(false)} panes={PANES} go={go} />
+        </Suspense>
+      )}
     </div>
   );
 }

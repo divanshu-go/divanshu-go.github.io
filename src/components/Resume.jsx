@@ -1,3 +1,4 @@
+import { useSyncExternalStore } from "react";
 import "@fontsource/eb-garamond/latin-400.css";
 import "@fontsource/eb-garamond/latin-400-italic.css";
 import "@fontsource/eb-garamond/latin-500.css";
@@ -12,8 +13,10 @@ import yc from "../assets/yc.svg";
 import { highlightsFor } from "../data";
 import "../App.css";
 
-// ?photo=0 renders the photo-free version used for the ATS PDF.
-const showPhoto = new URLSearchParams(window.location.search).get("photo") !== "0";
+// ?photo=0 renders the photo-free version used for the ATS PDF. The prerendered page has
+// the photo; reading the URL through the store lets hydration match, then update.
+const noop = () => () => {};
+const photoInUrl = () => new URLSearchParams(window.location.search).get("photo") !== "0";
 
 function Icon({ d }) {
   return (
@@ -24,6 +27,7 @@ function Icon({ d }) {
 }
 
 export default function Resume() {
+  const showPhoto = useSyncExternalStore(noop, photoInUrl, () => true);
   const bullets = (role) =>
     highlightsFor(role).map((h) => <li key={h.ids[0]}>{h.bullet}</li>);
   return (

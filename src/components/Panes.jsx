@@ -19,7 +19,6 @@ import featPermissions from "../assets/feat-permissions.webp";
 import featSidebar from "../assets/feat-sidebar.webp";
 import featTray from "../assets/feat-tray.webp";
 import featTerminator from "../assets/feat-terminator.webp";
-import githubIcon from "../assets/github.svg";
 import nushell from "../assets/nushell.png";
 import spaceAndTime from "../assets/spaceandtimefdn.png";
 import tscircuit from "../assets/tscircuit.png";
@@ -29,7 +28,7 @@ import cxlinux from "../assets/org-cxlinux-ai.png";
 import caravan from "../assets/org-caravan-bitcoin.png";
 import cidre from "../assets/org-yury.png";
 import keygate from "../assets/org-tabloy.png";
-import { elsewhere, elsewhereCount, fmtMonth, itemsOf, prCount, workGroupsFor } from "../data";
+import { elsewhere, elsewhereCount } from "../data";
 
 // Stars on each project's most-starred GitHub repo (Dec 2026); breaks ties when sorting by PRs.
 
@@ -192,19 +191,34 @@ const FEED = [
 
 function FeedMedia({ f, big = false, start = 0 }) {
   if (!f.video) return <img className="feed-media" style={{ aspectRatio: f.ratio }} src={f.img} alt={big ? "" : f.title} loading={big ? "eager" : "lazy"} />;
+  return <Clip f={f} big={big} start={start} />;
+}
+
+// Card clips show their poster and download nothing else until they scroll into view,
+// then play while visible. The open card plays straight away.
+function Clip({ f, big, start }) {
+  const ref = useRef(null);
+  useEffect(() => {
+    const v = ref.current;
+    v.muted = true; // the attribute alone isn't enough after hydration, and browsers only autoplay muted video
+    if (big || !("IntersectionObserver" in window)) return void v.play().catch(() => {});
+    const io = new IntersectionObserver(([e]) => (e.isIntersecting ? v.play().catch(() => {}) : v.pause()), { rootMargin: "200px 0px" });
+    io.observe(v);
+    return () => io.disconnect();
+  }, [big]);
   return (
     <video
+      ref={ref}
       className="feed-media"
       style={{ aspectRatio: f.ratio }}
       src={media(f.video + ".mp4")}
       poster={media(f.video + ".webp")}
       aria-label={big ? undefined : f.title}
       onLoadedMetadata={start ? (e) => { e.currentTarget.currentTime = start; } : undefined}
-      autoPlay
       muted
       loop
       playsInline
-      preload="metadata"
+      preload={big ? "auto" : "none"}
     />
   );
 }
@@ -363,86 +377,6 @@ export function Overview({ go, slot }) {
       {slot && createPortal(actions, slot)}
       <PhoneHome go={go} />
     </>
-  );
-}
-
-function Chapter({ h }) {
-  const items = itemsOf(h);
-  // The badge counts PRs only; directly pushed work is listed but not counted as a PR.
-  const prs = items.filter((w) => w.kind === "pr").length;
-  return (
-    <details className="chapter">
-      <summary>
-        <span className="chapter-head">
-          <strong>{h.title}</strong>
-          {prs > 0 && <span className="chapter-count">{prs} {prs === 1 ? "PR" : "PRs"}</span>}
-        </span>
-        <span className="chapter-lede">{h.bullet}</span>
-      </summary>
-      <ul>
-        {items.map((w) => (
-          <li key={w.id}>
-            <a href={w.url} target="_blank" rel="noreferrer">
-              {w.repo.split("/")[1]} {w.kind === "pr" ? `#${w.number}` : w.id.split("@")[1]} ↗
-            </a>
-            <span className="chapter-date">{fmtMonth(w.date)}</span>
-            <p>{w.bullet}</p>
-          </li>
-        ))}
-      </ul>
-    </details>
-  );
-}
-
-// Logo, name, role and dates: the company pane's header.
-function CompanyId({ c }) {
-  return (
-    <>
-      <img className="co-logo" src={c.logo} alt="" />
-      <span className="co-id">
-        <h1 className="co-name">
-          {c.name}
-          {c.yc && (
-            <span className="yc"><img src={yc} alt="" />YC S26</span>
-          )}
-        </h1>
-        <span className="co-role">{c.title}</span>
-        <span className="co-meta">{c.when}<span className="co-where"> · {c.where}</span></span>
-      </span>
-    </>
-  );
-}
-
-export function Company({ role, slot }) {
-  const c = COMPANIES[role];
-  return (
-    <div className="co">
-      <header className="card co-head">
-        <CompanyId c={c} />
-        <div className="co-count">
-          <strong>{prCount(role)}</strong>
-          merged PRs
-        </div>
-      </header>
-      <p className="co-intro">{c.intro}</p>
-      <section className="group">
-        <h2 className="group-title">Highlights</h2>
-        <div className="card list">
-          {workGroupsFor(role).map((h) => (
-            <Chapter key={h.ids[0]} h={h} />
-          ))}
-        </div>
-      </section>
-      {slot &&
-        createPortal(
-          <>
-            <a className="tb-icon" href={c.url} target="_blank" rel="noreferrer" aria-label="Open on GitHub" title="Open on GitHub">
-              <img src={githubIcon} alt="" />
-            </a>
-          </>,
-          slot,
-        )}
-    </div>
   );
 }
 

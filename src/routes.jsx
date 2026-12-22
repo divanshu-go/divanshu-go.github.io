@@ -28,8 +28,16 @@ export const TITLES = {
   "/open-source": "Open source elsewhere",
 };
 
+// The build prerenders each page to HTML, where there is no window; it sets the path here.
+let serverPath = "/";
+export const setServerPath = (p) => { serverPath = p; };
+
+// The current path without the base, like "/" or "/screenpipe".
+export const pathname = () =>
+  typeof window === "undefined" ? serverPath : window.location.pathname.slice(base.length).replace(/\/+$/, "") || "/";
+
 const currentPath = () => {
-  const p = window.location.pathname.slice(base.length).replace(/\/+$/, "") || "/";
+  const p = pathname();
   return TITLES[p] ? p : "/";
 };
 
