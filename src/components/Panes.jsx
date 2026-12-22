@@ -236,9 +236,10 @@ function PhoneHome({ go }) {
       </p>
       <svg className="ph-tilde" viewBox="0 0 40 10" aria-hidden="true"><path d="M2 6c6-6 12-6 18 0s12 6 18 0" /></svg>
       <p>
-        I started with <Tag img={algora}>Algora</Tag> bounties on screenpipe, which led to{" "}
-        <Tag img={mediar}>Mediar</Tag> and then the screenpipe team. <Tag img={louis} round>Louis Beaumont</Tag>{" "}
-        backed my work through <Tag img={sponsors}>GitHub Sponsors</Tag>.
+        I owe a lot to <Tag img={louis} round>Louis Beaumont</Tag>, who founded screenpipe. I started
+        with <Tag img={algora}>Algora</Tag> bounties on his project, he backed me through{" "}
+        <Tag img={sponsors}>GitHub Sponsors</Tag>, and that work led to <Tag img={mediar}>Mediar</Tag> and
+        then to his team at <Tag img={screenpipe}>screenpipe</Tag>.
       </p>
 
       <h2 className="ph-label">Experience</h2>

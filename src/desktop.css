@@ -114,7 +114,7 @@ body:has(.desktop) { overflow: hidden; background: #888; }
 .tag { white-space: nowrap; font-weight: 500; }
 .tag img, .tag-mask { display: inline-block; width: 1.05em; height: 1.05em; margin-right: .28em; vertical-align: -.17em; border-radius: 22%; object-fit: contain; }
 .tag-mask { background: currentColor; -webkit-mask: var(--icon) center / contain no-repeat; mask: var(--icon) center / contain no-repeat; border-radius: 0; }
-.tag-round img { border-radius: 50%; }
+.tag-round img { width: 1.35em; height: 1.35em; vertical-align: -.32em; border-radius: 50%; box-shadow: 0 0 0 1.5px #f74c00; }
 .tag-flag img { width: 1.3em; height: .87em; vertical-align: -.05em; border-radius: 2px; box-shadow: 0 0 0 .5px rgba(127, 127, 127, .5); }
 .tag-rust img { width: 1.5em; margin-right: .2em; vertical-align: -.28em; border-radius: 0; }
 .sf { width: 18px; height: 18px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
