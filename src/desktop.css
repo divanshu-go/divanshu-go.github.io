@@ -411,6 +411,9 @@ body:has(.desktop) { overflow: hidden; background: #888; }
 .spot-empty { margin: 0; padding: 18px; border-top: .5px solid var(--separator); color: var(--secondary); font-size: 13px; }
 @media (max-width: 900px) { .featured { grid-template-columns: 1fr; } .featured > li, .featured > li.feat-wide { grid-column: auto; } }
 .feat-dots, .phone-switch { display: none; }
+.ar-chip { display: inline-flex; align-items: center; gap: 5px; margin-left: 8px; padding: 2px 8px 2px 3px; border: .5px solid var(--separator); border-radius: 999px; background: var(--card); font-size: 11px; cursor: pointer; vertical-align: middle; }
+.ar-chip img { width: 14px; height: 14px; border-radius: 22.5%; }
+.ar-chip span { color: var(--secondary); }
 /* Phones: one swipeable row; the next card peeks in from the right. */
 @media (max-width: 760px) {
   .featured {

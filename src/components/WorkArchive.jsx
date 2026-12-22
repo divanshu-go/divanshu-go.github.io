@@ -20,8 +20,8 @@ const roleFromUrl = () => {
   return ROLES.some(([key]) => key === org) ? org : "all";
 };
 
-// The full archive as a pane: a segmented control, search and a list of
-// expandable rows, like a Mail or Notes list.
+// The full archive as a pane: search, a ⋯ menu and a list of expandable rows,
+// like a Mail or Notes list. A company pane can open it filtered with ?org=, shown as a clearable chip.
 export default function WorkArchive({ slot }) {
   const [role, setRole] = useState(roleFromUrl);
   const [area, setArea] = useState("");
@@ -49,28 +49,21 @@ export default function WorkArchive({ slot }) {
       {slot &&
         createPortal(
           <div className="ar-bar">
-            <div className="segmented" role="tablist" aria-label="Company">
-              {ROLES.map(([key, label, logo]) => (
-                <button
-                  key={key}
-                  type="button"
-                  role="tab"
-                  aria-selected={role === key}
-                  className={role === key ? "on" : ""}
-                  onClick={() => setRole(key)}
-                >
-                  {logo && <img src={logo} alt="" />}
-                  {label}
-                </button>
-              ))}
-            </div>
             <SearchButton query={query} setQuery={setQuery} />
             <MoreMenu area={area} setArea={setArea} sort={sort} setSort={setSort} />
           </div>,
           slot,
         )}
 
-      <p className="ar-count">{shown.length} items</p>
+      <p className="ar-count">
+        {shown.length} items
+        {role !== "all" && (
+          <button type="button" className="ar-chip" onClick={() => setRole("all")} aria-label={`Clear ${role} filter`}>
+            <img src={ROLES.find(([key]) => key === role)[2]} alt="" />
+            {ROLES.find(([key]) => key === role)[1]} <span aria-hidden="true">✕</span>
+          </button>
+        )}
+      </p>
 
       <ol className="card list">
         {shown.map((w) => (
