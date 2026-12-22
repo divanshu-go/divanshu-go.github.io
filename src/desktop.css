@@ -338,7 +338,7 @@ body:has(.desktop) { overflow: hidden; background: #888; }
   .stats li:nth-child(5) { display: none; }
   .story, .rec-grid { grid-template-columns: 1fr; }
   .co-head { grid-template-columns: auto 1fr; }
-  .co-count { grid-column: 1 / -1; text-align: left; }
+  .co-count { display: none; }
   .toolbar { flex-wrap: wrap; }
   .tb-actions { flex-basis: 100%; justify-content: flex-start; }
   .tb-actions:has(> .tb-icon) { flex-basis: auto; justify-content: flex-end; }
