@@ -196,12 +196,12 @@ export function Overview({ go, slot }) {
     </>
   );
   const total = prCount("screenpipe") + prCount("mediar") + elsewhereCount;
-  // Phones: both employers and every other project in one list, by GitHub stars.
+  // Phones: both employers and every other project in one list, most PRs first (stars break ties).
   const shippedEverywhere = [
     { org: "screenpipe", img: screenpipe, count: prCount("screenpipe"), to: "/screenpipe" },
     { org: "Mediar", img: mediar, count: prCount("mediar"), to: "/mediar" },
     ...elsewhere.map((e) => ({ org: e.org, img: LOGOS[e.logo], count: e.count, to: e.url })),
-  ].sort((a, b) => (STARS[b.org] ?? 0) - (STARS[a.org] ?? 0));
+  ].sort((a, b) => b.count - a.count || (STARS[b.org] ?? 0) - (STARS[a.org] ?? 0));
   const stats = [
     ["Merged PRs", total, "/screenpipe"],
     ["At screenpipe", prCount("screenpipe"), "/screenpipe"],
@@ -218,6 +218,10 @@ export function Overview({ go, slot }) {
           <p className="ov-name">Divanshu Grover</p>
           <p className="ov-kicker">Software engineer · Jaipur, India</p>
           <h1>I build the Rust underneath desktop apps.</h1>
+          <p className="ov-story">
+            Self-taught, and I learned to ship in public. Paid bounties on screenpipe turned into a role at
+            Mediar building Terminator, then a seat on the screenpipe team through Y Combinator.
+          </p>
           <p className="ov-lede">
             <span className="ov-lede-long">
               Screen and audio capture, desktop automation, coding agents and the releases that ship
@@ -242,9 +246,9 @@ export function Overview({ go, slot }) {
         ))}
       </ul>
 
-      <section className="ov-jobs" aria-label="Experience">
+      <section className="card ov-jobs" aria-label="Experience">
         {["screenpipe", "mediar"].map((role) => (
-          <button key={role} type="button" className="card co-head" onClick={() => go("/" + role)}>
+          <button key={role} type="button" className="co-head" onClick={() => go("/" + role)}>
             <CompanyId c={COMPANIES[role]} Name="span" />
           </button>
         ))}
