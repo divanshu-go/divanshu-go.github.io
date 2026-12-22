@@ -252,6 +252,14 @@ function PhoneHome({ go }) {
 
       <h2 className="ph-label">Featured</h2>
       <Featured bare />
+
+      <footer className="ph-foot">
+        <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
+        <a href="https://github.com/divanshu-go" target="_blank" rel="noreferrer">GitHub</a>
+        <a href="https://www.linkedin.com/in/divanshu-go/" target="_blank" rel="noreferrer">LinkedIn</a>
+        <a href={import.meta.env.BASE_URL + "resume"}>Resume</a>
+        <button type="button" className="ph-top" onClick={(e) => e.currentTarget.closest(".ph").scrollIntoView({ behavior: "smooth" })}>Back to top ↑</button>
+      </footer>
     </div>
   );
 }
