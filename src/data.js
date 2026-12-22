@@ -1,8 +1,13 @@
-import work from "./data/work.json";
+import workData from "./data/work.json";
 import highlights from "./data/highlights.json";
 import elsewhere from "./data/elsewhere.json";
+import titles from "./data/titles.json";
+import chapterData from "./data/chapters.json";
 
-export { work, highlights, elsewhere };
+// Each piece of work gets a short display title; the full sentence stays in `bullet`.
+const work = workData.map((w) => ({ ...w, short: titles[w.id] ?? w.bullet }));
+
+export { work, highlights, elsewhere, chapterData };
 
 export const highlightsFor = (role) => highlights.filter((h) => h.role === role);
 

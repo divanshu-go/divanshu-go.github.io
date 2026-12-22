@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import { fmtMonth as fmt, work } from "../data";
+import { chapterData, fmtMonth as fmt, work } from "../data";
 import screenpipeLogo from "../assets/screenpipe.png";
 import mediarLogo from "../assets/mediar.svg";
 import ChapterArt from "./ChapterArt";
@@ -71,35 +71,11 @@ export default function WorkArchive({ slot }) {
     );
 
   if (chapter && !flat) {
-    const top = [...chapter.items].sort(byWeight).slice(0, 3);
-    const rest = shown.filter((w) => !top.includes(w));
     return (
       <div className="ar">
         {bar}
         <button type="button" className="ch-back" onClick={() => open("")}>‹ All chapters</button>
-        <header className="ch-hero card">
-          <ChapterArt chapter={chapter} />
-          <div className="ch-hero-text">
-            <h2>{chapter.title}</h2>
-            <p>{chapter.sub} · {tally(chapter.items)}</p>
-          </div>
-        </header>
-        <h3 className="group-title">Highlights</h3>
-        <ul className="ch-top">
-          {top.map((w) => (
-            <li key={w.id} className="card">
-              <p className="ar-meta">{meta(w)}</p>
-              <p className="ch-top-title">{w.bullet}</p>
-              <a href={w.url} target="_blank" rel="noreferrer">View on GitHub ↗</a>
-            </li>
-          ))}
-        </ul>
-        {rest.length > 0 && (
-          <>
-            <h3 className="group-title">And {rest.length} more</h3>
-            <Rows items={rest} />
-          </>
-        )}
+        <ChapterPage chapter={chapter} />
       </div>
     );
   }
@@ -144,6 +120,113 @@ export default function WorkArchive({ slot }) {
         ))}
       </ul>
     </div>
+  );
+}
+
+const byIdMap = new Map(work.map((w) => [w.id, w]));
+const ref = (w) => (w.kind === "pr" ? `#${w.number}` : "commit");
+// Rows name the repo only when it isn't the company's main one, so "cpal #3" reads clearly.
+const MAIN_REPOS = new Set(["screenpipe/screenpipe", "mediar-ai/terminator"]);
+const rowRef = (w) => (MAIN_REPOS.has(w.repo) ? ref(w) : `${w.repo.split("/")[1]} ${ref(w)}`);
+const span = (items) => {
+  const dates = items.map((w) => w.date).sort();
+  const [first, last] = [fmt(dates[0]), fmt(dates[dates.length - 1])];
+  return first === last ? first : `${first} – ${last}`;
+};
+
+// Inside a chapter: a compact header, impact numbers, then themes that expand to short
+// rows; a row opens a sheet with the full story. Chapters without curated themes yet
+// fall back to a single theme holding everything, newest first.
+function ChapterPage({ chapter }) {
+  const [sheet, setSheet] = useState(null);
+  const curated = chapterData[chapter.key];
+  const themes = curated?.themes.map((t) => ({ ...t, items: t.ids.map((id) => byIdMap.get(id)) })) ?? [
+    { title: "Everything in this chapter", line: chapter.sub, items: [...chapter.items].sort(byDate) },
+  ];
+  const prs = chapter.items.filter((w) => w.kind === "pr").length;
+  const roles = ROLES.filter(([key]) => chapter.items.some((w) => w.role === key));
+  return (
+    <>
+      <header className="cp-head">
+        <h2>{chapter.title}</h2>
+        <p className="cp-sub">{chapter.sub}</p>
+        <p className="cp-stats">
+          <span><strong>{prs}</strong> PRs</span>
+          {roles.map(([key, name, logo]) => (
+            <span key={key}><img src={logo} alt="" />{name}</span>
+          ))}
+          <span>{span(chapter.items)}</span>
+        </p>
+      </header>
+      {curated?.impacts && (
+        <ul className="cp-impacts">
+          {curated.impacts.map((m) => {
+            const w = byIdMap.get(m.id);
+            return (
+              <li key={m.id} className="card">
+                <button type="button" onClick={() => setSheet(w)}>
+                  <span className="cp-value">{m.value}</span>
+                  <span className="cp-label">{m.label}</span>
+                  <span className="cp-ref">{w.repo.split("/")[1]} {ref(w)}</span>
+                </button>
+              </li>
+            );
+          })}
+        </ul>
+      )}
+      <section className="group">
+        <h3 className="group-title">Themes</h3>
+        <div className="card list">
+          {themes.map((t, i) => (
+            <details className="chapter" key={t.title} open={i === 0 && themes.length === 1}>
+              <summary>
+                <span className="chapter-head">
+                  <strong>{t.title}</strong>
+                  <span className="chapter-count">{t.items.length}</span>
+                </span>
+                <span className="chapter-lede">{t.line}</span>
+              </summary>
+              <ul className="cp-rows">
+                {t.items.map((w) => (
+                  <li key={w.id}>
+                    <button type="button" onClick={() => setSheet(w)}>
+                      <span className="cp-row-title">{w.short}</span>
+                      <span className="cp-row-meta">{rowRef(w)} · {fmt(w.date)}</span>
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            </details>
+          ))}
+        </div>
+      </section>
+      <Sheet item={sheet} onClose={() => setSheet(null)} />
+    </>
+  );
+}
+
+// A macOS-style sheet for one piece of work, on the native <dialog> (Esc and focus handled by the browser).
+function Sheet({ item, onClose }) {
+  const dialog = useRef(null);
+  useEffect(() => {
+    if (item) dialog.current.showModal();
+    else if (dialog.current.open) dialog.current.close();
+  }, [item]);
+  return (
+    <dialog ref={dialog} className="sheet" onClose={onClose} onClick={(e) => e.target === dialog.current && onClose()}>
+      {item && (
+        <div className="sheet-body">
+          <p className="sheet-meta">{item.repo.split("/")[1]} {ref(item)} · {fmt(item.date)} · {item.area}</p>
+          <h2>{item.short}</h2>
+          <p className="sheet-bullet">{item.bullet}</p>
+          <p>{item.paragraph}</p>
+          <div className="sheet-actions">
+            <button type="button" className="tb-pill" onClick={onClose}>Done</button>
+            <a className="tb-pill tb-pill-accent" href={item.url} target="_blank" rel="noreferrer">View on GitHub ↗</a>
+          </div>
+        </div>
+      )}
+    </dialog>
   );
 }
 

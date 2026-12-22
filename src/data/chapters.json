@@ -1,0 +1,36 @@
+{
+  "audio": {
+    "impacts": [
+      { "value": "98%", "label": "of meeting transcript lines fixed by speaker renaming, across 50+ meetings", "id": "screenpipe/screenpipe#5024" },
+      { "value": "30 s", "label": "recovered at the end of every recording, by draining audio before shutdown", "id": "screenpipe/screenpipe#2912" },
+      { "value": "2", "label": "operating systems with microphone echo cancellation: macOS and Windows", "id": "screenpipe/screenpipe#3406" }
+    ],
+    "themes": [
+      {
+        "title": "Echo cancellation",
+        "line": "Kept speaker sound out of the microphone on macOS and Windows, from the audio library up to real-time WebRTC cancellation in the app.",
+        "ids": ["screenpipe/screenpipe@a2e58a5", "screenpipe/screenpipe#4554", "screenpipe/cpal#3", "screenpipe/cpal#2", "screenpipe/screenpipe#3406", "screenpipe/screenpipe#3257", "screenpipe/cpal#1", "screenpipe/cpal@99f7c0f", "screenpipe/screenpipe@ca17ad1", "screenpipe/screenpipe@b6eeb8c"]
+      },
+      {
+        "title": "Recording that never drops",
+        "line": "Made audio capture survive Bluetooth dropouts, dead streams, missing tools and shutdown, without losing the last seconds of a recording.",
+        "ids": ["screenpipe/screenpipe#3721", "screenpipe/screenpipe#2912", "screenpipe/screenpipe#3631", "screenpipe/screenpipe#4515", "screenpipe/screenpipe#2947", "screenpipe/screenpipe#3656", "screenpipe/screenpipe#3724", "screenpipe/screenpipe#2954"]
+      },
+      {
+        "title": "Meeting transcripts",
+        "line": "Kept live meeting transcripts whole, in sync with their audio, and on the right device, with every participant's voice included.",
+        "ids": ["screenpipe/screenpipe#3776", "screenpipe/screenpipe#4894", "screenpipe/screenpipe#3836", "screenpipe/screenpipe#3778", "screenpipe/screenpipe#3334", "screenpipe/screenpipe#3837"]
+      },
+      {
+        "title": "Speech models",
+        "line": "Moved speech-model downloads off the startup path and made them self-healing, so a fresh install starts capturing right away.",
+        "ids": ["screenpipe/audiopipe#4", "screenpipe/screenpipe#2670", "screenpipe/screenpipe#3171", "screenpipe/screenpipe#3414", "screenpipe/audiopipe#6"]
+      },
+      {
+        "title": "Speakers and names",
+        "line": "Merged duplicate speakers only when voice and identity agree, and made renaming a speaker fix their whole transcript history.",
+        "ids": ["screenpipe/screenpipe#5024", "screenpipe/screenpipe#3361", "screenpipe/screenpipe#2955"]
+      }
+    ]
+  }
+}
