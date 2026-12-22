@@ -1,5 +1,4 @@
 import { useEffect, useRef, useState } from "react";
-import CompanyWork from "./CompanyWork";
 import { createPortal } from "react-dom";
 // Content panes shown inside the desktop window.
 import portrait from "../assets/divanshu-grover.jpg";
@@ -344,7 +343,6 @@ export function Company({ role, slot }) {
           ))}
         </div>
       </section>
-      <CompanyWork key={role} role={role} />
       {slot &&
         createPortal(
           <>
