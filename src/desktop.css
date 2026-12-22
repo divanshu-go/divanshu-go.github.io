@@ -109,7 +109,7 @@ body:has(.desktop) { overflow: hidden; background: #888; }
 .side-badge { margin-left: auto; font-size: 11px; color: var(--secondary); font-variant-numeric: tabular-nums; }
 .side-item.on .side-badge { color: rgba(255, 255, 255, .8); }
 .side-resume { margin-top: auto; }
-.side-short, .toolbar .tb-home { display: none; }
+.side-short, .toolbar .tb-home, .ph { display: none; }
 .sf { width: 18px; height: 18px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
 
 /* Content column with a glass toolbar floating over scrolling content. */
@@ -160,7 +160,6 @@ body:has(.desktop) { overflow: hidden; background: #888; }
 /* Overview */
 .ov-hero { display: grid; grid-template-columns: 148px 1fr; gap: 28px; align-items: center; }
 .ov-photo { width: 148px; height: 148px; border-radius: 34px; object-fit: cover; box-shadow: 0 14px 34px rgba(0, 0, 0, .22), 0 0 0 .5px rgba(0, 0, 0, .15); }
-.ov-name { display: none; }
 .ov-kicker { margin: 0; font-size: 13px; color: var(--secondary); }
 .ov h1 { margin: 6px 0 10px; font: 500 clamp(34px, 4.6vw, 52px)/1.02 var(--serif); letter-spacing: -.02em; text-wrap: balance; }
 .ov-lede { margin: 0; font-size: 15px; color: var(--secondary); max-width: 60ch; }
@@ -196,7 +195,6 @@ body:has(.desktop) { overflow: hidden; background: #888; }
 .co-name { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 0; font: 500 30px/1.1 var(--serif); }
 .co-role, .co-meta { margin-top: 2px; font-size: 13px; font-weight: 500; }
 .co-meta { font-weight: 400; color: var(--secondary); }
-.ov-jobs, .ov-rec, .shipped-phone, .ov-story { display: none; }
 .yc { display: inline-flex; align-items: center; gap: 5px; padding: 2px 8px 2px 4px; border-radius: 999px; background: rgba(255, 102, 0, .12); color: #e05a00; font: 600 11px/1.6 var(--sys); }
 .yc img { width: 15px; height: 15px; border-radius: 4px; }
 .co-count { text-align: right; font-size: 11px; color: var(--secondary); }
@@ -270,78 +268,38 @@ body:has(.desktop) { overflow: hidden; background: #888; }
   .menubar { display: none; }
   .window { grid-template-columns: 1fr; margin: 0; border-radius: 0; box-shadow: none; animation: none; }
   .window.no-sidebar { grid-template-columns: 1fr; }
-  .sidebar {
-    position: fixed; left: 10px; right: 10px; bottom: 10px; z-index: 30; margin: 0; padding: 6px;
-    flex-direction: row; gap: 0; border-radius: 26px; overflow: hidden; opacity: 1 !important; transform: none !important; pointer-events: auto !important;
-  }
-  .sidebar .traffic, .side-heading, .side-badge, .side-resume { display: none; }
-  .side-group { display: contents; }
-  /* Icon-only tabs; the label stays in the accessibility tree, visually hidden. */
-  .side-item { flex: 1 1 0; min-width: 44px; width: auto; height: 46px; align-items: center; justify-content: center; padding: 0; border-radius: 16px; }
-  .side-short { display: none; }
-  .side-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-  .side-item.on { background: var(--selected); color: var(--accent); }
-  .side-item.on .sf { color: var(--accent); }
   .toolbar .traffic, .toolbar .tb-btn { display: none; }
   .toolbar .tb-home { display: grid; }
   .sidebar { display: none !important; }
   .dock { display: none; }
   .pane { padding: 20px 16px 40px; }
-  /* Phone hero: a contact-card row (photo beside name), then the headline and a one-line intro. */
-  .ov-hero { grid-template-columns: 60px 1fr; gap: 0 14px; align-items: center; }
-  .ov-hero > div { display: contents; }
-  .ov-photo { grid-row: 1 / 3; width: 60px; height: 60px; border-radius: 15px; }
-  .ov-name { display: block; align-self: end; margin: 0; font: 600 17px/1.2 var(--sys); color: var(--label); }
-  .ov-kicker { align-self: start; font-size: 13px; }
-  .ov h1 { grid-column: 1 / -1; margin: 20px 0 8px; font-size: 32px; line-height: 1.05; }
-  .ov-lede { grid-column: 1 / -1; font-size: 15px; line-height: 1.45; }
-  .ov-lede-long { display: none; }
-  /* Stats as one compact strip with hairline dividers instead of four large cards. */
-  .stats { grid-template-columns: repeat(4, 1fr); gap: 0; margin-top: 22px; border: .5px solid var(--separator); border-radius: 14px; background: var(--card); overflow: hidden; }
-  .stats li:nth-child(5) { display: none; }
-  .stats { display: none !important; }
-  .stats li + li { border-left: .5px solid var(--separator); }
-  .stats button { padding: 12px 6px 10px; border: 0; border-radius: 0; background: none; align-items: center; text-align: center; gap: 3px; }
-  .stats button:hover { transform: none; box-shadow: none; }
-  .stat-value { font-size: 22px; }
-  .stat-label { justify-content: center; font-size: 10.5px; line-height: 1.2; white-space: normal; }
-  .stat-go { display: none; }
   .story, .rec-grid { grid-template-columns: 1fr; }
   .co-head { grid-template-columns: auto 1fr; gap: 14px; padding: 14px 16px; }
   .co-logo { width: 48px; height: 48px; border-radius: 12px; }
   .co-name { font-size: 24px; gap: 8px; }
   .co-where { display: none; }
-  /* Phone Overview: the two jobs as cards instead of the "Shipped code at" grid. */
-  /* The short story replaces the one-line lede; the job cards already say where. */
-  .ov-lede { display: none; }
-  .ov-story { display: block; grid-column: 1 / -1; margin: 0; font: 17px/1.5 var(--serif); color: var(--secondary); }
-  /* Both jobs in one grouped card, rows split by a hairline, each with a chevron. */
-  .ov-jobs { display: block; margin-top: 22px; padding: 0; overflow: hidden; }
-  .ov-jobs .co-head { width: 100%; padding: 12px 34px 12px 14px; border: 0; border-radius: 0; background: none; box-shadow: none; text-align: left; color: inherit; cursor: pointer; position: relative; }
-  .ov-jobs .co-head + .co-head { border-top: .5px solid var(--separator); }
-  .ov-jobs .co-head::after { content: "›"; position: absolute; right: 14px; top: 50%; transform: translateY(-55%); font-size: 20px; color: var(--tertiary); }
-  .ov-jobs .co-logo { width: 44px; height: 44px; border-radius: 11px; }
-  .ov-jobs .co-name { font-size: 21px; }
-  .shipped-desktop, .side-item.phone-hidden { display: none; }
-  .shipped-phone { display: block; }
-  .sp-row { display: flex; width: 100%; border: 0; background: none; font: inherit; text-align: left; cursor: pointer; align-items: center; gap: 12px; padding: 9px 14px; color: inherit; text-decoration: none; position: relative; }
-  .shipped-phone li + li .sp-row::before { content: ""; position: absolute; top: 0; left: 56px; right: 0; border-top: .5px solid var(--separator); }
-  .sp-row img, .sp-row .os-tile { width: 30px; height: 30px; border-radius: 8px; flex: none; }
-  .sp-name { flex: 1; font-size: 15px; font-weight: 500; }
-  .sp-count { font-size: 13px; color: var(--secondary); }
-  .sp-count::after { content: "›"; margin-left: 8px; font-size: 17px; color: var(--tertiary); }
-  .ov-rec { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
-  /* Funding: logo beside the amount, label underneath. */
-  .ov-rec-card { display: grid; grid-template-columns: auto 1fr; gap: 0 10px; align-items: center; padding: 12px 14px; color: inherit; text-decoration: none; }
-  .ov-rec-card img { grid-row: 1 / 3; width: 32px; height: 32px; border-radius: 8px; }
-  .ov-rec-card .rec-amount { margin: 0; font-size: 22px; line-height: 1.1; }
-  .ov-rec-label { white-space: nowrap; font-size: 11.5px; font-weight: 500; color: var(--secondary); }
   /* Less text on phones: keep titles, numbers and links; drop the longer prose. */
-  .co-intro, .chapter-lede, .story-prose, .featured .feat-body p, .os-row p, .rec-card p:last-child { display: none; }
-  .story { gap: 0; }
-  /* Bigger tab bar icons. */
-  .side-item > svg { width: 28px; height: 28px; }
-  .side-item > img { width: 30px; height: 30px; border-radius: 8px; }
+  .co-intro, .chapter-lede, .os-row p, .rec-card p:last-child { display: none; }
+  /* Phone home (PhoneHome) replaces the desktop Overview. */
+  .ov { display: none; }
+  .ph { display: block; padding: 8px 4px 0; font: 16px/1.6 var(--sys); color: var(--label); }
+  .ph > p { margin: 0 0 2px; }
+  .ph-photo { display: block; width: 68px; height: 68px; margin: 6px 0 22px; border-radius: 50%; object-fit: cover; }
+  .ph-tilde { display: block; width: 26px; height: 8px; margin: 16px auto; fill: none; stroke: var(--tertiary); stroke-width: 2; stroke-linecap: round; }
+  .ph-label { margin: 34px 0 6px; font: 600 11px/1 ui-monospace, "SF Mono", Menlo, monospace; letter-spacing: .06em; text-transform: uppercase; color: var(--tertiary); }
+  .ph-list { margin: 0; padding: 0; list-style: none; }
+  .ph-list li + li { border-top: .5px solid var(--separator); }
+  .ph-row { display: flex; align-items: center; gap: 12px; width: 100%; padding: 11px 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; text-decoration: none; cursor: pointer; }
+  .ph-row-text { display: grid; flex: 1; min-width: 0; }
+  .ph-row-title { font-size: 16px; line-height: 1.35; }
+  .ph-row-sub { font-size: 14px; line-height: 1.35; color: var(--secondary); }
+  .ph-pill { flex: none; padding: 2px 9px; border-radius: 999px; background: rgba(127, 127, 127, .28); font-size: 12.5px; font-variant-numeric: tabular-nums; color: var(--label); }
+  /* Featured on the phone home: the screenshot with its title laid over it. */
+  .ph .feat { position: relative; padding: 0; }
+  .ph .feat-shot { aspect-ratio: 1 / 1 !important; }
+  .ph .feat-body { position: absolute; inset: 0 0 auto; padding: 16px 16px 40px; background: linear-gradient(rgba(0, 0, 0, .6), transparent); }
+  .ph .feat-org, .ph .feat-body p, .ph .feat-cta { display: none; }
+  .ph .feat h3 { margin: 0; font-size: 17px; color: #fff; }
   .co-count { display: none; }
   .toolbar { flex-wrap: wrap; }
   .tb-actions { flex-basis: 100%; justify-content: flex-start; }
@@ -358,12 +316,6 @@ body:has(.desktop) { overflow: hidden; background: #888; }
 .shipped-item:hover { transform: translateY(-1px); box-shadow: 0 6px 16px rgba(0, 0, 0, .1); }
 .shipped-item img { width: 22px; height: 22px; border-radius: 22.5%; object-fit: cover; }
 /* Phones: an app-icon grid instead of wrapping pills. */
-@media (max-width: 760px) {
-  .shipped ul { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px 4px; }
-  .shipped .shipped-item { flex-direction: column; gap: 7px; padding: 0; border: 0; background: none; font: 500 11.5px/1.2 var(--sys); text-align: center; }
-  .shipped-item:hover { transform: none; box-shadow: none; }
-  .shipped-item img { width: 54px; height: 54px; box-shadow: 0 2px 8px rgba(0, 0, 0, .14), 0 0 0 .5px var(--separator); }
-}
 
 /* Featured work */
 .featured { display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px; margin: 0; padding: 0; list-style: none; }

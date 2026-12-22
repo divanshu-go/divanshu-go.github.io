@@ -27,7 +27,7 @@ import cidre from "../assets/org-yury.png";
 import keygate from "../assets/org-tabloy.png";
 import { elsewhere, elsewhereCount, fmtMonth, itemsOf, prCount, workGroupsFor } from "../data";
 
-// Stars on each project's most-starred GitHub repo (Dec 2026), for ordering the phone grid.
+// Stars on each project's most-starred GitHub repo (Dec 2026); breaks ties when sorting by PRs.
 const STARS = { Kubernetes: 127800, Tauri: 113900, Nushell: 41300, screenpipe: 22800, "Space and Time": 5400, tscircuit: 3200, xcap: 2793, Mediar: 1700, Keygate: 304, cidre: 227, Caravan: 93, "CX Linux": 86 };
 
 const LOGOS = {
@@ -117,7 +117,8 @@ const FEATURED = [
 ];
 
 // On phones the list becomes a swipeable carousel (CSS scroll snap); the dots track and jump between cards.
-function Featured() {
+// `bare` drops the section heading (the phone home page labels it itself).
+function Featured({ bare = false }) {
   const list = useRef(null);
   const [active, setActive] = useState(0);
   const cards = () => [...list.current.children];
@@ -129,8 +130,8 @@ function Featured() {
   };
   const show = (i) => cards()[i].scrollIntoView({ behavior: "smooth", block: "nearest", inline: "center" });
   return (
-    <section className="group">
-      <h2 className="group-title">Featured work</h2>
+    <section className={bare ? "" : "group"}>
+      {!bare && <h2 className="group-title">Featured work</h2>}
       <ul className="featured" ref={list} onScroll={onScroll}>
         {FEATURED.map((f) => (
           <li key={f.url} className={f.wide ? "feat-wide" : ""}>
@@ -184,6 +185,68 @@ function CountUp({ value, format = (n) => n }) {
   return <span aria-label={format(value)}>{format(shown)}</span>;
 }
 
+// Phones get their own quiet home page: a short intro, then plain lists with a pill on the right.
+// The desktop Overview is hidden there (desktop.css), and this is hidden on desktop.
+function PhoneHome({ go }) {
+  const jobs = [
+    { name: "screenpipe", role: "Software Engineer", when: "2026", to: "/screenpipe" },
+    { name: "Mediar", role: "Open Source Developer", when: "2025 · 2026", to: "/mediar" },
+  ];
+  const funding = [
+    { name: "GitHub Sponsors", what: `${SPONSORS.count} sponsorships from Louis Beaumont`, pill: money(SPONSORS.amount), to: "https://github.com/sponsors/divanshu-go" },
+    { name: "Algora", what: `${ALGORA.bounties} paid bounties on screenpipe`, pill: money(ALGORA.amount), to: "https://algora.io/divanshu-go" },
+  ];
+  const shipped = [
+    { name: "screenpipe", count: prCount("screenpipe"), to: "/screenpipe" },
+    { name: "Mediar", count: prCount("mediar"), to: "/mediar" },
+    ...elsewhere.map((e) => ({ name: e.org, count: e.count, to: e.url })),
+  ].sort((a, b) => b.count - a.count || (STARS[b.name] ?? 0) - (STARS[a.name] ?? 0));
+  const Row = ({ to, title, sub, pill }) => (
+    <li>
+      <Go to={to} go={go} className="ph-row">
+        <span className="ph-row-text">
+          <span className="ph-row-title">{title}</span>
+          {sub && <span className="ph-row-sub">{sub}</span>}
+        </span>
+        <span className="ph-pill">{pill}</span>
+      </Go>
+    </li>
+  );
+  return (
+    <div className="ph">
+      <img className="ph-photo" src={portrait} width="459" height="459" alt="Divanshu Grover" />
+      <p>I'm Divanshu, a self-taught Rust engineer in Jaipur, India.</p>
+      <p>
+        Most recently I was a software engineer at screenpipe during its YC S26 batch, working on screen
+        and audio capture, coding agents and the releases for macOS, Windows and Linux.
+      </p>
+      <svg className="ph-tilde" viewBox="0 0 40 10" aria-hidden="true"><path d="M2 6c6-6 12-6 18 0s12 6 18 0" /></svg>
+      <p>
+        I learned by shipping in public. Paid bounties on screenpipe led to a job at Mediar building
+        Terminator, and then to the screenpipe team. I'm looking for my next one.
+      </p>
+
+      <h2 className="ph-label">Experience</h2>
+      <ul className="ph-list">
+        {jobs.map((j) => <Row key={j.name} to={j.to} title={j.name} sub={j.role} pill={j.when} />)}
+      </ul>
+
+      <h2 className="ph-label">Featured</h2>
+      <Featured bare />
+
+      <h2 className="ph-label">Funding</h2>
+      <ul className="ph-list">
+        {funding.map((f) => <Row key={f.name} to={f.to} title={f.name} sub={f.what} pill={f.pill} />)}
+      </ul>
+
+      <h2 className="ph-label">Shipped code at</h2>
+      <ul className="ph-list">
+        {shipped.map((e) => <Row key={e.name} to={e.to} title={e.name} pill={`${e.count} ${e.count === 1 ? "PR" : "PRs"}`} />)}
+      </ul>
+    </div>
+  );
+}
+
 export function Overview({ go, slot }) {
   const actions = (
     <>
@@ -196,12 +259,6 @@ export function Overview({ go, slot }) {
     </>
   );
   const total = prCount("screenpipe") + prCount("mediar") + elsewhereCount;
-  // Phones: both employers and every other project in one list, most PRs first (stars break ties).
-  const shippedEverywhere = [
-    { org: "screenpipe", img: screenpipe, count: prCount("screenpipe"), to: "/screenpipe" },
-    { org: "Mediar", img: mediar, count: prCount("mediar"), to: "/mediar" },
-    ...elsewhere.map((e) => ({ org: e.org, img: LOGOS[e.logo], count: e.count, to: e.url })),
-  ].sort((a, b) => b.count - a.count || (STARS[b.org] ?? 0) - (STARS[a.org] ?? 0));
   const stats = [
     ["Merged PRs", total, "/screenpipe"],
     ["At screenpipe", prCount("screenpipe"), "/screenpipe"],
@@ -210,23 +267,18 @@ export function Overview({ go, slot }) {
     ["Organizations", 2 + elsewhere.length, "/open-source"],
   ];
   return (
-    <div className="ov">
+    <>
       {slot && createPortal(actions, slot)}
+      <PhoneHome go={go} />
+      <div className="ov">
       <header className="ov-hero">
         <img className="ov-photo" src={portrait} width="459" height="459" alt="Divanshu Grover" />
         <div>
-          <p className="ov-name">Divanshu Grover</p>
           <p className="ov-kicker">Software engineer · Jaipur, India</p>
           <h1>I build the Rust underneath desktop apps.</h1>
-          <p className="ov-story">
-            Self-taught, and I learned to ship in public. Paid bounties on screenpipe turned into a role at
-            Mediar building Terminator, then a seat on the screenpipe team through Y Combinator.
-          </p>
           <p className="ov-lede">
-            <span className="ov-lede-long">
-              Screen and audio capture, desktop automation, coding agents and the releases that ship
-              them to macOS, Windows and Linux.{" "}
-            </span>
+            Screen and audio capture, desktop automation, coding agents and the releases that ship
+            them to macOS, Windows and Linux.{" "}
             Most recently at{" "}
             <button type="button" className="inline-link" onClick={() => go("/screenpipe")}>screenpipe</button>{" "}
             <span className="nowrap">(YC S26)</span>, before that at{" "}
@@ -246,26 +298,7 @@ export function Overview({ go, slot }) {
         ))}
       </ul>
 
-      <section className="card ov-jobs" aria-label="Experience">
-        {["screenpipe", "mediar"].map((role) => (
-          <button key={role} type="button" className="co-head" onClick={() => go("/" + role)}>
-            <CompanyId c={COMPANIES[role]} Name="span" />
-          </button>
-        ))}
-      </section>
-      <section className="ov-rec" aria-label="Open-source recognition">
-        <a className="card ov-rec-card" href="https://algora.io/divanshu-go" target="_blank" rel="noreferrer">
-          <img src={algora} alt="" />
-          <span className="rec-amount">{money(ALGORA.amount)}</span>
-          <span className="ov-rec-label">Algora bounties ↗</span>
-        </a>
-        <a className="card ov-rec-card" href="https://github.com/sponsors/divanshu-go" target="_blank" rel="noreferrer">
-          <img src={sponsors} alt="" />
-          <span className="rec-amount">{money(SPONSORS.amount)}</span>
-          <span className="ov-rec-label">GitHub Sponsors ↗</span>
-        </a>
-      </section>
-      <section className="shipped shipped-desktop" aria-label="Shipped code at">
+      <section className="shipped" aria-label="Shipped code at">
         <h2 className="group-title">Shipped code at</h2>
         <ul>
           {SHIPPED_AT.map(([name, logo, to]) => (
@@ -315,22 +348,8 @@ export function Overview({ go, slot }) {
           </ol>
         </div>
       </section>
-      {/* Phones only: everywhere I shipped code, as a compact list. */}
-      <section className="group shipped-phone" aria-label="Shipped code at">
-        <h2 className="group-title">Shipped code at</h2>
-        <ul className="card list">
-          {shippedEverywhere.map((e) => (
-            <li key={e.org}>
-              <Go to={e.to} go={go} className="sp-row">
-                {e.img ? <img src={e.img} alt="" /> : <span className="os-tile" aria-hidden="true">{e.org[0]}</span>}
-                <span className="sp-name">{e.org}</span>
-                <span className="sp-count">{e.count} {e.count === 1 ? "PR" : "PRs"}</span>
-              </Go>
-            </li>
-          ))}
-        </ul>
-      </section>
-    </div>
+      </div>
+    </>
   );
 }
 
@@ -362,19 +381,18 @@ function Chapter({ h }) {
   );
 }
 
-// Logo, name, role and dates: the company pane's header, and the job cards on the phone Overview.
-// Inside a button (the Overview cards) it must use phrasing elements, so pass Name="span".
-function CompanyId({ c, Name = "h1" }) {
+// Logo, name, role and dates: the company pane's header.
+function CompanyId({ c }) {
   return (
     <>
       <img className="co-logo" src={c.logo} alt="" />
       <span className="co-id">
-        <Name className="co-name">
+        <h1 className="co-name">
           {c.name}
           {c.yc && (
             <span className="yc"><img src={yc} alt="" />YC S26</span>
           )}
-        </Name>
+        </h1>
         <span className="co-role">{c.title}</span>
         <span className="co-meta">{c.when}<span className="co-where"> · {c.where}</span></span>
       </span>
