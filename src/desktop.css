@@ -294,7 +294,7 @@ body:has(.desktop) { overflow: hidden; background: #888; }
 .site-search:hover kbd { color: var(--label); }
 
 .site-main { width: min(760px, calc(100% - 48px)); margin: 0 auto; padding: 56px 0 96px; }
-.site-home { width: min(960px, calc(100% - 48px)); }
+.site-home { width: min(1100px, calc(100% - 48px)); }
 .site .ph { padding: 0; font-size: 18px; line-height: 1.65; }
 .site .ph > p { margin-bottom: 16px; }
 .site .ph-photo { width: 92px; height: 92px; margin: 0 0 28px; box-shadow: 0 10px 30px rgba(0, 0, 0, .25); }
@@ -305,10 +305,9 @@ body:has(.desktop) { overflow: hidden; background: #888; }
 .site .ph-foot a { font-size: 18px; transition: color .15s; }
 .site .ph-foot a:hover span { color: var(--secondary); }
 
-/* Text sits in a 640px column; Featured uses the full 960px so the desktop cards keep their layout. */
+/* Text sits in a 640px column; the Work feed uses the full width. */
 .site .ph { display: grid; grid-template-columns: 1fr min(640px, 100%) 1fr; }
 .site .ph > * { grid-column: 2; min-width: 0; }
-.site .ph > .feat-section { grid-column: 1 / -1; }
 .site .feat-dots { display: none; }
 
 /* Logos lift a little under the pointer. */
@@ -330,7 +329,7 @@ body:has(.desktop) { overflow: hidden; background: #888; }
 
 /* Work feed (Site only): big looping clips, one per row, each with a two-line caption. */
 .site .ph > .feed { grid-column: 1 / -1; }
-.feed { display: flex; flex-direction: column; gap: 56px; width: min(1100px, calc(100vw - 48px)); margin: 18px auto 0; padding: 0; list-style: none; }
+.feed { display: flex; flex-direction: column; gap: 56px; width: 100%; margin: 18px 0 0; padding: 0; list-style: none; }
 .feed-item { display: grid; color: inherit; text-decoration: none; }
 .feed-title { font-size: 16px; font-weight: 550; line-height: 20px; color: var(--label); }
 .feed-by { margin: 3px 0 20px; font-size: 15px; line-height: 18px; color: var(--tertiary); }
