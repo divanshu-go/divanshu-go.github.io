@@ -227,21 +227,18 @@ function PhoneHome({ go }) {
       <img className="ph-photo" src={portrait} width="459" height="459" alt="Divanshu Grover" />
       <p>
         I'm Divanshu, a self-taught <Tag img={ferris} rust>Rust</Tag> engineer in{" "}
-        <Tag img={indiaFlag} flag>Jaipur, India</Tag>. I work remotely.
+        <Tag img={indiaFlag} flag>Jaipur, India</Tag>, working remotely.
       </p>
       <p>
-        Most recently I was a software engineer at <Tag img={screenpipe}>screenpipe</Tag> during
-        its <Tag img={yc}>YC S26</Tag> batch. I worked on the Rust capture engine behind the macOS app,
-        the chat that hosts coding agents, and the release pipeline that ships it to{" "}
+        Most recently I was at <Tag img={screenpipe}>screenpipe</Tag> during its <Tag img={yc}>YC S26</Tag> batch,
+        working on the Rust capture engine, the coding agent chat and the releases for{" "}
         <Tag mask={appleIcon}>macOS</Tag>, <Tag img={windowsIcon}>Windows</Tag> and <Tag mask={linuxIcon}>Linux</Tag>.
       </p>
       <svg className="ph-tilde" viewBox="0 0 40 10" aria-hidden="true"><path d="M2 6c6-6 12-6 18 0s12 6 18 0" /></svg>
       <p>
-        I started as an open-source contributor to screenpipe in late 2024 and earned $4,617
-        from 56 <Tag img={algora}>Algora</Tag> bounties. That work led to a job at{" "}
-        <Tag img={mediar}>Mediar</Tag> building Terminator, and then to the screenpipe team.{" "}
-        <Tag img={louis} round>Louis Beaumont</Tag> sponsored my screenpipe and Mediar work through{" "}
-        <Tag img={sponsors}>GitHub Sponsors</Tag>, $10,050 in total.
+        I started with 56 <Tag img={algora}>Algora</Tag> bounties on screenpipe ($4,617), which led to{" "}
+        <Tag img={mediar}>Mediar</Tag> and then the screenpipe team. <Tag img={louis} round>Louis Beaumont</Tag>{" "}
+        backed my work with $10,050 through <Tag img={sponsors}>GitHub Sponsors</Tag>.
       </p>
 
       <h2 className="ph-label">Experience</h2>
