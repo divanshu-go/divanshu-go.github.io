@@ -196,7 +196,7 @@ body:has(.desktop) { overflow: hidden; background: #888; }
 .co-name { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 0; font: 500 30px/1.1 var(--serif); }
 .co-role, .co-meta { margin-top: 2px; font-size: 13px; font-weight: 500; }
 .co-meta { font-weight: 400; color: var(--secondary); }
-.ov-jobs { display: none; }
+.ov-jobs, .ov-rec, .shipped-phone { display: none; }
 .yc { display: inline-flex; align-items: center; gap: 5px; padding: 2px 8px 2px 4px; border-radius: 999px; background: rgba(255, 102, 0, .12); color: #e05a00; font: 600 11px/1.6 var(--sys); }
 .yc img { width: 15px; height: 15px; border-radius: 4px; }
 .co-count { text-align: right; font-size: 11px; color: var(--secondary); }
@@ -311,7 +311,14 @@ body:has(.desktop) { overflow: hidden; background: #888; }
   /* Phone Overview: the two jobs as cards instead of the "Shipped code at" grid. */
   .ov-jobs { display: grid; gap: 10px; margin-top: 22px; }
   .ov-jobs .co-head { width: 100%; border: .5px solid var(--separator); text-align: left; color: inherit; cursor: pointer; }
-  .shipped { display: none; }
+  .shipped-desktop, .side-item.phone-hidden { display: none; }
+  .shipped-phone { display: block; }
+  .shipped-phone .os-tile { width: 54px; height: 54px; border-radius: 22.5%; font-size: 20px; }
+  .ov-rec { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
+  .ov-rec-card { display: grid; gap: 4px; padding: 14px 16px; color: inherit; text-decoration: none; }
+  .ov-rec-card img { width: 34px; height: 34px; border-radius: 9px; margin-bottom: 4px; }
+  .ov-rec-card .rec-amount { margin: 0; font-size: 28px; }
+  .ov-rec-label { font-size: 12px; font-weight: 500; color: var(--secondary); }
   /* Less text on phones: keep titles, numbers and links; drop the longer prose. */
   .co-intro, .chapter-lede, .story-prose, .featured .feat-body p, .os-row p, .rec-card p:last-child { display: none; }
   .story { gap: 0; }

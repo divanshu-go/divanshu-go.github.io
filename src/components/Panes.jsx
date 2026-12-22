@@ -27,6 +27,10 @@ import cidre from "../assets/org-yury.png";
 import keygate from "../assets/org-tabloy.png";
 import { elsewhere, elsewhereCount, fmtMonth, itemsOf, prCount, workGroupsFor } from "../data";
 
+// Stars on each project's most-starred GitHub repo (Dec 2026), for ordering the phone grid.
+const STARS = { Kubernetes: 127800, Tauri: 113900, Nushell: 41300, "Space and Time": 5400, tscircuit: 3200, xcap: 2793, Keygate: 304, cidre: 227, Caravan: 93, "CX Linux": 86 };
+const ELSEWHERE_BY_STARS = [...elsewhere].sort((a, b) => (STARS[b.org] ?? 0) - (STARS[a.org] ?? 0));
+
 const LOGOS = {
   nushell, spaceandtimefdn: spaceAndTime, tscircuit,
   "org-tauri-apps": tauri, "org-kubernetes": kubernetes, "org-cxlinux-ai": cxlinux,
@@ -240,7 +244,33 @@ export function Overview({ go, slot }) {
           </button>
         ))}
       </section>
-      <section className="shipped" aria-label="Shipped code at">
+      <section className="ov-rec" aria-label="Open-source recognition">
+        <a className="card ov-rec-card" href="https://algora.io/divanshu-go" target="_blank" rel="noreferrer">
+          <img src={algora} alt="" />
+          <span className="rec-amount">{money(ALGORA.amount)}</span>
+          <span className="ov-rec-label">Algora bounties ↗</span>
+        </a>
+        <a className="card ov-rec-card" href="https://github.com/sponsors/divanshu-go" target="_blank" rel="noreferrer">
+          <img src={sponsors} alt="" />
+          <span className="rec-amount">{money(SPONSORS.amount)}</span>
+          <span className="ov-rec-label">GitHub Sponsors ↗</span>
+        </a>
+      </section>
+      {/* Phones: every other project as an icon grid; this replaces the Elsewhere tab there. */}
+      <section className="shipped shipped-phone" aria-label="Shipped code at">
+        <h2 className="group-title">Shipped code at</h2>
+        <ul>
+          {ELSEWHERE_BY_STARS.map((e) => (
+            <li key={e.repo}>
+              <a className="shipped-item" href={e.url} target="_blank" rel="noreferrer">
+                {e.logo ? <img src={LOGOS[e.logo]} alt="" /> : <span className="os-tile" aria-hidden="true">{e.org[0]}</span>}
+                {e.org}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+      <section className="shipped shipped-desktop" aria-label="Shipped code at">
         <h2 className="group-title">Shipped code at</h2>
         <ul>
           {SHIPPED_AT.map(([name, logo, to]) => (

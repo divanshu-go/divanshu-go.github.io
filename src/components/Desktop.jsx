@@ -29,7 +29,7 @@ export const PANES = [
   { path: "/screenpipe", label: "screenpipe", short: "Screen", section: "Experience", img: screenpipe },
   { path: "/mediar", label: "Mediar", section: "Experience", img: mediar },
   { path: "/recognition", label: "Recognition", short: "Funding", section: "Open source", img: algora },
-    { path: "/open-source", label: "Elsewhere", short: "OSS", section: "Open source", icon: <Icon d={ICONS.branch} /> },
+    { path: "/open-source", label: "Elsewhere", short: "OSS", section: "Open source", icon: <Icon d={ICONS.branch} />, phoneHidden: true },
 ];
 const TITLES = {
   "/": "Divanshu Grover",
@@ -187,7 +187,7 @@ export default function Desktop() {
                 <button
                   key={p.path}
                   type="button"
-                  className={`side-item${path === p.path ? " on" : ""}`}
+                  className={`side-item${path === p.path ? " on" : ""}${p.phoneHidden ? " phone-hidden" : ""}`}
                   onClick={() => go(p.path)}
                   aria-current={path === p.path ? "page" : undefined}
                 >
