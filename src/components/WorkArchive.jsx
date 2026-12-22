@@ -3,6 +3,7 @@ import { createPortal } from "react-dom";
 import { fmtMonth as fmt, work } from "../data";
 import screenpipeLogo from "../assets/screenpipe.png";
 import mediarLogo from "../assets/mediar.svg";
+import ChapterArt from "./ChapterArt";
 
 const ROLES = [
   ["all", "All", null],
@@ -14,16 +15,16 @@ const SORTS = [
   ["date", "Newest first"],
 ];
 
-// The archive's 15 fine-grained areas, grouped into 8 chapters. Order: largest first,
+// The archive's 15 fine-grained areas, grouped into 8 chapters, each with an illustrated cover (ChapterArt). Order: largest first,
 // and the first four take the wide tiles on desktop.
 const CHAPTERS = [
-  { key: "os", title: "Three operating systems", sub: "macOS, Windows and Linux", hue: 222, areas: ["Platform: macOS", "Platform: Windows", "Platform: Linux"] },
-  { key: "shipping", title: "Shipping", sub: "Releases, CI and docs", hue: 18, areas: ["Build, CI and releases", "Docs and DX"] },
-  { key: "app", title: "The desktop app", sub: "Interface and everyday polish", hue: 268, areas: ["Desktop app and UI"] },
+  { key: "os", title: "Three operating systems", sub: "macOS, Windows and Linux", hue: 215, areas: ["Platform: macOS", "Platform: Windows", "Platform: Linux"] },
+  { key: "shipping", title: "Shipping", sub: "Releases, CI and docs", hue: 22, areas: ["Build, CI and releases", "Docs and DX"] },
+  { key: "app", title: "The desktop app", sub: "Interface and everyday polish", hue: 265, areas: ["Desktop app and UI"] },
   { key: "audio", title: "Audio", sub: "Recording and audio devices", hue: 330, areas: ["Audio"] },
-  { key: "terminator", title: "Terminator", sub: "The automation engine and its SDKs", hue: 190, areas: ["Automation engine", "Bindings and SDKs"] },
-  { key: "hardening", title: "Hardening", sub: "Security, tests and performance", hue: 150, areas: ["Security and auth", "Testing", "Performance", "Other"] },
-  { key: "agents", title: "AI agents", sub: "Chat and coding agents", hue: 42, areas: ["AI agents and chat"] },
+  { key: "terminator", title: "Terminator", sub: "The automation engine and its SDKs", hue: 188, areas: ["Automation engine", "Bindings and SDKs"] },
+  { key: "hardening", title: "Hardening", sub: "Security, tests and performance", hue: 152, areas: ["Security and auth", "Testing", "Performance", "Other"] },
+  { key: "agents", title: "AI agents", sub: "Chat and coding agents", hue: 38, areas: ["AI agents and chat"] },
   { key: "capture", title: "Seeing the screen", sub: "Screen capture and OCR", hue: 245, areas: ["Capture and OCR"] },
 ].map((c) => ({ ...c, items: work.filter((w) => c.areas.includes(w.area)) }));
 
@@ -39,42 +40,6 @@ const roleFromUrl = () => {
   const org = new URLSearchParams(window.location.search).get("org");
   return ROLES.some(([key]) => key === org) ? org : "all";
 };
-
-// Generative cover: one dot per piece of work in the chapter, oldest at the centre of a
-// sunflower spiral. Warm dots are screenpipe, cyan dots Mediar; bigger dots are bigger work.
-function Cover({ chapter }) {
-  const { key, hue, items } = chapter;
-  const list = [...items].sort((a, b) => a.date.localeCompare(b.date));
-  const spread = 96 / Math.sqrt(list.length);
-  const size = Math.min(1.6, Math.sqrt(40 / list.length));
-  const dots = list.map((w, i) => {
-    const a = i * 2.39996;
-    const r = spread * Math.sqrt(i + 0.6);
-    return { x: 200 + Math.cos(a) * r * 1.55, y: 120 + Math.sin(a) * r, r: (1.6 + w.weight * 1.5) * size, mediar: w.role === "mediar" };
-  });
-  return (
-    <svg className="ch-cover" viewBox="0 0 400 240" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-      <defs>
-        <linearGradient id={`bg-${key}`} x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor={`hsl(${hue} 55% 20%)`} />
-          <stop offset="1" stopColor={`hsl(${hue + 40} 60% 7%)`} />
-        </linearGradient>
-        <radialGradient id={`glow-${key}`}>
-          <stop offset="0" stopColor={`hsl(${hue} 90% 62% / .55)`} />
-          <stop offset="1" stopColor={`hsl(${hue} 90% 62% / 0)`} />
-        </radialGradient>
-        <filter id={`blur-${key}`} x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3.5" /></filter>
-      </defs>
-      <rect width="400" height="240" fill={`url(#bg-${key})`} />
-      <ellipse cx="200" cy="120" rx="190" ry="120" fill={`url(#glow-${key})`} />
-      <polyline points={dots.map((d) => `${d.x.toFixed(1)},${d.y.toFixed(1)}`).join(" ")} fill="none" stroke="#fff" strokeOpacity=".09" strokeWidth=".8" />
-      <g filter={`url(#blur-${key})`} opacity=".85">
-        {dots.map((d, i) => <circle key={i} cx={d.x} cy={d.y} r={d.r * 1.8} className={d.mediar ? "dot-m" : "dot-s"} />)}
-      </g>
-      {dots.map((d, i) => <circle key={i} cx={d.x} cy={d.y} r={d.r} className={d.mediar ? "dot-m" : "dot-s"} />)}
-    </svg>
-  );
-}
 
 // The archive as a pane: eight illustrated chapters; a chapter opens to its highlights and
 // the rest of its work. Searching, or arriving from a company pane (?org=), shows a flat list.
@@ -117,7 +82,7 @@ export default function WorkArchive({ slot }) {
         {bar}
         <button type="button" className="ch-back" onClick={() => open("")}>‹ All chapters</button>
         <header className="ch-hero card">
-          <Cover chapter={chapter} />
+          <ChapterArt chapter={chapter} />
           <div className="ch-hero-text">
             <h2>{chapter.title}</h2>
             <p>{chapter.sub} · {tally(chapter.items)}</p>
@@ -169,15 +134,11 @@ export default function WorkArchive({ slot }) {
         Every PR I merged at screenpipe and Mediar, plus the commits I pushed directly: {work.length} pieces of
         work in eight chapters.
       </p>
-      <p className="ch-legend">
-        Each cover is drawn from its chapter: one dot per piece of work, <i className="dot-s" /> screenpipe,{" "}
-        <i className="dot-m" /> Mediar, bigger dots for bigger changes.
-      </p>
       <ul className="chapters">
         {CHAPTERS.map((c, i) => (
           <li key={c.key} className={i < 4 ? "ch-wide" : ""}>
             <button type="button" className="ch card" onClick={() => open(c.key)}>
-              <Cover chapter={c} />
+              <ChapterArt chapter={c} />
               <span className="ch-body">
                 <span className="ch-title">{c.title}</span>
                 <span className="ch-sub">{c.sub}</span>
