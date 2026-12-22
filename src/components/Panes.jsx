@@ -174,17 +174,17 @@ const FEED = [
     text: "Native window vibrancy gives screenpipe's sidebar the frosted-glass look of a Mac app. It picks up the colour of whatever wallpaper is behind it and follows light, dark and automatic appearance.",
   },
   {
-    title: "Coding agents inside screenpipe", by: "screenpipe ∙ 2026", org: "screenpipe", logo: screenpipe, img: featAgents, ratio: "1200 / 756",
+    title: "Coding agents inside screenpipe", by: "screenpipe ∙ 2026", org: "screenpipe", logo: screenpipe, video: "agents", ratio: "4 / 3",
     url: "https://github.com/screenpipe/screenpipe/pull/5921",
     text: "Claude Code, Codex, Cursor and Copilot running in screenpipe chat over the Agent Client Protocol, streaming live output with the user's screen and audio as context.",
   },
   {
-    title: "Live monitor previews in the menu bar", by: "screenpipe ∙ 2026", org: "screenpipe", logo: screenpipe, img: featTray, ratio: "1126 / 1062",
+    title: "Live monitor previews in the menu bar", by: "screenpipe ∙ 2026", org: "screenpipe", logo: screenpipe, video: "tray", ratio: "1200 / 1086",
     url: "https://github.com/screenpipe/screenpipe/pull/4950",
     text: "Each display in screenpipe's macOS menu shows a live thumbnail of what is being recorded, with a per-monitor pause right next to it.",
   },
   {
-    title: "Terminator on Linux", by: "Mediar ∙ 2025", org: "Mediar", logo: mediar, img: featTerminator, ratio: "1057 / 406",
+    title: "Terminator on Linux", by: "Mediar ∙ 2025", org: "Mediar", logo: mediar, video: "terminator", ratio: "16 / 9",
     url: "https://github.com/mediar-ai/terminator/pull/69",
     text: "The Rust automation engine running on a Linux desktop and driven from the Node.js and Python SDKs I wrote, listing every running app.",
   },
