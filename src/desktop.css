@@ -160,6 +160,7 @@ body:has(.desktop) { overflow: hidden; background: #888; }
 /* Overview */
 .ov-hero { display: grid; grid-template-columns: 148px 1fr; gap: 28px; align-items: center; }
 .ov-photo { width: 148px; height: 148px; border-radius: 34px; object-fit: cover; box-shadow: 0 14px 34px rgba(0, 0, 0, .22), 0 0 0 .5px rgba(0, 0, 0, .15); }
+.ov-name { display: none; }
 .ov-kicker { margin: 0; font-size: 13px; color: var(--secondary); }
 .ov h1 { margin: 6px 0 10px; font: 500 clamp(34px, 4.6vw, 52px)/1.02 var(--serif); letter-spacing: -.02em; text-wrap: balance; }
 .ov-lede { margin: 0; font-size: 15px; color: var(--secondary); max-width: 60ch; }
@@ -281,10 +282,24 @@ body:has(.desktop) { overflow: hidden; background: #888; }
   .toolbar .traffic, .toolbar .tb-btn { display: none; }
   .dock { display: none; }
   .pane { padding: 20px 16px 110px; }
-  .ov-hero { grid-template-columns: 1fr; gap: 16px; }
-  .ov-photo { width: 96px; height: 96px; border-radius: 24px; }
-  .stats { grid-template-columns: 1fr 1fr; }
+  /* Phone hero: a contact-card row (photo beside name), then the headline and a one-line intro. */
+  .ov-hero { grid-template-columns: 60px 1fr; gap: 0 14px; align-items: center; }
+  .ov-hero > div { display: contents; }
+  .ov-photo { grid-row: 1 / 3; width: 60px; height: 60px; border-radius: 15px; }
+  .ov-name { display: block; align-self: end; margin: 0; font: 600 17px/1.2 var(--sys); color: var(--label); }
+  .ov-kicker { align-self: start; font-size: 13px; }
+  .ov h1 { grid-column: 1 / -1; margin: 20px 0 8px; font-size: 32px; line-height: 1.05; }
+  .ov-lede { grid-column: 1 / -1; font-size: 15px; line-height: 1.45; }
+  .ov-lede-long { display: none; }
+  /* Stats as one compact strip with hairline dividers instead of four large cards. */
+  .stats { grid-template-columns: repeat(4, 1fr); gap: 0; margin-top: 22px; border: .5px solid var(--separator); border-radius: 14px; background: var(--card); overflow: hidden; }
   .stats li:nth-child(5) { display: none; }
+  .stats li + li { border-left: .5px solid var(--separator); }
+  .stats button { padding: 12px 6px 10px; border: 0; border-radius: 0; background: none; align-items: center; text-align: center; gap: 3px; }
+  .stats button:hover { transform: none; box-shadow: none; }
+  .stat-value { font-size: 22px; }
+  .stat-label { justify-content: center; font-size: 10.5px; line-height: 1.2; white-space: normal; }
+  .stat-go { display: none; }
   .story, .rec-grid { grid-template-columns: 1fr; }
   .co-head { grid-template-columns: auto 1fr; }
   .co-count { display: none; }

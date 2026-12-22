@@ -207,11 +207,15 @@ export function Overview({ go, slot }) {
       <header className="ov-hero">
         <img className="ov-photo" src={portrait} width="459" height="459" alt="Divanshu Grover" />
         <div>
+          <p className="ov-name">Divanshu Grover</p>
           <p className="ov-kicker">Software engineer · Jaipur, India</p>
           <h1>I build the Rust underneath desktop apps.</h1>
           <p className="ov-lede">
-            Screen and audio capture, desktop automation, coding agents and the releases that ship
-            them to macOS, Windows and Linux. Most recently at{" "}
+            <span className="ov-lede-long">
+              Screen and audio capture, desktop automation, coding agents and the releases that ship
+              them to macOS, Windows and Linux.{" "}
+            </span>
+            Most recently at{" "}
             <button type="button" className="inline-link" onClick={() => go("/screenpipe")}>screenpipe</button>{" "}
             <span className="nowrap">(YC S26)</span>, before that at{" "}
             <button type="button" className="inline-link" onClick={() => go("/mediar")}>Mediar</button>.
