@@ -191,9 +191,9 @@ function CountUp({ value, format = (n) => n }) {
 
 // A word with its logo in front, for the phone intro. `mask` tints a one-colour icon with the
 // text colour (so it works in dark mode); `rust` gives the word Rust's crab orange.
-function Tag({ img, mask, rust = false, flag = false, children }) {
+function Tag({ img, mask, rust = false, flag = false, round = false, children }) {
   return (
-    <span className={`tag${rust ? " tag-rust" : ""}${flag ? " tag-flag" : ""}`}>
+    <span className={`tag${rust ? " tag-rust" : ""}${flag ? " tag-flag" : ""}${round ? " tag-round" : ""}`}>
       {img && <img src={img} alt="" />}
       {mask && <span className="tag-mask" style={{ "--icon": `url("${mask}")` }} aria-hidden="true" />}
       {children}
@@ -226,19 +226,30 @@ function PhoneHome({ go }) {
   return (
     <div className="ph">
       <img className="ph-photo" src={portrait} width="459" height="459" alt="Divanshu Grover" />
-      <p>I'm Divanshu, a self-taught <Tag img={ferris} rust>Rust</Tag> engineer in <Tag img={indiaFlag} flag>Jaipur, India</Tag>.</p>
+      <p>
+        I'm Divanshu, a self-taught <Tag img={ferris} rust>Rust</Tag> engineer in{" "}
+        <Tag img={indiaFlag} flag>Jaipur, India</Tag>. I work remotely.
+      </p>
       <p>
         Most recently I was a software engineer at <Tag img={screenpipe}>screenpipe</Tag> during
-        its <Tag img={yc}>YC S26</Tag> batch, working on screen and audio capture, coding agents and the
-        releases for <Tag mask={appleIcon}>macOS</Tag>, <Tag img={windowsIcon}>Windows</Tag> and{" "}
-        <Tag mask={linuxIcon}>Linux</Tag>.
+        its <Tag img={yc}>YC S26</Tag> batch. I worked on the Rust capture engine behind the macOS app,
+        the chat that hosts coding agents, and the release pipeline that ships it to{" "}
+        <Tag mask={appleIcon}>macOS</Tag>, <Tag img={windowsIcon}>Windows</Tag> and <Tag mask={linuxIcon}>Linux</Tag>.
       </p>
       <svg className="ph-tilde" viewBox="0 0 40 10" aria-hidden="true"><path d="M2 6c6-6 12-6 18 0s12 6 18 0" /></svg>
       <p>
-        I learned by shipping in public. Paid <Tag img={algora}>bounties</Tag> on screenpipe led to a job
-        at <Tag img={mediar}>Mediar</Tag> building Terminator, and then to the screenpipe team. I'm looking
-        for my next one.
+        I started as an open-source contributor to screenpipe in late 2024 and earned $4,617
+        from 56 <Tag img={algora}>Algora</Tag> bounties. That work led to a job at{" "}
+        <Tag img={mediar}>Mediar</Tag> building Terminator, and then to the screenpipe team.{" "}
+        <Tag img={louis} round>Louis Beaumont</Tag> backed my screenpipe and Mediar work with 16{" "}
+        <Tag img={sponsors}>GitHub Sponsors</Tag> sponsorships, $10,050 in total.
       </p>
+      <p>
+        I write Rust, TypeScript and Python. Most of it is audio pipelines, desktop UI automation,{" "}
+        <Tag img={tauri}>Tauri</Tag> apps, MCP servers, and PyO3 and Node bindings. I also do release
+        engineering: cross-platform CI/CD, code signing, Windows ARM64 builds, and npm and Python packaging.
+      </p>
+      <p>I'm looking for my next role.</p>
 
       <h2 className="ph-label">Experience</h2>
       <ul className="ph-list">

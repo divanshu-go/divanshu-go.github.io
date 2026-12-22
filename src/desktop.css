@@ -114,7 +114,7 @@ body:has(.desktop) { overflow: hidden; background: #888; }
 .tag { white-space: nowrap; font-weight: 500; }
 .tag img, .tag-mask { display: inline-block; width: 1.05em; height: 1.05em; margin-right: .28em; vertical-align: -.17em; border-radius: 22%; object-fit: contain; }
 .tag-mask { background: currentColor; -webkit-mask: var(--icon) center / contain no-repeat; mask: var(--icon) center / contain no-repeat; border-radius: 0; }
-.tag-rust { color: #f74c00; }
+.tag-round img { border-radius: 50%; }
 .tag-flag img { width: 1.3em; height: .87em; vertical-align: -.05em; border-radius: 2px; box-shadow: 0 0 0 .5px rgba(127, 127, 127, .5); }
 .tag-rust img { width: 1.5em; margin-right: .2em; vertical-align: -.28em; border-radius: 0; }
 .sf { width: 18px; height: 18px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
@@ -290,7 +290,7 @@ body:has(.desktop) { overflow: hidden; background: #888; }
   /* Phone home (PhoneHome) replaces the desktop Overview. */
   .ov { display: none; }
   .ph { display: block; padding: 8px 4px 0; font: 16px/1.6 var(--sys); color: var(--label); }
-  .ph > p { margin: 0 0 2px; }
+  .ph > p { margin: 0 0 12px; }
   .ph-photo { display: block; width: 68px; height: 68px; margin: 6px 0 22px; border-radius: 50%; object-fit: cover; }
   .ph-tilde { display: block; width: 26px; height: 8px; margin: 16px auto; fill: none; stroke: #f74c00; opacity: .7; stroke-width: 2; stroke-linecap: round; }
   .ph-foot { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; margin: 4px 0 8px; }
