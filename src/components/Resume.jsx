@@ -15,6 +15,14 @@ import "../App.css";
 // ?photo=0 renders the photo-free version used for the ATS PDF.
 const showPhoto = new URLSearchParams(window.location.search).get("photo") !== "0";
 
+function Icon({ d }) {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+      <path d={d} />
+    </svg>
+  );
+}
+
 export default function Resume() {
   const bullets = (role) =>
     highlightsFor(role).map((h) => <li key={h.ids[0]}>{h.bullet}</li>);
@@ -102,10 +110,10 @@ export default function Resume() {
       </section>
 
       <footer>
-        <a href={import.meta.env.BASE_URL}>← Portfolio</a>
+        <a href={import.meta.env.BASE_URL}><Icon d="M15 18l-6-6 6-6" />Portfolio</a>
         <span className="footer-gap" />
-        <a href={import.meta.env.BASE_URL + "Divanshu-Grover-Resume.pdf"} download>Download PDF</a>
-        <a href={import.meta.env.BASE_URL + "Divanshu-Grover-Resume-No-Photo.pdf"} download>PDF without photo</a>
+        <a href={import.meta.env.BASE_URL + "Divanshu-Grover-Resume.pdf"} download><Icon d="M12 4v11m-5-5 5 5 5-5M5 20h14" />Download PDF</a>
+        <a href={import.meta.env.BASE_URL + "Divanshu-Grover-Resume-No-Photo.pdf"} download><Icon d="M12 4v11m-5-5 5 5 5-5M5 20h14" />PDF without photo</a>
       </footer>
     </main>
   );
