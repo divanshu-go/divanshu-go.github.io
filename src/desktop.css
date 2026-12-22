@@ -333,6 +333,7 @@ body:has(.desktop) { overflow: hidden; background: #888; }
 .feed .feat { cursor: zoom-in; }
 .feed .feat-shot .feed-media { width: 100%; height: 100%; object-fit: cover; object-position: top left; }
 .feed .feat-shot video.feed-media { object-position: top center; }
+.feed .feat-wide .feat-shot { aspect-ratio: 4 / 3; }
 .feed-title { margin: 0; font-size: 16px; font-weight: 550; line-height: 20px; color: var(--label); }
 .feed-by { margin: 3px 0 20px; font-size: 15px; line-height: 18px; color: var(--tertiary); }
 .feed-frame { display: block; overflow: hidden; background: #000; }
