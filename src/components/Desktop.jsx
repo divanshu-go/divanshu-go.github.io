@@ -33,7 +33,8 @@ export const PANES = [
   { path: "/mediar", label: "Mediar", section: "Experience", img: mediar },
   { path: "/work", label: "All work", short: "Archive", section: "Experience", icon: <Icon d={ICONS.archive} />, badge: work.length },
   { path: "/recognition", label: "Recognition", short: "Funding", section: "Open source", img: algora },
-  { path: "/open-source", label: "Elsewhere", short: "OSS", section: "Open source", icon: <Icon d={ICONS.branch} /> },
+  // On phones this pane shares the Archive tab; a switcher at the top of both panes moves between them.
+  { path: "/open-source", label: "Elsewhere", short: "OSS", section: "Open source", icon: <Icon d={ICONS.branch} />, phoneTab: "/work" },
 ];
 const TITLES = {
   "/": "Divanshu Grover",
@@ -43,6 +44,10 @@ const TITLES = {
   "/recognition": "Recognition",
   "/open-source": "Open source elsewhere",
 };
+
+// Panes folded into another tab on phones: pane path -> tab path, and the panes sharing that tab.
+const PHONE_TAB = Object.fromEntries(PANES.filter((p) => p.phoneTab).map((p) => [p.path, p.phoneTab]));
+const PHONE_GROUP = PANES.filter((p) => Object.values(PHONE_TAB).includes(p.path) || PHONE_TAB[p.path]).map((p) => p.path);
 
 const currentPath = () => {
   if (window.location.hash === "#/work") return "/work";
@@ -196,7 +201,7 @@ export default function Desktop() {
                 <button
                   key={p.path}
                   type="button"
-                  className={`side-item${path === p.path ? " on" : ""}`}
+                  className={`side-item${path === p.path ? " on" : ""}${p.phoneTab ? " phone-hidden" : ""}${PHONE_TAB[path] === p.path ? " phone-on" : ""}`}
                   onClick={() => go(p.path)}
                   aria-current={path === p.path ? "page" : undefined}
                 >
@@ -231,6 +236,15 @@ export default function Desktop() {
             <div className="tb-actions" ref={setSlot} />
           </div>
           <div className="pane" key={path}>
+            {PHONE_GROUP.includes(path) && (
+              <div className="segmented phone-switch" role="tablist" aria-label="Work">
+                {PHONE_GROUP.map((to) => (
+                  <button key={to} type="button" role="tab" aria-selected={path === to} className={path === to ? "on" : ""} onClick={() => go(to)}>
+                    {PANES.find((p) => p.path === to).label}
+                  </button>
+                ))}
+              </div>
+            )}
             {pane}
           </div>
         </main>

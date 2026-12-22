@@ -327,8 +327,11 @@ body:has(.desktop) { overflow: hidden; background: #888; }
   .side-label { display: none; }
   .side-short { display: block; }
   .side-item span { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .side-item.on { background: var(--selected); color: var(--accent); }
-  .side-item.on .sf { color: var(--accent); }
+  .side-item.on, .side-item.phone-on { background: var(--selected); color: var(--accent); }
+  .side-item.on .sf, .side-item.phone-on .sf { color: var(--accent); }
+  .side-item.phone-hidden { display: none; }
+  .pane > .phone-switch { display: flex; margin: 0 0 16px; }
+  .phone-switch button { flex: 1; }
   .toolbar .traffic, .toolbar .tb-btn { display: none; }
   .dock { display: none; }
   .pane { padding: 20px 16px 110px; }
@@ -407,7 +410,7 @@ body:has(.desktop) { overflow: hidden; background: #888; }
 .spot-kind { display: block; font-size: 11px; color: var(--secondary); }
 .spot-empty { margin: 0; padding: 18px; border-top: .5px solid var(--separator); color: var(--secondary); font-size: 13px; }
 @media (max-width: 900px) { .featured { grid-template-columns: 1fr; } .featured > li, .featured > li.feat-wide { grid-column: auto; } }
-.feat-dots { display: none; }
+.feat-dots, .phone-switch { display: none; }
 /* Phones: one swipeable row; the next card peeks in from the right. */
 @media (max-width: 760px) {
   .featured {
