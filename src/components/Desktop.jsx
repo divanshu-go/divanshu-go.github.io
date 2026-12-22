@@ -218,6 +218,12 @@ export default function Desktop() {
             <button type="button" className="tb-btn" onClick={() => window.history.back()} aria-label="Back">
               <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m12 4.5-5.5 5.5 5.5 5.5" /></svg>
             </button>
+            {/* Phones have no sidebar or tab bar: every other page leads back to the Overview. */}
+            {path !== "/" && (
+              <button type="button" className="tb-btn tb-home" onClick={() => go("/")} aria-label="Back to Overview">
+                <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m12 4.5-5.5 5.5 5.5 5.5" /></svg>
+              </button>
+            )}
             <h1 className="tb-title">{TITLES[path]}</h1>
             <div className="tb-actions" ref={setSlot} />
           </div>

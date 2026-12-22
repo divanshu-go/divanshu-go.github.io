@@ -109,7 +109,7 @@ body:has(.desktop) { overflow: hidden; background: #888; }
 .side-badge { margin-left: auto; font-size: 11px; color: var(--secondary); font-variant-numeric: tabular-nums; }
 .side-item.on .side-badge { color: rgba(255, 255, 255, .8); }
 .side-resume { margin-top: auto; }
-.side-short { display: none; }
+.side-short, .toolbar .tb-home { display: none; }
 .sf { width: 18px; height: 18px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
 
 /* Content column with a glass toolbar floating over scrolling content. */
@@ -283,8 +283,10 @@ body:has(.desktop) { overflow: hidden; background: #888; }
   .side-item.on { background: var(--selected); color: var(--accent); }
   .side-item.on .sf { color: var(--accent); }
   .toolbar .traffic, .toolbar .tb-btn { display: none; }
+  .toolbar .tb-home { display: grid; }
+  .sidebar { display: none !important; }
   .dock { display: none; }
-  .pane { padding: 20px 16px 110px; }
+  .pane { padding: 20px 16px 40px; }
   /* Phone hero: a contact-card row (photo beside name), then the headline and a one-line intro. */
   .ov-hero { grid-template-columns: 60px 1fr; gap: 0 14px; align-items: center; }
   .ov-hero > div { display: contents; }
