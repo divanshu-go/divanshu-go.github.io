@@ -42,11 +42,6 @@ export default function Resume() {
         </div>
       </header>
 
-      <p className="summary">
-        I build the Rust underneath desktop apps. screenpipe merged 196 of my pull requests
-        and Mediar merged 76.
-      </p>
-
       <section>
         <h2>Experience</h2>
 

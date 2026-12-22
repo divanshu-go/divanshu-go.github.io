@@ -25,7 +25,6 @@ body { margin: 0; background: #e9e8e4; color: var(--body); font: 18px/1.45 var(-
 .resume address > * + *::before { content: "·"; margin: 0 .6em; color: var(--rule); background: none; }
 .resume address a { background-size: 0 0; }
 .resume address a:hover { color: var(--ink); }
-.summary { margin: 14px 0 0; font-size: 1em; }
 
 /* Sections */
 .resume section { margin-top: 20px; }
@@ -96,7 +95,6 @@ body { margin: 0; background: #e9e8e4; color: var(--body); font: 18px/1.45 var(-
   .resume h1 { font-size: 28pt; }
   .portrait { width: 64px; height: 64px; }
   .masthead { padding-bottom: 12px; }
-  .summary { margin-top: 10px; }
   .resume section { margin-top: 13px; }
   .resume h2 { margin-bottom: 7px; letter-spacing: .06em; font-size: .82em; }
   .job + .job { margin-top: 10px; }
