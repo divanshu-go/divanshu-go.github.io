@@ -329,12 +329,13 @@ body:has(.desktop) { overflow: hidden; background: #888; }
   .side-item span { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .side-item.on { background: var(--selected); color: var(--accent); }
   .side-item.on .sf { color: var(--accent); }
-  .toolbar .traffic, .toolbar .tb-btn:first-of-type { display: none; }
+  .toolbar .traffic, .toolbar .tb-btn { display: none; }
   .dock { display: none; }
   .pane { padding: 20px 16px 110px; }
   .ov-hero { grid-template-columns: 1fr; gap: 16px; }
   .ov-photo { width: 96px; height: 96px; border-radius: 24px; }
   .stats { grid-template-columns: 1fr 1fr; }
+  .stats li:nth-child(5) { display: none; }
   .story, .rec-grid { grid-template-columns: 1fr; }
   .co-head { grid-template-columns: auto 1fr; }
   .co-count { grid-column: 1 / -1; text-align: left; }
@@ -356,6 +357,13 @@ body:has(.desktop) { overflow: hidden; background: #888; }
 }
 .shipped-item:hover { transform: translateY(-1px); box-shadow: 0 6px 16px rgba(0, 0, 0, .1); }
 .shipped-item img { width: 22px; height: 22px; border-radius: 22.5%; object-fit: cover; }
+/* Phones: an app-icon grid instead of wrapping pills. */
+@media (max-width: 760px) {
+  .shipped ul { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px 4px; }
+  .shipped .shipped-item { flex-direction: column; gap: 7px; padding: 0; border: 0; background: none; font: 500 11.5px/1.2 var(--sys); text-align: center; }
+  .shipped-item:hover { transform: none; box-shadow: none; }
+  .shipped-item img { width: 54px; height: 54px; box-shadow: 0 2px 8px rgba(0, 0, 0, .14), 0 0 0 .5px var(--separator); }
+}
 
 /* Featured work */
 .featured { display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px; margin: 0; padding: 0; list-style: none; }
