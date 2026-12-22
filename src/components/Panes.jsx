@@ -7,6 +7,11 @@ import sponsors from "../assets/github-sponsors.png";
 import louis from "../assets/louis-beaumont.png";
 import mediar from "../assets/mediar.svg";
 import screenpipe from "../assets/screenpipe.png";
+import ferris from "../assets/ferris.svg";
+import indiaFlag from "../assets/flag-india.svg";
+import appleIcon from "../assets/icon-apple.svg";
+import windowsIcon from "../assets/icon-windows.svg";
+import linuxIcon from "../assets/icon-linux.svg";
 import yc from "../assets/yc.svg";
 import mailIcon from "../assets/mail.svg";
 import featAgents from "../assets/feat-agents.webp";
@@ -185,6 +190,18 @@ function CountUp({ value, format = (n) => n }) {
   return <span aria-label={format(value)}>{format(shown)}</span>;
 }
 
+// A word with its logo in front, for the phone intro. `mask` tints a one-colour icon with the
+// text colour (so it works in dark mode); `rust` gives the word Rust's crab orange.
+function Tag({ img, mask, rust = false, flag = false, children }) {
+  return (
+    <span className={`tag${rust ? " tag-rust" : ""}${flag ? " tag-flag" : ""}`}>
+      {img && <img src={img} alt="" />}
+      {mask && <span className="tag-mask" style={{ "--icon": `url("${mask}")` }} aria-hidden="true" />}
+      {children}
+    </span>
+  );
+}
+
 // Phones get their own quiet home page: a short intro, then plain lists with a pill on the right.
 // The desktop Overview is hidden there (desktop.css), and this is hidden on desktop.
 function PhoneHome({ go }) {
@@ -215,15 +232,18 @@ function PhoneHome({ go }) {
   return (
     <div className="ph">
       <img className="ph-photo" src={portrait} width="459" height="459" alt="Divanshu Grover" />
-      <p>I'm Divanshu, a self-taught Rust engineer in Jaipur, India.</p>
+      <p>I'm Divanshu, a self-taught <Tag img={ferris} rust>Rust</Tag> engineer in <Tag img={indiaFlag} flag>Jaipur, India</Tag>.</p>
       <p>
-        Most recently I was a software engineer at screenpipe during its YC S26 batch, working on screen
-        and audio capture, coding agents and the releases for macOS, Windows and Linux.
+        Most recently I was a software engineer at <Tag img={screenpipe}>screenpipe</Tag> during
+        its <Tag img={yc}>YC S26</Tag> batch, working on screen and audio capture, coding agents and the
+        releases for <Tag mask={appleIcon}>macOS</Tag>, <Tag img={windowsIcon}>Windows</Tag> and{" "}
+        <Tag mask={linuxIcon}>Linux</Tag>.
       </p>
       <svg className="ph-tilde" viewBox="0 0 40 10" aria-hidden="true"><path d="M2 6c6-6 12-6 18 0s12 6 18 0" /></svg>
       <p>
-        I learned by shipping in public. Paid bounties on screenpipe led to a job at Mediar building
-        Terminator, and then to the screenpipe team. I'm looking for my next one.
+        I learned by shipping in public. Paid <Tag img={algora}>bounties</Tag> on screenpipe led to a job
+        at <Tag img={mediar}>Mediar</Tag> building Terminator, and then to the screenpipe team. I'm looking
+        for my next one.
       </p>
 
       <h2 className="ph-label">Experience</h2>

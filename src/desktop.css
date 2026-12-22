@@ -110,6 +110,13 @@ body:has(.desktop) { overflow: hidden; background: #888; }
 .side-item.on .side-badge { color: rgba(255, 255, 255, .8); }
 .side-resume { margin-top: auto; }
 .side-short, .toolbar .tb-home, .ph { display: none; }
+/* Inline logo + word in the phone intro. */
+.tag { white-space: nowrap; font-weight: 500; }
+.tag img, .tag-mask { display: inline-block; width: 1.05em; height: 1.05em; margin-right: .28em; vertical-align: -.17em; border-radius: 22%; object-fit: contain; }
+.tag-mask { background: currentColor; -webkit-mask: var(--icon) center / contain no-repeat; mask: var(--icon) center / contain no-repeat; border-radius: 0; }
+.tag-rust { color: #f74c00; }
+.tag-flag img { width: 1.3em; height: .87em; vertical-align: -.05em; border-radius: 2px; box-shadow: 0 0 0 .5px rgba(127, 127, 127, .5); }
+.tag-rust img { width: 1.5em; margin-right: .2em; vertical-align: -.28em; border-radius: 0; }
 .sf { width: 18px; height: 18px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
 
 /* Content column with a glass toolbar floating over scrolling content. */
@@ -285,7 +292,7 @@ body:has(.desktop) { overflow: hidden; background: #888; }
   .ph { display: block; padding: 8px 4px 0; font: 16px/1.6 var(--sys); color: var(--label); }
   .ph > p { margin: 0 0 2px; }
   .ph-photo { display: block; width: 68px; height: 68px; margin: 6px 0 22px; border-radius: 50%; object-fit: cover; }
-  .ph-tilde { display: block; width: 26px; height: 8px; margin: 16px auto; fill: none; stroke: var(--tertiary); stroke-width: 2; stroke-linecap: round; }
+  .ph-tilde { display: block; width: 26px; height: 8px; margin: 16px auto; fill: none; stroke: #f74c00; opacity: .7; stroke-width: 2; stroke-linecap: round; }
   .ph-label { margin: 34px 0 6px; font: 600 11px/1 ui-monospace, "SF Mono", Menlo, monospace; letter-spacing: .06em; text-transform: uppercase; color: var(--tertiary); }
   .ph-list { margin: 0; padding: 0; list-style: none; }
   .ph-list li + li { border-top: .5px solid var(--separator); }
