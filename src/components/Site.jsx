@@ -43,7 +43,7 @@ export default function Site() {
     : path === "/mediar" ? <Company role="mediar" slot={slot} />
     : path === "/recognition" ? <Recognition />
     : path === "/open-source" ? <OpenSource />
-    : <PhoneHome go={go} />;
+    : <PhoneHome go={go} feed />;
 
   return (
     <div className="desktop site" ref={root} onScroll={onScroll} onMouseMove={onMove}>

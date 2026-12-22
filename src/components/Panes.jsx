@@ -160,9 +160,52 @@ function Tag({ img, mask, rust = false, flag = false, round = false, children })
   );
 }
 
+// Work feed on wider screens: one column of big, looping clips with a two-line caption.
+const media = (f) => import.meta.env.BASE_URL + "work/" + f;
+const FEED = [
+  { title: "Drag-to-grant macOS permissions", by: "screenpipe ∙ 2026", video: "permissions", ratio: "4 / 3", url: "https://github.com/screenpipe/screenpipe/pull/3898" },
+  { title: "Drag-to-grant detail", by: "screenpipe ∙ 2026", video: "permissions-detail", ratio: "1 / 1", url: "https://github.com/screenpipe/screenpipe/pull/3898" },
+  { title: "Translucent sidebar", by: "screenpipe ∙ 2026", video: "sidebar", ratio: "1 / 1", url: "https://github.com/screenpipe/screenpipe/pull/2593" },
+  { title: "Translucent sidebar detail", by: "screenpipe ∙ 2026", video: "sidebar-detail", ratio: "4 / 5", url: "https://github.com/screenpipe/screenpipe/pull/2593" },
+  { title: "Coding agents inside screenpipe", by: "screenpipe ∙ 2026", img: featAgents, url: "https://github.com/screenpipe/screenpipe/pull/5921" },
+  { title: "Live monitor previews in the menu bar", by: "screenpipe ∙ 2026", img: featTray, url: "https://github.com/screenpipe/screenpipe/pull/4950" },
+  { title: "Terminator on Linux", by: "Mediar ∙ 2025", img: featTerminator, url: "https://github.com/mediar-ai/terminator/pull/69" },
+];
+
+function Feed() {
+  return (
+    <ul className="feed">
+      {FEED.map((f) => (
+        <li key={f.title}>
+          <a className="feed-item" href={f.url} target="_blank" rel="noreferrer">
+            <span className="feed-title">{f.title}</span>
+            <span className="feed-by">{f.by}</span>
+            {f.video ? (
+              <video
+                className="feed-media"
+                style={{ aspectRatio: f.ratio }}
+                src={media(f.video + ".mp4")}
+                poster={media(f.video + ".webp")}
+                aria-label={f.title}
+                autoPlay
+                muted
+                loop
+                playsInline
+                preload="metadata"
+              />
+            ) : (
+              <img className="feed-media" src={f.img} alt={f.title} loading="lazy" />
+            )}
+          </a>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
 // The home page: a short intro, then plain lists with a pill on the right.
 // Phone and Site both show it.
-export function PhoneHome({ go }) {
+export function PhoneHome({ go, feed = false }) {
   const jobs = [
     { name: "screenpipe", role: "Software Engineer", when: "2026", to: "/screenpipe" },
     { name: "Mediar", role: "Open Source Developer", when: "2025 · 2026", to: "/mediar" },
@@ -212,8 +255,8 @@ export function PhoneHome({ go }) {
         {funding.map((f) => <Row key={f.name} to={f.to} title={f.name} sub={f.what} pill={f.pill} />)}
       </ul>
 
-      <h2 className="ph-label">Featured</h2>
-      <Featured bare />
+      <h2 className="ph-label">{feed ? "Work" : "Featured"}</h2>
+      {feed ? <Feed /> : <Featured bare />}
 
       <h2 className="ph-label">Connect</h2>
       <footer className="ph-foot">
