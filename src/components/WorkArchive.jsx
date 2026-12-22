@@ -30,11 +30,7 @@ const CHAPTERS = [
 
 const byWeight = (a, b) => b.weight - a.weight || b.date.localeCompare(a.date);
 const byDate = (a, b) => b.date.localeCompare(a.date);
-const tally = (items) => {
-  const prs = items.filter((w) => w.kind === "pr").length;
-  const commits = items.length - prs;
-  return `${prs} PRs${commits ? ` · ${commits} commit${commits > 1 ? "s" : ""}` : ""}`;
-};
+const tally = (items) => `${items.filter((w) => w.kind === "pr").length} PRs`;
 
 const roleFromUrl = () => {
   const org = new URLSearchParams(window.location.search).get("org");
@@ -131,8 +127,7 @@ export default function WorkArchive({ slot }) {
     <div className="ar">
       {bar}
       <p className="pane-lede">
-        Every PR I merged at screenpipe and Mediar, plus the commits I pushed directly: {work.length} pieces of
-        work in eight chapters.
+        Everything I shipped at screenpipe and Mediar, in eight chapters.
       </p>
       <ul className="chapters">
         {CHAPTERS.map((c, i) => (
