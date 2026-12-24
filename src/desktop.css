@@ -347,7 +347,7 @@ body:has(.desktop) { overflow: hidden; background: #888; }
    pointer (only with a mouse). The hovered card also lifts and takes its own --tint. */
 .chroma { position: relative; }
 .chroma .feat { transition: transform .3s cubic-bezier(.2, .8, .2, 1), border-color .3s, box-shadow .3s; }
-.chroma .feat-body { transition: background .4s; }
+.chroma .feat-body { flex: 1; transition: background .4s; } /* fill the card, so the tint wash reaches the bottom of cards stretched to the row height */
 .chroma .feat:hover {
   transform: translateY(-3px);
   border-color: var(--tint);
