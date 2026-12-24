@@ -364,6 +364,70 @@ body:has(.desktop) { overflow: hidden; background: #888; }
   }
 }
 
+/* Cutout: the clip sits inset in the card, and the company label sits in a notch cut out of
+   its bottom-left corner. The card is see-through glass, so instead of painting a patch the
+   notch is masked out of the clip, which shows the real card behind it. The mask is a union
+   of pieces: A everything above the notch, B right of it, C the strip over it, D/F2 the
+   rounded clip corners beside it, E the clip around the label's rounded corner, F1 the strip
+   just right of the label. --cw (the label's width) is measured in Feed. */
+.feed .feat.card { padding: 7px; border-radius: 18px; }
+.feed-clip { --ch: 34px; --r: 12px; position: relative; display: block; }
+.feed-clip .feat-shot {
+  display: block; border-radius: 12px;
+  --k: linear-gradient(#000 0 0);
+  -webkit-mask: var(--k), var(--k), var(--k),
+    radial-gradient(circle at 100% 0, #000 calc(var(--r) - .5px), transparent var(--r)),
+    radial-gradient(circle at 0 100%, transparent calc(var(--r) - .5px), #000 var(--r)),
+    var(--k),
+    radial-gradient(circle at 100% 0, #000 calc(var(--r) - .5px), transparent var(--r));
+  mask: var(--k), var(--k), var(--k),
+    radial-gradient(circle at 100% 0, #000 calc(var(--r) - .5px), transparent var(--r)),
+    radial-gradient(circle at 0 100%, transparent calc(var(--r) - .5px), #000 var(--r)),
+    var(--k),
+    radial-gradient(circle at 100% 0, #000 calc(var(--r) - .5px), transparent var(--r));
+  -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat;
+  -webkit-mask-size:
+    100% calc(100% - var(--ch) - var(--r) + 1px),
+    calc(100% - var(--cw) - var(--r)) calc(var(--ch) + var(--r)),
+    var(--cw) var(--r),
+    var(--r) var(--r),
+    var(--r) var(--r),
+    var(--r) calc(var(--ch) - var(--r) + 1px),
+    var(--r) var(--r);
+  mask-size:
+    100% calc(100% - var(--ch) - var(--r) + 1px),
+    calc(100% - var(--cw) - var(--r)) calc(var(--ch) + var(--r)),
+    var(--cw) var(--r),
+    var(--r) var(--r),
+    var(--r) var(--r),
+    var(--r) calc(var(--ch) - var(--r) + 1px),
+    var(--r) var(--r);
+  -webkit-mask-position:
+    0 0,
+    right 0 bottom 0,
+    left var(--r) bottom var(--ch),
+    left 0 bottom var(--ch),
+    left calc(var(--cw) - var(--r)) bottom calc(var(--ch) - var(--r)),
+    left var(--cw) bottom var(--r),
+    left var(--cw) bottom 0;
+  mask-position:
+    0 0,
+    right 0 bottom 0,
+    left var(--r) bottom var(--ch),
+    left 0 bottom var(--ch),
+    left calc(var(--cw) - var(--r)) bottom calc(var(--ch) - var(--r)),
+    left var(--cw) bottom var(--r),
+    left var(--cw) bottom 0;
+}
+.feed-cut {
+  position: absolute; left: 0; bottom: 0; height: var(--ch);
+  display: flex; align-items: flex-end; gap: 8px; padding: 0 14px 2px 4px; white-space: nowrap;
+  font-size: 13px; font-weight: 600; line-height: 22px; color: var(--secondary);
+}
+.feed-cut img { width: 22px; height: 22px; border-radius: 22.5%; }
+.feed .feat-body { padding: 12px 9px 9px; }
+.feed .feat h3 { margin: 0; }
+
 /* The item that morphs: the clicked clip travels into the card; the rest fades. */
 .feed-morph .feed-frame { view-transition-name: feed-frame; }
 ::view-transition-group(*) { animation-duration: .55s; animation-timing-function: cubic-bezier(.2, .8, .2, 1); }

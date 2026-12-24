@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { createPortal, flushSync } from "react-dom";
 // Content panes shown inside the desktop window.
 import portrait from "../assets/divanshu-grover.jpg";
@@ -189,6 +189,9 @@ const FEED = [
   },
 ];
 
+// Rough notch widths for the prerendered page, before the labels are measured.
+const CUT_GUESS = { screenpipe: "112px", Mediar: "88px" };
+
 function FeedMedia({ f, big = false, start = 0 }) {
   if (!f.video) return <img className="feed-media" style={{ aspectRatio: f.ratio }} src={f.img} alt={big ? "" : f.title} loading={big ? "eager" : "lazy"} />;
   return <Clip f={f} big={big} start={start} />;
@@ -271,17 +274,30 @@ function Feed() {
     for (const shot of e.currentTarget.querySelectorAll(".feat-shot")) shot.style.removeProperty("--y");
   };
 
+  // Each company label sits in a notch cut out of its clip (see .feed-clip); size the notch
+  // to the label. CUT_GUESS covers the prerendered page until this runs.
+  const grid = useRef(null);
+  useLayoutEffect(() => {
+    const fit = () => grid.current.querySelectorAll(".feed-clip").forEach((c) => {
+      c.style.setProperty("--cw", c.querySelector(".feed-cut").offsetWidth + "px");
+    });
+    fit();
+    document.fonts?.ready.then(fit);
+  }, []);
+
   const f = open === null ? null : FEED[open];
   return (
     <>
-      <div className="feed chroma" onPointerMove={spot} onPointerLeave={unspot}>
+      <div className="feed chroma" ref={grid} onPointerMove={spot} onPointerLeave={unspot}>
       <ul className="featured">
         {FEED.map((item, i) => (
           <li key={item.title} className={`${i < 2 ? "feat-wide" : ""}${i === last && open === null ? " feed-morph" : ""}`} style={{ "--tint": item.tint }}>
             <a className="feat card" href={item.url} onClick={(e) => show(i, e)} aria-haspopup="dialog">
-              <span className="feat-shot feed-frame"><FeedMedia f={item} /></span>
+              <span className="feed-clip" style={{ "--cw": CUT_GUESS[item.org] }}>
+                <span className="feat-shot feed-frame"><FeedMedia f={item} /></span>
+                <span className="feed-cut"><img src={item.logo} alt="" />{item.org}</span>
+              </span>
               <span className="feat-body">
-                <span className="feat-org"><img src={item.logo} alt="" />{item.org}</span>
                 <h3>{item.title}</h3>
                 <p>{item.text}</p>
               </span>
