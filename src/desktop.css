@@ -347,13 +347,19 @@ body:has(.desktop) { overflow: hidden; background: #888; }
    pointer (only with a mouse). The hovered card also lifts and takes its own --tint. */
 .chroma { position: relative; }
 .chroma .feat { transition: transform .3s cubic-bezier(.2, .8, .2, 1), border-color .3s, box-shadow .3s; }
-.chroma .feat-body { flex: 1; transition: background .4s; } /* fill the card, so the tint wash reaches the bottom of cards stretched to the row height */
 .chroma .feat:hover {
   transform: translateY(-3px);
   border-color: var(--tint);
   box-shadow: 0 0 0 .5px var(--tint), 0 14px 40px -12px color-mix(in srgb, var(--tint) 45%, transparent);
 }
-.chroma .feat:hover .feat-body { background: linear-gradient(180deg, transparent, color-mix(in srgb, var(--tint) 14%, transparent)); }
+/* The wash lives on the card (not the text area) so it follows the card's rounded corners. */
+.chroma .feat.card { position: relative; isolation: isolate; }
+.chroma .feat.card::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; pointer-events: none;
+  background: linear-gradient(180deg, transparent 50%, color-mix(in srgb, var(--tint) 16%, transparent));
+  opacity: 0; transition: opacity .4s;
+}
+.chroma .feat:hover::before { opacity: 1; }
 @media (hover: hover) and (pointer: fine) {
   .chroma .feat-shot { position: relative; --x: 50%; --y: -400px; } /* until the pointer arrives, the light waits out of sight */
   .chroma .feat-shot::after {
