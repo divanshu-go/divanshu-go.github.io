@@ -29,9 +29,15 @@ export default function Site() {
   }, []);
 
   // The nav tucks away while reading down the page and comes back on the way up.
+  // The nav hides while scrolling down and returns near the top, or after a deliberate
+  // scroll up. lastY is the turning point: the lowest point while going down, the highest
+  // while going up, so small trackpad bounces don't bring the nav back over the page.
   const onScroll = (e) => {
     const y = e.currentTarget.scrollTop;
-    setNavHidden(y > 120 && y > lastY.current);
+    if (y <= 120) setNavHidden(false);
+    else if (y > lastY.current) setNavHidden(true);
+    else if (lastY.current - y < 80) return; // keep the turning point until the climb is real
+    else setNavHidden(false);
     lastY.current = y;
   };
 
