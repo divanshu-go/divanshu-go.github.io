@@ -299,11 +299,35 @@ body:has(.desktop) { overflow: hidden; background: #888; }
 .site .ph > p { margin-bottom: 16px; }
 .site .ph-photo { width: 92px; height: 92px; margin: 0 0 28px; box-shadow: 0 10px 30px rgba(0, 0, 0, .25); }
 .site .ph-label { margin-top: 48px; }
-.site .ph-row { padding: 13px 10px; margin: 0 -10px; width: calc(100% + 20px); border-radius: 10px; transition: background .15s; }
-.site .ph-row:hover { background: var(--selected); }
+.site .ph-row { padding: 13px 10px; margin: 0 -10px; width: calc(100% + 20px); border-radius: 10px; }
+.site .ph-row:focus-visible { outline-offset: -2px; }
+/* The highlight under the pointer glides between rows (Rows in Panes.jsx, with Motion). */
+.site .ph-list li { position: relative; isolation: isolate; }
+.ph-glow { position: absolute; inset: 0 -10px; z-index: -1; border-radius: 10px; background: var(--selected); pointer-events: none; }
+.site .ph-pill { font-variant-numeric: tabular-nums; text-align: center; transition: background .2s; }
+.site .ph-list li:hover .ph-pill { background: color-mix(in srgb, var(--label) 14%, transparent); }
 .site .ph-row-title { font-size: 17px; }
-.site .ph-foot a { font-size: 18px; transition: color .15s; }
+/* Connect links draw an underline from the left; it retracts faster than it grows. */
+.site .ph-foot a {
+  font-size: 18px; transition: color .15s, background-size .2s cubic-bezier(.4, 0, 1, 1);
+  background: linear-gradient(currentColor, currentColor) left 100% / 0 1px no-repeat; padding-bottom: 1px;
+}
+.site .ph-foot a:hover { background-size: 100% 1px; transition: color .15s, background-size .45s cubic-bezier(.16, 1, .3, 1); }
 .site .ph-foot a:hover span { color: var(--secondary); }
+.site .ph-top { transition: color .15s, transform .3s cubic-bezier(.16, 1, .3, 1); }
+.site .ph-top:hover { color: var(--secondary); transform: translateY(-2px); }
+
+/* Buttons answer a press. */
+.site .tb-cal:active, .site .site-search:active kbd, .site .site-back:active { transform: scale(.96); transition-duration: .08s; }
+.site .site-search kbd { transition: color .15s, transform .15s; }
+.site .site-back { transition: transform .15s; }
+.site .site-back svg { transition: transform .25s cubic-bezier(.16, 1, .3, 1); }
+.site .site-back:hover svg { transform: translateX(-3px); }
+
+/* The parts of the page the browser draws, in the site's colours. */
+.site { scrollbar-width: thin; scrollbar-color: var(--tertiary) transparent; }
+.site ::selection { background: color-mix(in srgb, #f74c00 38%, transparent); }
+.site :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
 
 /* Text sits in a 640px column; the Work feed uses the full width. */
 .site .ph { display: grid; grid-template-columns: 1fr min(640px, 100%) 1fr; }
@@ -314,18 +338,23 @@ body:has(.desktop) { overflow: hidden; background: #888; }
 .site .tag img, .site .tag-mask { transition: transform .2s cubic-bezier(.2, .8, .2, 1); }
 .site .tag:hover img, .site .tag:hover .tag-mask { transform: translateY(-2px) scale(1.25) rotate(-6deg); }
 
-/* The page settles in, one block after another. */
+/* The page settles in, one block after another: the portrait comes into focus, each
+   paragraph sharpens out of a soft blur as it rises, and the tilde between them draws itself. */
 @media (prefers-reduced-motion: no-preference) {
   .site-main > * { animation: none; }
-  .site .ph > * { animation: rise .6s cubic-bezier(.2, .8, .2, 1) both; }
-  .site .ph > :nth-child(2) { animation-delay: .06s; }
-  .site .ph > :nth-child(3) { animation-delay: .12s; }
-  .site .ph > :nth-child(4) { animation-delay: .18s; }
-  .site .ph > :nth-child(5) { animation-delay: .24s; }
-  .site .ph > :nth-child(n + 6) { animation-delay: .3s; }
-  .site-main:not(.site-home) { animation: rise .45s cubic-bezier(.2, .8, .2, 1) both; }
+  .site .ph > * { animation: rise .8s cubic-bezier(.16, 1, .3, 1) both; }
+  .site .ph > .ph-photo { animation-name: focus-in; animation-duration: .9s; }
+  .site .ph > :nth-child(2) { animation-delay: .1s; }
+  .site .ph > :nth-child(3) { animation-delay: .2s; }
+  .site .ph > :nth-child(4) { animation: none; }
+  .site .ph > .ph-tilde path { stroke-dasharray: 46; animation: draw .9s .45s cubic-bezier(.65, 0, .35, 1) both; }
+  .site .ph > :nth-child(5) { animation-delay: .35s; }
+  .site .ph > :nth-child(n + 6) { animation: rise .7s .45s cubic-bezier(.16, 1, .3, 1) both; }
+  .site-main:not(.site-home) { animation: rise .5s cubic-bezier(.16, 1, .3, 1) both; }
 }
-@keyframes rise { from { opacity: 0; transform: translateY(10px); } }
+@keyframes rise { from { opacity: 0; transform: translateY(14px); filter: blur(6px); } }
+@keyframes focus-in { from { opacity: 0; transform: scale(.88); filter: blur(10px); } }
+@keyframes draw { from { stroke-dashoffset: 46; } }
 
 /* Work feed (Site only): the Featured card grid, with looping clips where there is a recording.
    Clicking one morphs it into an open card (view transition) with the story and the PR link. */

@@ -1,5 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { createPortal, flushSync } from "react-dom";
+import { AnimatePresence, LazyMotion, m, MotionConfig } from "motion/react";
 // Content panes shown inside the desktop window.
 import portrait from "../assets/divanshu-grover.jpg";
 import algora from "../assets/algora.png";
@@ -382,26 +383,86 @@ function Feed() {
 
 // The home page: a short intro, then plain lists with a pill on the right.
 // Phone and Site both show it.
+// Motion's layout features load after the page, since they only matter once the pointer moves.
+const motionFeatures = () => import("../motion-features").then((r) => r.default);
+
+// Experience and funding rows. On the site a soft highlight glides from row to row under the
+// pointer (or keyboard focus) and the dollar totals count up the first time they scroll into
+// view. Phones keep the plain list.
+function Rows({ id, items, go, site }) {
+  const [hot, setHot] = useState(null);
+  const on = (i) => (site ? () => setHot(i) : undefined);
+  const list = (
+    <ul className="ph-list" onPointerLeave={on(null)} onBlur={on(null)}>
+      {items.map((r, i) => (
+        <li key={r.title} onPointerEnter={on(i)} onFocus={on(i)}>
+          {site && (
+            <AnimatePresence>
+              {hot === i && (
+                <m.span
+                  className="ph-glow"
+                  layoutId={id}
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  exit={{ opacity: 0, transition: { duration: 0.15 } }}
+                  transition={{ type: "spring", stiffness: 560, damping: 44, mass: 0.8 }}
+                />
+              )}
+            </AnimatePresence>
+          )}
+          <Go to={r.to} go={go} className="ph-row">
+            <span className="ph-row-text">
+              <span className="ph-row-title">{r.title}</span>
+              {r.sub && <span className="ph-row-sub">{r.sub}</span>}
+            </span>
+            {site && r.amount ? <Count className="ph-pill" to={r.amount} /> : <span className="ph-pill">{r.pill}</span>}
+          </Go>
+        </li>
+      ))}
+    </ul>
+  );
+  return site ? <LazyMotion features={motionFeatures} strict><MotionConfig reducedMotion="user">{list}</MotionConfig></LazyMotion> : list;
+}
+
+// A dollar total that counts up once it scrolls into view. The prerendered page shows the
+// real figure; it only resets to $0 while still below the fold, so nobody sees it jump.
+// The pill keeps its final width while counting, so nothing beside it moves.
+function Count({ to, className }) {
+  const ref = useRef(null);
+  useEffect(() => {
+    const el = ref.current;
+    if (!("IntersectionObserver" in window) || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (el.getBoundingClientRect().top < innerHeight) return;
+    el.style.minWidth = el.offsetWidth + "px";
+    el.textContent = money(0);
+    let raf;
+    const io = new IntersectionObserver(([e]) => {
+      if (!e.isIntersecting) return;
+      io.disconnect();
+      const t0 = performance.now();
+      const tick = (now) => {
+        const t = Math.min((now - t0) / 1400, 1);
+        el.textContent = money(Math.round(to * (1 - (1 - t) ** 4)));
+        if (t < 1) raf = requestAnimationFrame(tick);
+      };
+      raf = requestAnimationFrame(tick);
+    }, { threshold: 1 });
+    io.observe(el);
+    return () => { io.disconnect(); cancelAnimationFrame(raf); el.textContent = money(to); };
+  }, [to]);
+  return <span className={className} ref={ref}>{money(to)}</span>;
+}
+
 export function PhoneHome({ go, feed = false }) {
   const jobs = [
     { name: "screenpipe", role: "Software Engineer", when: "2026", to: "/screenpipe" },
     { name: "Mediar", role: "Open Source Developer", when: "2025 · 2026", to: "/mediar" },
   ];
   const funding = [
-    { name: "GitHub Sponsors", what: `${SPONSORS.count} sponsorships from Louis Beaumont`, pill: money(SPONSORS.amount), to: "https://github.com/sponsors/divanshu-go" },
-    { name: "Algora", what: `${ALGORA.bounties} paid bounties on screenpipe`, pill: money(ALGORA.amount), to: "https://algora.io/divanshu-go" },
+    { name: "GitHub Sponsors", what: `${SPONSORS.count} sponsorships from Louis Beaumont`, pill: money(SPONSORS.amount), amount: SPONSORS.amount, to: "https://github.com/sponsors/divanshu-go" },
+    { name: "Algora", what: `${ALGORA.bounties} paid bounties on screenpipe`, pill: money(ALGORA.amount), amount: ALGORA.amount, to: "https://algora.io/divanshu-go" },
   ];
-  const Row = ({ to, title, sub, pill }) => (
-    <li>
-      <Go to={to} go={go} className="ph-row">
-        <span className="ph-row-text">
-          <span className="ph-row-title">{title}</span>
-          {sub && <span className="ph-row-sub">{sub}</span>}
-        </span>
-        <span className="ph-pill">{pill}</span>
-      </Go>
-    </li>
-  );
+  const rows = (id, items) => <Rows id={id} items={items} go={go} site={feed} />;
   return (
     <div className="ph">
       <img className="ph-photo" src={portrait} width="459" height="459" alt="Divanshu Grover" />
@@ -423,14 +484,10 @@ export function PhoneHome({ go, feed = false }) {
       </p>
 
       <h2 className="ph-label">Experience</h2>
-      <ul className="ph-list">
-        {jobs.map((j) => <Row key={j.name} to={j.to} title={j.name} sub={j.role} pill={j.when} />)}
-      </ul>
+      {rows("jobs", jobs.map((j) => ({ to: j.to, title: j.name, sub: j.role, pill: j.when })))}
 
       <h2 className="ph-label">Funding</h2>
-      <ul className="ph-list">
-        {funding.map((f) => <Row key={f.name} to={f.to} title={f.name} sub={f.what} pill={f.pill} />)}
-      </ul>
+      {rows("funding", funding.map((f) => ({ to: f.to, title: f.name, sub: f.what, pill: f.pill, amount: f.amount })))}
 
       <h2 className="ph-label">Featured</h2>
       {feed ? <Feed /> : <Featured bare />}
