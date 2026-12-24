@@ -12,7 +12,7 @@ import ferris from "../assets/ferris.svg";
 import indiaFlag from "../assets/flag-india.svg";
 import appleIcon from "../assets/icon-apple.svg";
 import windowsIcon from "../assets/icon-windows.svg";
-import linuxIcon from "../assets/icon-linux.svg";
+import linuxIcon from "../assets/icon-linux.svg?inline"; // inlined like the other icons, so it never pops in late
 import yc from "../assets/yc.svg";
 import calIcon from "../assets/cal.png";
 import featAgents from "../assets/feat-agents.webp";
@@ -71,7 +71,7 @@ const FEATURED = [
   },
   {
     shot: featTray, org: "screenpipe", logo: screenpipe, url: "https://github.com/screenpipe/screenpipe/pull/4950",
-    title: "Live monitor previews in the menu bar",
+    title: "Live monitor previews in menu bar",
     text: "Each display in screenpipe's macOS menu shows a live thumbnail of what is being recorded, with a per-monitor pause right next to it.",
   },
   {
@@ -162,7 +162,7 @@ const FEED = [
     text: "Claude Code, Codex, Cursor and Copilot running in screenpipe chat over the Agent Client Protocol, streaming live output with the user's screen and audio as context.",
   },
   {
-    title: "Live monitor previews in the menu bar", by: "screenpipe ∙ 2026", org: "screenpipe", logo: screenpipe, video: "tray", tint: "#3fd6a0", ratio: "1200 / 1086",
+    title: "Live monitor previews in menu bar", by: "screenpipe ∙ 2026", org: "screenpipe", logo: screenpipe, video: "tray", tint: "#3fd6a0", ratio: "1200 / 1086",
     url: "https://github.com/screenpipe/screenpipe/pull/4950",
     text: "Each display in screenpipe's macOS menu shows a live thumbnail of what is being recorded, with a per-monitor pause right next to it.",
   },
