@@ -343,6 +343,27 @@ body:has(.desktop) { overflow: hidden; background: #888; }
 .feed-media { display: block; width: 100%; height: auto; transition: transform .9s cubic-bezier(.2, .8, .2, 1), filter .9s; }
 .feed .feat:hover .feed-media { transform: scale(1.04); }
 
+/* Chroma: the clips sit in greyscale and a soft spotlight brings the colour back around the
+   pointer (only with a mouse). The hovered card also lifts and takes its own --tint. */
+.chroma { position: relative; }
+.chroma .feat { transition: transform .3s cubic-bezier(.2, .8, .2, 1), border-color .3s, box-shadow .3s; }
+.chroma .feat-body { transition: background .4s; }
+.chroma .feat:hover {
+  transform: translateY(-3px);
+  border-color: var(--tint);
+  box-shadow: 0 0 0 .5px var(--tint), 0 14px 40px -12px color-mix(in srgb, var(--tint) 45%, transparent);
+}
+.chroma .feat:hover .feat-body { background: linear-gradient(180deg, transparent, color-mix(in srgb, var(--tint) 14%, transparent)); }
+@media (hover: hover) and (pointer: fine) {
+  .chroma .feat-shot { position: relative; --x: 50%; --y: -400px; } /* until the pointer arrives, the light waits out of sight */
+  .chroma .feat-shot::after {
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+    -webkit-backdrop-filter: grayscale(1) brightness(.78); backdrop-filter: grayscale(1) brightness(.78);
+    --hole: radial-gradient(circle 300px at var(--x) var(--y), transparent 0, transparent 32%, rgba(0, 0, 0, .7) 64%, #000 100%);
+    -webkit-mask-image: var(--hole); mask-image: var(--hole);
+  }
+}
+
 /* The item that morphs: the clicked clip travels into the card; the rest fades. */
 .feed-morph .feed-frame { view-transition-name: feed-frame; }
 ::view-transition-group(*) { animation-duration: .55s; animation-timing-function: cubic-bezier(.2, .8, .2, 1); }

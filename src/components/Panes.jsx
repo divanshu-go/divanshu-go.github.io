@@ -163,27 +163,27 @@ function Tag({ img, mask, rust = false, flag = false, round = false, children })
 const media = (f) => import.meta.env.BASE_URL + "work/" + f;
 const FEED = [
   {
-    title: "Drag-to-grant macOS permissions", by: "screenpipe ∙ 2026", org: "screenpipe", logo: screenpipe, video: "permissions", ratio: "4 / 3",
+    title: "Drag-to-grant macOS permissions", by: "screenpipe ∙ 2026", org: "screenpipe", logo: screenpipe, video: "permissions", tint: "#ff7a45", ratio: "4 / 3",
     url: "https://github.com/screenpipe/screenpipe/pull/3898",
     text: "Instead of sending people into System Settings to hunt for a toggle, screenpipe shows a floating panel with its icon to drag straight into the list, and holds back capture until access is granted.",
   },
   {
-    title: "A translucent macOS sidebar", by: "screenpipe ∙ 2026", org: "screenpipe", logo: screenpipe, video: "sidebar", ratio: "1 / 1",
+    title: "A translucent macOS sidebar", by: "screenpipe ∙ 2026", org: "screenpipe", logo: screenpipe, video: "sidebar", tint: "#6f9bff", ratio: "1 / 1",
     url: "https://github.com/screenpipe/screenpipe/pull/2593",
     text: "Native window vibrancy gives screenpipe's sidebar the frosted-glass look of a Mac app. It picks up the colour of whatever wallpaper is behind it and follows light, dark and automatic appearance.",
   },
   {
-    title: "Coding agents inside screenpipe", by: "screenpipe ∙ 2026", org: "screenpipe", logo: screenpipe, video: "agents", ratio: "4 / 3",
+    title: "Coding agents inside screenpipe", by: "screenpipe ∙ 2026", org: "screenpipe", logo: screenpipe, video: "agents", tint: "#b07bff", ratio: "4 / 3",
     url: "https://github.com/screenpipe/screenpipe/pull/5921",
     text: "Claude Code, Codex, Cursor and Copilot running in screenpipe chat over the Agent Client Protocol, streaming live output with the user's screen and audio as context.",
   },
   {
-    title: "Live monitor previews in the menu bar", by: "screenpipe ∙ 2026", org: "screenpipe", logo: screenpipe, video: "tray", ratio: "1200 / 1086",
+    title: "Live monitor previews in the menu bar", by: "screenpipe ∙ 2026", org: "screenpipe", logo: screenpipe, video: "tray", tint: "#3fd6a0", ratio: "1200 / 1086",
     url: "https://github.com/screenpipe/screenpipe/pull/4950",
     text: "Each display in screenpipe's macOS menu shows a live thumbnail of what is being recorded, with a per-monitor pause right next to it.",
   },
   {
-    title: "Terminator on Linux", by: "Mediar ∙ 2025", org: "Mediar", logo: mediar, video: "terminator", ratio: "16 / 9",
+    title: "Terminator on Linux", by: "Mediar ∙ 2025", org: "Mediar", logo: mediar, video: "terminator", tint: "#ffc247", ratio: "16 / 9",
     url: "https://github.com/mediar-ai/terminator/pull/69",
     text: "The Rust automation engine running on a Linux desktop and driven from the Node.js and Python SDKs I wrote, listing every running app.",
   },
@@ -258,12 +258,26 @@ function Feed() {
     };
   }, [open]);
 
+  // The spotlight: every clip is greyscale except around the pointer, which can sit over
+  // several clips at once, so each one gets the pointer in its own coordinates.
+  const spot = (e) => {
+    for (const shot of e.currentTarget.querySelectorAll(".feat-shot")) {
+      const r = shot.getBoundingClientRect(), k = shot.offsetWidth / r.width; // undo the grow-in scale
+      shot.style.setProperty("--x", (e.clientX - r.left) * k + "px");
+      shot.style.setProperty("--y", (e.clientY - r.top) * k + "px");
+    }
+  };
+  const unspot = (e) => {
+    for (const shot of e.currentTarget.querySelectorAll(".feat-shot")) shot.style.removeProperty("--y");
+  };
+
   const f = open === null ? null : FEED[open];
   return (
     <>
-      <ul className="feed featured">
+      <div className="feed chroma" onPointerMove={spot} onPointerLeave={unspot}>
+      <ul className="featured">
         {FEED.map((item, i) => (
-          <li key={item.title} className={`${i < 2 ? "feat-wide" : ""}${i === last && open === null ? " feed-morph" : ""}`}>
+          <li key={item.title} className={`${i < 2 ? "feat-wide" : ""}${i === last && open === null ? " feed-morph" : ""}`} style={{ "--tint": item.tint }}>
             <a className="feat card" href={item.url} onClick={(e) => show(i, e)} aria-haspopup="dialog">
               <span className="feat-shot feed-frame"><FeedMedia f={item} /></span>
               <span className="feat-body">
@@ -275,6 +289,7 @@ function Feed() {
           </li>
         ))}
       </ul>
+      </div>
       {f && createPortal(
         <div className="feed-open" role="dialog" aria-modal="true" aria-label={f.title} onClick={(e) => e.target === e.currentTarget && hide()}>
           <article className="feed-card feed-morph" style={{ "--r": f.ratio }}>
