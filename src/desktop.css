@@ -339,7 +339,18 @@ body:has(.desktop) { overflow: hidden; background: #888; }
 .feed .feat-wide .feat-shot { aspect-ratio: 4 / 3; }
 .feed-title { margin: 0; font-size: 16px; font-weight: 550; line-height: 20px; color: var(--label); }
 .feed-by { margin: 3px 0 20px; font-size: 15px; line-height: 18px; color: var(--tertiary); }
-.feed-frame { display: block; overflow: hidden; background: #000; }
+/* Behind every clip: its tiny blurred preview (set inline by Feed), so the box is never
+   black while the poster and video load. */
+.feed-frame { position: relative; isolation: isolate; display: block; overflow: hidden; background: rgba(127, 127, 127, .14); }
+.feed-frame::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: var(--preview, none) center top / cover no-repeat;
+  filter: blur(10px); transform: scale(1.12); /* soften the 40px image; the scale hides the blurred edge */
+}
+.feed .feat-shot { background-color: rgba(127, 127, 127, .14); }
+/* The frame handed over from the other video while this one seeks to it (see place()). */
+.feed-still { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top center; transition: opacity .25s; }
+.feed-still.gone { opacity: 0; }
 .feed-media { display: block; width: 100%; height: auto; transition: transform .9s cubic-bezier(.2, .8, .2, 1), filter .9s; }
 .feed .feat:hover .feed-media { transform: scale(1.04); }
 
@@ -363,7 +374,7 @@ body:has(.desktop) { overflow: hidden; background: #888; }
 @media (hover: hover) and (pointer: fine) {
   .chroma .feat-shot { position: relative; --x: 50%; --y: -400px; } /* until the pointer arrives, the light waits out of sight */
   .chroma .feat-shot::after {
-    content: ""; position: absolute; inset: 0; pointer-events: none;
+    content: ""; position: absolute; inset: 0; pointer-events: none; transition: opacity .35s;
     -webkit-backdrop-filter: grayscale(1) brightness(.78); backdrop-filter: grayscale(1) brightness(.78);
     --hole: radial-gradient(circle 300px at var(--x) var(--y), transparent 0, transparent 32%, rgba(0, 0, 0, .7) 64%, #000 100%);
     -webkit-mask-image: var(--hole); mask-image: var(--hole);
@@ -434,10 +445,22 @@ body:has(.desktop) { overflow: hidden; background: #888; }
 .feed .feat-body { padding: 12px 9px 9px; }
 .feed .feat h3 { margin: 0; }
 
+/* The clip travelling into (or back from) the open card drops its greyscale, so it doesn't
+   crossfade from grey to colour; afterwards the greyscale fades back in. */
+:active-view-transition .feed-morph .feat-shot::after { opacity: 0; }
+
 /* The item that morphs: the clicked clip travels into the card; the rest fades. */
 .feed-morph .feed-frame { view-transition-name: feed-frame; }
 ::view-transition-group(*) { animation-duration: .55s; animation-timing-function: cubic-bezier(.2, .8, .2, 1); }
-::view-transition-old(feed-frame), ::view-transition-new(feed-frame) { height: 100%; object-fit: cover; }
+/* One picture travels, not two crossfading: both are cropped from the top like the cards,
+   so opening moves the open card's picture (already showing the card's frame) out of the
+   card, and closing shrinks it back, with the card fading in at the end where they line up. */
+::view-transition-old(feed-frame), ::view-transition-new(feed-frame) { height: 100%; object-fit: cover; object-position: top center; mix-blend-mode: normal; }
+.feed-opening::view-transition-new(feed-frame), .feed-closing::view-transition-old(feed-frame) { animation: none; opacity: 1; }
+.feed-opening::view-transition-old(feed-frame) { animation: feed-vt-out .08s ease-out both; }
+.feed-closing::view-transition-new(feed-frame) { animation: feed-vt-in .2s .35s ease-in both; }
+@keyframes feed-vt-out { to { opacity: 0; } }
+@keyframes feed-vt-in { from { opacity: 0; } }
 
 .feed-open {
   position: fixed; inset: 0; z-index: 200; display: grid; place-items: center; padding: 32px; font: 14px/1.45 var(--sys); color: var(--label); -webkit-font-smoothing: antialiased;

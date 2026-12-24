@@ -189,17 +189,25 @@ const FEED = [
   },
 ];
 
+// A tiny blurred preview of each clip (about 1 KB, inlined into the page by Vite), painted
+// behind the video so a clip box is never black while its poster downloads.
+const PREVIEW = Object.fromEntries(
+  Object.entries(import.meta.glob("../assets/lqip/*.jpg", { eager: true, import: "default" }))
+    .map(([path, url]) => [path.match(/([^/]+)\.jpg$/)[1], url]),
+);
+const previewOf = (f) => (f.video ? { "--preview": `url(${PREVIEW[f.video]})` } : undefined);
+
 // Rough notch widths for the prerendered page, before the labels are measured.
 const CUT_GUESS = { screenpipe: "112px", Mediar: "88px" };
 
-function FeedMedia({ f, big = false, start = 0 }) {
+function FeedMedia({ f, big = false }) {
   if (!f.video) return <img className="feed-media" style={{ aspectRatio: f.ratio }} src={f.img} alt={big ? "" : f.title} loading={big ? "eager" : "lazy"} />;
-  return <Clip f={f} big={big} start={start} />;
+  return <Clip f={f} big={big} />;
 }
 
 // Card clips show their poster and download nothing else until they scroll into view,
 // then play while visible. The open card plays straight away.
-function Clip({ f, big, start }) {
+function Clip({ f, big }) {
   const ref = useRef(null);
   useEffect(() => {
     const v = ref.current;
@@ -217,7 +225,6 @@ function Clip({ f, big, start }) {
       src={media(f.video + ".mp4")}
       poster={media(f.video + ".webp")}
       aria-label={big ? undefined : f.title}
-      onLoadedMetadata={start ? (e) => { e.currentTarget.currentTime = start; } : undefined}
       muted
       loop
       playsInline
@@ -228,25 +235,70 @@ function Clip({ f, big, start }) {
 
 // Swaps state inside a view transition when the browser has one, so the clicked
 // clip morphs into the open card and back. Otherwise it just swaps.
-const morph = (update) => {
-  if (!document.startViewTransition || matchMedia("(prefers-reduced-motion: reduce)").matches) return update();
-  document.startViewTransition(() => flushSync(update));
+// `after` runs once the new state is in the DOM, before the transition captures it.
+// `kind` (feed-opening or feed-closing) is set on <html> while the transition runs, so the
+// CSS can move a single picture instead of crossfading two (see ::view-transition-*).
+const morph = (update, after, kind) => {
+  const run = () => { flushSync(update); after?.(); };
+  if (!document.startViewTransition || matchMedia("(prefers-reduced-motion: reduce)").matches) return run();
+  const root = document.documentElement;
+  root.classList.add(kind);
+  document.startViewTransition(run).finished.finally(() => root.classList.remove(kind));
 };
+
+// Handing a clip from the card to the open card (or back) swaps one <video> for another,
+// which would flash the poster (another moment of the clip) or black while the new one
+// loads and seeks. So: grab the frame on screen, lay it over the incoming video, seek that
+// video to the same moment, and fade the frame out once the video can show it.
+function grab(video) {
+  if (!video || video.readyState < 2) return null;
+  const c = document.createElement("canvas");
+  c.className = "feed-still";
+  c.width = video.videoWidth;
+  c.height = video.videoHeight;
+  c.getContext("2d").drawImage(video, 0, 0);
+  return { canvas: c, time: video.currentTime };
+}
+function place(frame, still) {
+  const video = frame?.querySelector("video");
+  if (!video || !still) return;
+  frame.append(still.canvas);
+  let done = false;
+  const reveal = () => {
+    if (done) return;
+    done = true;
+    still.canvas.classList.add("gone");
+    setTimeout(() => still.canvas.remove(), 300);
+  };
+  const seek = () => {
+    video.addEventListener("seeked", reveal, { once: true });
+    video.currentTime = still.time;
+  };
+  if (video.readyState >= 1) seek();
+  else video.addEventListener("loadedmetadata", seek, { once: true });
+  setTimeout(reveal, 2500); // never leave a frozen frame behind on a slow connection
+}
 
 function Feed() {
   const [open, setOpen] = useState(null);
   // The item that owns the shared transition names: the open one, or the one just closed.
   const [last, setLast] = useState(null);
-  const startAt = useRef(0);
   const closeBtn = useRef(null);
+  const grid = useRef(null);
 
+  const cardFrame = (i) => grid.current?.querySelectorAll(".featured .feed-frame")[i];
+  const openFrame = () => document.querySelector(".feed-card .feed-frame");
+  const ownerFrame = () => grid.current?.querySelector(".featured .feed-morph .feed-frame"); // the card that was opened
   const show = (i, e) => {
     e.preventDefault();
-    startAt.current = e.currentTarget.querySelector("video")?.currentTime ?? 0;
+    const still = grab(cardFrame(i)?.querySelector("video"));
     setLast(i);
-    morph(() => setOpen(i));
+    morph(() => setOpen(i), () => place(openFrame(), still), "feed-opening");
   };
-  const hide = () => morph(() => setOpen(null));
+  const hide = () => {
+    const still = grab(openFrame()?.querySelector("video"));
+    morph(() => setOpen(null), () => place(ownerFrame(), still), "feed-closing");
+  };
 
   useEffect(() => {
     if (open === null) return;
@@ -276,7 +328,6 @@ function Feed() {
 
   // Each company label sits in a notch cut out of its clip (see .feed-clip); size the notch
   // to the label. CUT_GUESS covers the prerendered page until this runs.
-  const grid = useRef(null);
   useLayoutEffect(() => {
     const fit = () => grid.current.querySelectorAll(".feed-clip").forEach((c) => {
       c.style.setProperty("--cw", c.querySelector(".feed-cut").offsetWidth + "px");
@@ -294,7 +345,7 @@ function Feed() {
           <li key={item.title} className={`${i < 2 ? "feat-wide" : ""}${i === last && open === null ? " feed-morph" : ""}`} style={{ "--tint": item.tint }}>
             <a className="feat card" href={item.url} onClick={(e) => show(i, e)} aria-haspopup="dialog">
               <span className="feed-clip" style={{ "--cw": CUT_GUESS[item.org] }}>
-                <span className="feat-shot feed-frame"><FeedMedia f={item} /></span>
+                <span className="feat-shot feed-frame" style={previewOf(item)}><FeedMedia f={item} /></span>
                 <span className="feed-cut"><img src={item.logo} alt="" />{item.org}</span>
               </span>
               <span className="feat-body">
@@ -309,7 +360,7 @@ function Feed() {
       {f && createPortal(
         <div className="feed-open" role="dialog" aria-modal="true" aria-label={f.title} onClick={(e) => e.target === e.currentTarget && hide()}>
           <article className="feed-card feed-morph" style={{ "--r": f.ratio }}>
-            <span className="feed-frame"><FeedMedia f={f} big start={startAt.current} /></span>
+            <span className="feed-frame" style={previewOf(f)}><FeedMedia f={f} big /></span>
             <div className="feed-card-body">
               <div>
                 <h3 className="feed-title">{f.title}</h3>
