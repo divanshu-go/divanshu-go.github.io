@@ -147,14 +147,14 @@ function Tag({ img, mask, rust = false, flag = false, round = false, children })
 const media = (f) => import.meta.env.BASE_URL + "work/" + f;
 const FEED = [
   {
-    title: "Drag-to-grant macOS permissions", by: "screenpipe ∙ 2026", org: "screenpipe", logo: screenpipe, video: "permissions", tint: "#ff7a45", ratio: "4 / 3",
-    url: "https://github.com/screenpipe/screenpipe/pull/3898",
-    text: "Instead of sending people into System Settings to hunt for a toggle, screenpipe shows a floating panel with its icon to drag straight into the list, and holds back capture until access is granted.",
-  },
-  {
     title: "A translucent macOS sidebar", by: "screenpipe ∙ 2026", org: "screenpipe", logo: screenpipe, video: "sidebar", tint: "#6f9bff", ratio: "1 / 1",
     url: "https://github.com/screenpipe/screenpipe/pull/2593",
     text: "Native window vibrancy gives screenpipe's sidebar the frosted-glass look of a Mac app. It picks up the colour of whatever wallpaper is behind it and follows light, dark and automatic appearance.",
+  },
+  {
+    title: "Drag-to-grant macOS permissions", by: "screenpipe ∙ 2026", org: "screenpipe", logo: screenpipe, video: "permissions", tint: "#ff7a45", ratio: "4 / 3",
+    url: "https://github.com/screenpipe/screenpipe/pull/3898",
+    text: "Instead of sending people into System Settings to hunt for a toggle, screenpipe shows a floating panel with its icon to drag straight into the list, and holds back capture until access is granted.",
   },
   {
     title: "Coding agents inside screenpipe", by: "screenpipe ∙ 2026", org: "screenpipe", logo: screenpipe, video: "agents", tint: "#b07bff", ratio: "4 / 3",
@@ -275,7 +275,7 @@ function place(frame, still) {
 function Feed() {
   const [open, setOpen] = useState(null);
   const busy = useRef(false); // a card is flying; ignore clicks until it lands
-  const closeBtn = useRef(null);
+  const panelRef = useRef(null);
   const grid = useRef(null);
 
   const card = (i) => grid.current?.querySelectorAll(".featured .feat.card")[i];
@@ -293,7 +293,15 @@ function Feed() {
   const hide = () => {
     if (busy.current || open === null) return;
     const i = open, still = grab(openFrame()?.querySelector("video"));
-    const land = () => { flushSync(() => setOpen(null)); place(cardFrame(i), still); busy.current = false; };
+    const land = () => {
+      flushSync(() => setOpen(null));
+      place(cardFrame(i), still);
+      // The panel lands in full colour; let the card's grey wash fade back in instead of snapping on.
+      const c = card(i);
+      c?.classList.add("feed-thaw");
+      requestAnimationFrame(() => requestAnimationFrame(() => c?.classList.remove("feed-thaw")));
+      busy.current = false;
+    };
     const a = fly(card(i), false);
     if (a) { busy.current = true; a.finished.then(land, land); } else land();
   };
@@ -303,7 +311,7 @@ function Feed() {
 
   useEffect(() => {
     if (open === null) return;
-    closeBtn.current?.focus();
+    panelRef.current?.focus({ preventScroll: true });
     const scroller = document.querySelector(".site");
     if (scroller) scroller.style.overflow = "hidden";
     const onKey = (e) => e.key === "Escape" && hideRef.current();
@@ -361,7 +369,7 @@ function Feed() {
       {f && createPortal(
         <div className="feed-open" role="dialog" aria-modal="true" aria-label={f.title} onClick={(e) => e.target === e.currentTarget && hide()}>
           <div className="feed-scrim" aria-hidden="true" onClick={hide} />
-          <article className="feed-card" style={{ "--r": f.ratio }}>
+          <article className="feed-card" ref={panelRef} tabIndex={-1} style={{ "--r": f.ratio }}>
             <span className="feed-frame" style={previewOf(f)}><FeedMedia f={f} big /></span>
             <div className="feed-card-body">
               <div>
@@ -371,9 +379,6 @@ function Feed() {
               <a className="feed-cta" href={f.url} target="_blank" rel="noreferrer">See the PR ↗</a>
             </div>
             <p className="feed-card-text">{f.text}</p>
-            <button type="button" className="feed-close" ref={closeBtn} onClick={hide} aria-label="Close">
-              <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" /></svg>
-            </button>
           </article>
         </div>,
         document.body,

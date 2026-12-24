@@ -473,6 +473,9 @@ body:has(.desktop) { overflow: hidden; background: #888; }
 
 /* The open card's own slot stays empty while the panel is out, so it reads as one object. */
 .feed .featured > li.feed-held > .feat { visibility: hidden; }
+/* Just after closing: start the grey wash at zero so its .35s transition fades it back in. */
+.chroma .feat.feed-thaw .feat-shot::after { opacity: 0; transition: none; }
+.feed-card:focus { outline: none; }
 
 .feed-open {
   position: fixed; inset: 0; z-index: 200; display: grid; place-items: center; padding: 32px; font: 14px/1.45 var(--sys); color: var(--label); -webkit-font-smoothing: antialiased;
@@ -492,12 +495,6 @@ body:has(.desktop) { overflow: hidden; background: #888; }
 .feed-cta { flex: none; padding: 9px 16px; border-radius: 999px; background: var(--label); color: var(--window); font-size: 14px; font-weight: 600; text-decoration: none; }
 @media (prefers-color-scheme: light) { .feed-cta { color: #fff; } }
 .feed-cta:hover { opacity: .85; }
-.feed-close {
-  position: absolute; top: 14px; right: 14px; display: grid; place-items: center; width: 32px; height: 32px; padding: 0; border: 0; border-radius: 50%;
-  background: rgba(0, 0, 0, .55); color: #fff; cursor: pointer; -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
-}
-.feed-close svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }
-.feed-close:hover { background: rgba(0, 0, 0, .75); }
 
 /* As the feed scrolls in it grows from about the text column's width to its full size, which
    it reaches once the whole grid is on screen. */
