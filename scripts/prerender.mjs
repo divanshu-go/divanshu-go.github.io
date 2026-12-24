@@ -16,7 +16,6 @@ const pages = {
   "/screenpipe": `screenpipe · ${TITLE}`,
   "/mediar": `Mediar · ${TITLE}`,
   "/recognition": `Recognition · ${TITLE}`,
-  "/open-source": `Open source elsewhere · ${TITLE}`,
   "/resume": `Resume · ${TITLE}`,
 };
 

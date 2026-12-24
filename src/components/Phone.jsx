@@ -1,6 +1,6 @@
 import { lazy, Suspense, useRef, useState } from "react";
 import { TITLES, useRoute } from "../routes";
-import { OpenSource, Overview, Recognition } from "./Panes";
+import { Overview, Recognition } from "./Panes";
 import "../desktop.css";
 
 const Company = lazy(() => import("./Company"));
@@ -16,7 +16,6 @@ export default function Phone() {
     path === "/screenpipe" ? <Suspense><Company role="screenpipe" slot={slot} /></Suspense>
     : path === "/mediar" ? <Suspense><Company role="mediar" slot={slot} /></Suspense>
     : path === "/recognition" ? <Recognition />
-    : path === "/open-source" ? <OpenSource />
     : <Overview go={go} slot={slot} />;
 
   return (

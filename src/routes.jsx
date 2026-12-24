@@ -17,7 +17,6 @@ export const PANES = [
   { path: "/screenpipe", label: "screenpipe", img: screenpipe },
   { path: "/mediar", label: "Mediar", img: mediar },
   { path: "/recognition", label: "Recognition", img: algora },
-  { path: "/open-source", label: "Elsewhere", icon: <Icon d="M6 4v12M6 9c0 2 1.5 3 3.5 3H12M14 6.5a2 2 0 1 0 0-.1M6 4a1.6 1.6 0 1 0 0 .1" /> },
 ];
 
 export const TITLES = {
@@ -25,7 +24,6 @@ export const TITLES = {
   "/screenpipe": "screenpipe",
   "/mediar": "Mediar",
   "/recognition": "Recognition",
-  "/open-source": "Open source elsewhere",
 };
 
 // The build prerenders each page to HTML, where there is no window; it sets the path here.

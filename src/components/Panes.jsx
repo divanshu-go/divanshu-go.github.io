@@ -20,24 +20,7 @@ import featPermissions from "../assets/feat-permissions.webp";
 import featSidebar from "../assets/feat-sidebar.webp";
 import featTray from "../assets/feat-tray.webp";
 import featTerminator from "../assets/feat-terminator.webp";
-import nushell from "../assets/nushell.png";
-import spaceAndTime from "../assets/spaceandtimefdn.png";
-import tscircuit from "../assets/tscircuit.png";
-import tauri from "../assets/org-tauri-apps.png";
-import kubernetes from "../assets/org-kubernetes.png";
-import cxlinux from "../assets/org-cxlinux-ai.png";
-import caravan from "../assets/org-caravan-bitcoin.png";
-import cidre from "../assets/org-yury.png";
-import keygate from "../assets/org-tabloy.png";
-import { elsewhere, elsewhereCount } from "../data";
 
-// Stars on each project's most-starred GitHub repo (Dec 2026); breaks ties when sorting by PRs.
-
-const LOGOS = {
-  nushell, spaceandtimefdn: spaceAndTime, tscircuit,
-  "org-tauri-apps": tauri, "org-kubernetes": kubernetes, "org-cxlinux-ai": cxlinux,
-  "org-caravan-bitcoin": caravan, "org-yury": cidre, "org-tabloy": keygate,
-};
 
 export const ALGORA = { amount: 4617, bounties: 56 };
 // GitHub Sponsors export: 16 settled one-time payments from Louis Beaumont, Dec 2025 – Aug 2026.
@@ -549,28 +532,6 @@ export function Recognition() {
           </p>
         </article>
       </div>
-    </div>
-  );
-}
-
-export function OpenSource() {
-  return (
-    <div className="os">
-      <p className="pane-lede">
-        {elsewhereCount} more merged PRs across {elsewhere.length} other projects.
-      </p>
-      <ul className="card list">
-        {elsewhere.map((e) => (
-          <li key={e.repo} className="os-row">
-            {e.logo ? <img src={LOGOS[e.logo]} alt="" /> : <span className="os-tile" aria-hidden="true">{e.org[0]}</span>}
-            <div>
-              <a href={e.url} target="_blank" rel="noreferrer"><strong>{e.org}</strong> ↗</a>
-              <p>{e.text}</p>
-            </div>
-            <span className="os-count">{e.count} {e.count === 1 ? "PR" : "PRs"}</span>
-          </li>
-        ))}
-      </ul>
     </div>
   );
 }

@@ -1,7 +1,7 @@
 import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import calIcon from "../assets/cal.png";
 import { PANES, TITLES, useRoute } from "../routes";
-import { OpenSource, PhoneHome, Recognition } from "./Panes";
+import { PhoneHome, Recognition } from "./Panes";
 import "../desktop.css";
 
 // Both pull in the full work list, so they load only when needed.
@@ -51,7 +51,6 @@ export default function Site() {
     path === "/screenpipe" ? <Suspense><Company role="screenpipe" slot={slot} /></Suspense>
     : path === "/mediar" ? <Suspense><Company role="mediar" slot={slot} /></Suspense>
     : path === "/recognition" ? <Recognition />
-    : path === "/open-source" ? <OpenSource />
     : <PhoneHome go={go} feed />;
 
   return (

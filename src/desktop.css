@@ -151,16 +151,8 @@ body:has(.desktop) { overflow: hidden; background: #888; }
 .rec-card h2 { margin: 8px 0 6px; font-size: 15px; font-weight: 600; }
 .rec-card h2 a { text-decoration: none; }
 .rec-card p:last-child { margin: 0; font-size: 14px; color: var(--secondary); }
-.window .person { font-weight: 600; color: var(--label) !important; text-decoration: none; white-space: nowrap; }
-.window .person img { display: inline-block; width: 20px; height: 20px; margin: 0 4px -5px 2px; border-radius: 50%; }
-
-/* Open source elsewhere */
-.os-row { display: grid; grid-template-columns: 30px 1fr auto; gap: 12px; align-items: start; padding: 13px 16px; }
-.os-row img, .os-tile { width: 30px; height: 30px; border-radius: 8px; object-fit: cover; }
-.os-tile { display: grid; place-items: center; background: var(--label); color: var(--window); font-weight: 700; font-size: 13px; }
-.os-row a { text-decoration: none; }
-.os-row p { margin: 2px 0 0; font-size: 13px; color: var(--secondary); }
-.os-count { font-size: 12px; color: var(--secondary); white-space: nowrap; }
+.desktop .person { font-weight: 600; color: var(--label) !important; text-decoration: none; white-space: nowrap; }
+.desktop .person img { display: inline-block; width: 20px; height: 20px; margin: 0 4px -5px 2px; border-radius: 50%; }
 
 @media (prefers-reduced-motion: reduce) {
   .window, .pane { animation: none; }
@@ -196,7 +188,7 @@ body:has(.desktop) { overflow: hidden; background: #888; }
   .co-name { font-size: 24px; gap: 8px; }
   .co-where { display: none; }
   /* Less text on phones: keep titles, numbers and links; drop the longer prose. */
-  .co-intro, .chapter-lede, .os-row p, .rec-card p:last-child { display: none; }
+  .co-intro, .chapter-lede, .rec-card p:last-child { display: none; }
   /* Featured on the phone home: the screenshot with its title laid over it. */
   .ph .feat { position: relative; padding: 0; }
   .ph .feat-shot { aspect-ratio: 1 / 1 !important; }
