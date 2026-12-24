@@ -9,6 +9,8 @@ const Company = lazy(() => import("./Company"));
 const Spotlight = lazy(() => import("./Spotlight"));
 
 // Wider screens: the phone home page as a calm, centred site, without the macOS shell.
+const NAV_TOP = 16; // .site-nav { top } in desktop.css
+
 export default function Site() {
   const [spot, setSpot] = useState(false);
   const [slot, setSlot] = useState(null);
@@ -28,13 +30,16 @@ export default function Site() {
     return () => window.removeEventListener("keydown", onKey);
   }, []);
 
-  // The nav tucks away while reading down the page and comes back on the way up.
-  // The nav hides while scrolling down and returns near the top, or after a deliberate
-  // scroll up. lastY is the turning point: the lowest point while going down, the highest
-  // while going up, so small trackpad bounces don't bring the nav back over the page.
+  // The nav stays put everywhere except over the Featured cards: there it slides away while
+  // scrolling down so it never sits on top of them, and comes back after a deliberate scroll
+  // up. lastY is the turning point: the lowest point while going down, the highest while
+  // going up, so small trackpad bounces don't bring the nav back over the cards.
   const onScroll = (e) => {
     const y = e.currentTarget.scrollTop;
-    if (y <= 120) setNavHidden(false);
+    const nav = e.currentTarget.querySelector(".site-nav");
+    const feed = e.currentTarget.querySelector(".site .ph > .feed")?.getBoundingClientRect();
+    const over = feed && feed.top < NAV_TOP + nav.offsetHeight && feed.bottom > NAV_TOP; // the nav sticks at NAV_TOP
+    if (!over) setNavHidden(false);
     else if (y > lastY.current) setNavHidden(true);
     else if (lastY.current - y < 80) return; // keep the turning point until the climb is real
     else setNavHidden(false);
