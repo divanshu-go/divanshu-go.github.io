@@ -349,7 +349,7 @@ body:has(.desktop) { overflow: hidden; background: #888; }
 @keyframes draw { from { stroke-dashoffset: 46; } }
 
 /* Work feed (Site only): the Featured card grid, with looping clips where there is a recording.
-   Clicking one morphs it into an open card (view transition) with the story and the PR link. */
+   Clicking one grows it into an open card (fly() in Panes.jsx) with the story and the PR link. */
 /* The grid is sized to the window, not to a fixed width: wide enough that Featured and its
    two rows fill one screen at any zoom level or display size, never wider than the window. */
 .site .ph > .feed {
@@ -375,7 +375,7 @@ body:has(.desktop) { overflow: hidden; background: #888; }
 }
 .feed .feat-shot { background-color: rgba(127, 127, 127, .14); }
 /* The frame handed over from the other video while this one seeks to it (see place()). */
-.feed-still { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top center; transition: opacity .25s; }
+.feed-still { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top center; transition: opacity .12s; }
 .feed-still.gone { opacity: 0; }
 .feed-media { display: block; width: 100%; height: auto; transition: transform .9s cubic-bezier(.2, .8, .2, 1), filter .9s; }
 .feed .feat:hover .feed-media { transform: scale(1.04); }
@@ -471,32 +471,16 @@ body:has(.desktop) { overflow: hidden; background: #888; }
 .feed .feat-body { padding: 12px 9px 9px; }
 .feed .feat h3 { margin: 0; }
 
-/* The clip travelling into (or back from) the open card drops its greyscale, so it doesn't
-   crossfade from grey to colour; afterwards the greyscale fades back in. */
-:active-view-transition .feed-morph .feat-shot::after { opacity: 0; }
-
-/* The item that morphs: the clicked clip travels into the card; the rest fades. */
-.feed-morph .feed-frame { view-transition-name: feed-frame; }
-::view-transition-group(*) { animation-duration: .55s; animation-timing-function: cubic-bezier(.2, .8, .2, 1); }
-/* One picture travels, not two crossfading: both are cropped from the top like the cards,
-   so opening moves the open card's picture (already showing the card's frame) out of the
-   card, and closing shrinks it back, with the card fading in at the end where they line up. */
-::view-transition-old(feed-frame), ::view-transition-new(feed-frame) { height: 100%; object-fit: cover; object-position: top center; mix-blend-mode: normal; }
-.feed-opening::view-transition-new(feed-frame), .feed-closing::view-transition-old(feed-frame) { animation: none; opacity: 1; }
-.feed-opening::view-transition-old(feed-frame) { animation: feed-vt-out .08s ease-out both; }
-.feed-closing::view-transition-new(feed-frame) { animation: feed-vt-in .2s .35s ease-in both; }
-@keyframes feed-vt-out { to { opacity: 0; } }
-@keyframes feed-vt-in { from { opacity: 0; } }
+/* The open card's own slot stays empty while the panel is out, so it reads as one object. */
+.feed .featured > li.feed-held > .feat { visibility: hidden; }
 
 .feed-open {
   position: fixed; inset: 0; z-index: 200; display: grid; place-items: center; padding: 32px; font: 14px/1.45 var(--sys); color: var(--label); -webkit-font-smoothing: antialiased;
-  background: rgba(0, 0, 0, .45); backdrop-filter: blur(18px) saturate(140%); -webkit-backdrop-filter: blur(18px) saturate(140%);
-  animation: feed-fade .35s ease both;
 }
-@keyframes feed-fade { from { opacity: 0; } }
+.feed-scrim { position: absolute; inset: 0; background: rgba(0, 0, 0, .45); -webkit-backdrop-filter: blur(18px) saturate(140%); backdrop-filter: blur(18px) saturate(140%); }
 .feed-card {
   position: relative; width: min(980px, 100%, calc((100vh - 250px) * var(--r))); min-width: min(520px, 100%); max-height: calc(100vh - 64px); overflow: auto; scrollbar-width: none;
-  border-radius: 22px; background: var(--window); box-shadow: 0 40px 120px rgba(0, 0, 0, .5), 0 0 0 .5px rgba(255, 255, 255, .12);
+  border-radius: 22px; background: var(--window); transform-origin: 0 0; will-change: transform; box-shadow: 0 40px 120px rgba(0, 0, 0, .5), 0 0 0 .5px rgba(255, 255, 255, .12);
 }
 @media (prefers-color-scheme: light) { .feed-card { background: #fff; } }
 .feed-card .feed-frame { outline: 0; }
@@ -504,14 +488,13 @@ body:has(.desktop) { overflow: hidden; background: #888; }
 .feed-card-body { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; padding: 20px 24px 0; }
 .feed-card .feed-title { font-size: 20px; line-height: 26px; }
 .feed-card .feed-by { margin: 2px 0 0; }
-.feed-card-text { margin: 14px 24px 26px; max-width: 62ch; font-size: 16px; line-height: 1.6; color: var(--secondary); animation: feed-rise .5s .15s cubic-bezier(.2, .8, .2, 1) both; }
-.feed-cta { flex: none; padding: 9px 16px; border-radius: 999px; background: var(--label); color: var(--window); font-size: 14px; font-weight: 600; text-decoration: none; animation: feed-rise .5s .1s cubic-bezier(.2, .8, .2, 1) both; }
+.feed-card-text { margin: 14px 24px 26px; max-width: 62ch; font-size: 16px; line-height: 1.6; color: var(--secondary); }
+.feed-cta { flex: none; padding: 9px 16px; border-radius: 999px; background: var(--label); color: var(--window); font-size: 14px; font-weight: 600; text-decoration: none; }
 @media (prefers-color-scheme: light) { .feed-cta { color: #fff; } }
 .feed-cta:hover { opacity: .85; }
-@keyframes feed-rise { from { opacity: 0; transform: translateY(8px); } }
 .feed-close {
   position: absolute; top: 14px; right: 14px; display: grid; place-items: center; width: 32px; height: 32px; padding: 0; border: 0; border-radius: 50%;
-  background: rgba(0, 0, 0, .55); color: #fff; cursor: pointer; backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+  background: rgba(0, 0, 0, .55); color: #fff; cursor: pointer; -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
 }
 .feed-close svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }
 .feed-close:hover { background: rgba(0, 0, 0, .75); }
@@ -525,6 +508,5 @@ body:has(.desktop) { overflow: hidden; background: #888; }
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .feed-open, .feed-card-text, .feed-cta { animation: none; }
   .feed-media { transition: none; }
 }

@@ -217,18 +217,27 @@ function Clip({ f, big }) {
   );
 }
 
-// Swaps state inside a view transition when the browser has one, so the clicked
-// clip morphs into the open card and back. Otherwise it just swaps.
-// `after` runs once the new state is in the DOM, before the transition captures it.
-// `kind` (feed-opening or feed-closing) is set on <html> while the transition runs, so the
-// CSS can move a single picture instead of crossfading two (see ::view-transition-*).
-const morph = (update, after, kind) => {
-  const run = () => { flushSync(update); after?.(); };
-  if (!document.startViewTransition || matchMedia("(prefers-reduced-motion: reduce)").matches) return run();
-  const root = document.documentElement;
-  root.classList.add(kind);
-  document.startViewTransition(run).finished.finally(() => root.classList.remove(kind));
-};
+// Opening a card grows the real panel out of the card, as one piece: it starts at the card's
+// position and width, cropped to the card's height, and springs to its full size while the
+// blurred backdrop fades in underneath. Closing runs the same path back. These are live
+// elements, not snapshots, so the backdrop blur and the text are right on every frame and
+// nothing settles afterwards. Returns the panel's animation, or null with reduced motion.
+const CARD_RADIUS = 18, PANEL_RADIUS = 22; // .feed .feat.card and .feed-card in desktop.css
+function fly(card, opening) {
+  const panel = document.querySelector(".feed-card"), scrim = document.querySelector(".feed-scrim");
+  if (!card || !panel || matchMedia("(prefers-reduced-motion: reduce)").matches) return null;
+  const p = panel.getBoundingClientRect(), c = card.getBoundingClientRect();
+  const k = c.width / p.width;
+  const atCard = {
+    transform: `translate(${c.left - p.left}px, ${c.top - p.top}px) scale(${k})`,
+    clipPath: `inset(0 0 ${Math.max(0, p.height - c.height / k)}px 0 round ${CARD_RADIUS / k}px)`,
+  };
+  const atFull = { transform: "none", clipPath: `inset(0 0 0 0 round ${PANEL_RADIUS}px)` };
+  scrim.animate({ opacity: opening ? [0, 1] : [1, 0] }, { duration: opening ? 260 : 300, easing: "ease-out", fill: "forwards" });
+  return opening
+    ? panel.animate([atCard, atFull], { duration: 460, easing: "cubic-bezier(.2, .9, .1, 1)" })
+    : panel.animate([atFull, atCard], { duration: 340, easing: "cubic-bezier(.4, 0, .2, 1)", fill: "forwards" });
+}
 
 // Handing a clip from the card to the open card (or back) swaps one <video> for another,
 // which would flash the poster (another moment of the clip) or black while the new one
@@ -252,7 +261,7 @@ function place(frame, still) {
     if (done) return;
     done = true;
     still.canvas.classList.add("gone");
-    setTimeout(() => still.canvas.remove(), 300);
+    setTimeout(() => still.canvas.remove(), 150);
   };
   const seek = () => {
     video.addEventListener("seeked", reveal, { once: true });
@@ -265,31 +274,39 @@ function place(frame, still) {
 
 function Feed() {
   const [open, setOpen] = useState(null);
-  // The item that owns the shared transition names: the open one, or the one just closed.
-  const [last, setLast] = useState(null);
+  const busy = useRef(false); // a card is flying; ignore clicks until it lands
   const closeBtn = useRef(null);
   const grid = useRef(null);
 
-  const cardFrame = (i) => grid.current?.querySelectorAll(".featured .feed-frame")[i];
+  const card = (i) => grid.current?.querySelectorAll(".featured .feat.card")[i];
+  const cardFrame = (i) => card(i)?.querySelector(".feed-frame");
   const openFrame = () => document.querySelector(".feed-card .feed-frame");
-  const ownerFrame = () => grid.current?.querySelector(".featured .feed-morph .feed-frame"); // the card that was opened
   const show = (i, e) => {
     e.preventDefault();
+    if (busy.current) return;
     const still = grab(cardFrame(i)?.querySelector("video"));
-    setLast(i);
-    morph(() => setOpen(i), () => place(openFrame(), still), "feed-opening");
+    flushSync(() => setOpen(i));
+    place(openFrame(), still);
+    const a = fly(card(i), true);
+    if (a) { busy.current = true; a.finished.finally(() => (busy.current = false)); }
   };
   const hide = () => {
-    const still = grab(openFrame()?.querySelector("video"));
-    morph(() => setOpen(null), () => place(ownerFrame(), still), "feed-closing");
+    if (busy.current || open === null) return;
+    const i = open, still = grab(openFrame()?.querySelector("video"));
+    const land = () => { flushSync(() => setOpen(null)); place(cardFrame(i), still); busy.current = false; };
+    const a = fly(card(i), false);
+    if (a) { busy.current = true; a.finished.then(land, land); } else land();
   };
+
+  const hideRef = useRef(hide);
+  hideRef.current = hide; // Escape always closes with the current render's state
 
   useEffect(() => {
     if (open === null) return;
     closeBtn.current?.focus();
     const scroller = document.querySelector(".site");
     if (scroller) scroller.style.overflow = "hidden";
-    const onKey = (e) => e.key === "Escape" && hide();
+    const onKey = (e) => e.key === "Escape" && hideRef.current();
     window.addEventListener("keydown", onKey);
     return () => {
       if (scroller) scroller.style.overflow = "";
@@ -326,7 +343,7 @@ function Feed() {
       <div className="feed chroma" ref={grid} onPointerMove={spot} onPointerLeave={unspot}>
       <ul className="featured">
         {FEED.map((item, i) => (
-          <li key={item.title} className={`${i < 2 ? "feat-wide" : ""}${i === last && open === null ? " feed-morph" : ""}`} style={{ "--tint": item.tint }}>
+          <li key={item.title} className={`${i < 2 ? "feat-wide" : ""}${i === open ? " feed-held" : ""}`} style={{ "--tint": item.tint }}>
             <a className="feat card" href={item.url} onClick={(e) => show(i, e)} aria-haspopup="dialog">
               <span className="feed-clip" style={{ "--cw": CUT_GUESS[item.org] }}>
                 <span className="feat-shot feed-frame" style={previewOf(item)}><FeedMedia f={item} /></span>
@@ -343,7 +360,8 @@ function Feed() {
       </div>
       {f && createPortal(
         <div className="feed-open" role="dialog" aria-modal="true" aria-label={f.title} onClick={(e) => e.target === e.currentTarget && hide()}>
-          <article className="feed-card feed-morph" style={{ "--r": f.ratio }}>
+          <div className="feed-scrim" aria-hidden="true" onClick={hide} />
+          <article className="feed-card" style={{ "--r": f.ratio }}>
             <span className="feed-frame" style={previewOf(f)}><FeedMedia f={f} big /></span>
             <div className="feed-card-body">
               <div>
